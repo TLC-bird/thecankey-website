@@ -707,7 +707,7 @@ def big_logos():
 def home_hero(img_src, img_alt, h1, lead, cards, eyebrow, primary=('Shop now', '/products/'), second=('About TheCanKey', '/about-us/')):
     cl = ''.join(f'<li><b>{b}</b><span>{esc(t)}</span></li>' for b, t in cards)
     return (f'<section class="hero" aria-labelledby="h1"><div class="hero-img">{img_tag(img_src, img_alt, sizes="100vw", eager=True)}</div>'
-            f'<div class="wrap"><div class="hero-text"><p class="label">{esc(eyebrow)}</p><h1 id="h1" data-edit="title">{h1}</h1><p class="lead" data-edit="lead">{lead}</p>'
+            f'<div class="wrap"><div class="hero-text">{f'<p class="label">{esc(eyebrow)}</p>' if eyebrow else ''}<h1 id="h1" data-edit="title">{h1}</h1><p class="lead" data-edit="lead">{lead}</p>'
             f'<div class="actions">{btn4(*primary)}{btn4(second[0], second[1], "light", False)}</div></div>'
             f'<ul class="hero-cards{" four" if len(cards) > 2 else ""}" aria-label="TheCanKey in numbers">{cl}</ul></div></section>')
 

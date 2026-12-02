@@ -359,14 +359,11 @@ def home_e(p):
     n = newhome_parts()
     faq = {q: a for q, a in n['faq']}
     one = PAGES['/product/thecankey-printed-1-color/']; im = first_image(one)
-    hero = (f'<header class="dhero" aria-labelledby="h1"><div class="wrap g12">'
-            f'<div class="dh-text"><p class="label">TheCanKey, since 2006</p>'
-            f'<h1 id="h1" data-edit="title">FOD prevention products for turbine engines</h1>'
-            f'<p class="lead" data-edit="lead">TheCanKey opens the can without adding metal. Saybolt certified FOD-free: 0.00023% new, 0.00032% used. Trusted by 520+ clients in 60+ countries.</p>'
-            f'<div class="actions">{btn4("Shop all products", "/products/")}'
-            f'<a class="btn btn-line" href="{link(CATALOGUE)}">Download the 2026 catalogue</a></div></div>'
-            f'<figure class="dh-img">{img_tag(im["src"], im["alt"], im["size"][0], im["size"][1], sizes="(min-width: 1024px) 560px, 100vw", eager=True)}'
-            f'<figcaption><a href="{link(one["path"])}">{esc(pname(one))}</a><span>From {money0(low_price([one["path"]]))} each</span></figcaption></figure></div></header>')
+    hero = home_hero('/wp-content/uploads/2026/07/oil-service-ramp.webp', 'Engineer carrying out turbine oil servicing on an aircraft',
+                     '<span class="h1-k">FOD prevention products for turbine engines</span>Stay FOD Free.',
+                     'TheCanKey opens the can without adding metal. Saybolt certified FOD-free: 0.00023% new, 0.00032% used.',
+                     [('33', 'Years of experience'), ('520+', 'Clients worldwide'), ('275K+', 'Products sold'), ('60+', 'Countries served')],
+                     '', primary=('Shop all products', '/products/'), second=('Download the 2026 catalogue', CATALOGUE))
     best = [PAGES[x] for x in ('/product/thecankey-printed-1-color/', '/product/thecankey-non-printed/', '/product/thecankey-printed-2-colors/')]
     prods = sec4(f'<div class="full">{cat_cards()}</div>'
                  f'<div class="full best"><h3 class="best-h">Best sellers</h3>{prod_cards(best)}</div>',
@@ -408,4 +405,6 @@ def home_e(p):
     fq = [(q, a) for q, a in n['faq'] if q != q_how][:4]
     fq += [(q, a) for g in faq_groups(PAGES['/faq/']['html']) for q, a in g[1] if q in ('What is the standard delivery time?',)]
     faqs = sec4(f'<div class="main">{accordion(fq, "hf")}<a class="more" href="{link("/faq/")}"><span>See all questions</span>{ICON["arrow"]}</a></div>', label='Common questions', h2='Before you order', sid='s-faq')
-    return home_shell(p, hero + logo_strip() + prods + compare + case + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq}, dark=False)
+    band = (f'<section class="band"><div class="wrap"><div class="band-in"><h2>Ready to make every oil service FOD free?</h2>'
+            f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("Ask Torben for a quote", "/contact-us/", "light", False)}</div></div></div></section>')
+    return home_shell(p, hero + logo_strip() + prods + compare + case + band + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq})
