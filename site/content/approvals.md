@@ -48,3 +48,7 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 ## To do (agreed with Ellie, 2 Dec)
 - Mailchimp signup form on the site (needs the form address and consent wording).
 - Google product feed for Merchant Center, when the site is ready.
+
+## Homepage option E (2 Dec)
+- New short copy: "TheCanKey, since 2006"; "Best sellers" (top three by sales value, last 12 months, from the hub); "Buy direct or from a dealer"; "Order online with prices shown, or ask for a quote for larger and printed orders. Worldwide delivery with DHL and FedEx."; "From an aircraft engineer, since 2006"; photo caption "More than 1,000 particles from one screwdriver punch, under the microscope".
+- Photo of Torben on the EC120 (his hub upload, "Photo I can share").
