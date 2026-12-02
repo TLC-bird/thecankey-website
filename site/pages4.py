@@ -296,7 +296,7 @@ def buy_box(p, lead, sheet):
            if printed else ([] if fodlogo else ['Non-printed products normally ship the next day after the order']))
     nxt += ['Worldwide delivery with DHL and FedEx, with a tracking number', 'Flat-rate shipping, shown before you pay']
     if not printed and not fodlogo: nxt.append(f'Return within 30 days of receipt. <a href="{link("/terms-and-conditions/")}">Terms</a>')
-    after = '<div class="bb-next"><p class="bb-h">After you order</p><ul>' + ''.join(f'<li>{x if "<a" in x else esc(x)}</li>' for x in nxt) + f'</ul><a class="bb-faq" href="{link("/faq/")}">Ordering and delivery questions</a></div>'
+    after = '<div class="bb-next"><p class="bb-h">After you order</p><ul>' + ''.join(f'<li>{x if "<a" in x else esc(x)}</li>' for x in nxt) + f'</ul><a class="bb-faq" href="{link("/delivery-and-returns/")}">Delivery, payment and returns</a></div>'
     head = (f'<div class="bhead"><p class="label">{esc(pr["sku"])}</p><h1 data-edit="title">{esc(name)}</h1><p class="lead">{esc(lead)}</p>{price}</div>')
     return head, (f'<div class="bbox">'
             f'{form}{table}{after}<ul class="bb-facts">{"".join(facts)}</ul>'

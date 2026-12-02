@@ -201,7 +201,7 @@ def search_entries():
         if hid and h.get_text(strip=True):
             add('Guide', h.get_text(' ', strip=True), f'/fod-guide/#{hid}', 'FOD Prevention Guide')
     add('Page', 'Quality Manual QM-001', '/material-quality/#s-qm', 'How TheCanKey ApS controls quality: incoming inspection, storage, outgoing inspection and customer feedback.', 'quality manual quality control inspection QM-001 PDF')
-    for path in ['/products/', '/about-us/', '/material-quality/', '/fod-guide/', '/faq/', '/global-footprint/', '/retailer/', '/local-dealer/',
+    for path in ['/products/', '/delivery-and-returns/', '/about-us/', '/material-quality/', '/fod-guide/', '/faq/', '/global-footprint/', '/retailer/', '/local-dealer/',
                  '/knowledge-hub/', '/contact-us/', AUTHOR_PATH, '/terms-and-conditions/', '/privacy-policy/', '/cookie-policy/']:
         q = PAGES.get(path)
         if q: add('Page', sc(q['h1']) if path != AUTHOR_PATH else PERSON['name'], path, q.get('meta_description') or '')
@@ -308,3 +308,46 @@ def local_dealer_v5(p):
 def retailer_v5(p):
     return _cross(retailer_page(p), 'For engineers and operators', 'Looking to buy for your own team?',
                   'Order online with prices shown, or buy from a dealer near you.', 'Find a dealer near you', '/local-dealer/')
+
+# ---------------------------------------------------------------- delivery and returns (facts from the FAQ and the terms, in their wording)
+DELIVERY_PATH = '/delivery-and-returns/'
+PAGES.setdefault(DELIVERY_PATH, {'path': DELIVERY_PATH, 'type': 'page', 'h1': 'Delivery and returns',
+    'meta_title': 'Delivery, Shipping and Returns for TheCanKey Orders',
+    'meta_description': 'Worldwide delivery with DHL and FedEx. Non-printed products normally ship the next day, printed products in 2 to 3 weeks. Shipping, duties, payment and returns.',
+    'html': ''})
+
+def delivery_page(p):
+    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Delivery and returns', 'url': DELIVERY_PATH}]
+    tiles = ('<ul class="tiles three" aria-label="Delivery times"><li class="t-dark"><span>Non-printed products</span><b class="sm">Next day</b></li>'
+             '<li><span>Printed products</span><b class="sm">2 to 3 weeks</b></li><li><span>E-proof for printed orders</span><b class="sm">1 to 2 days</b></li></ul>')
+    rows = lambda items: ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in items)
+    main = (top4(crumbs, 'Delivery and returns', 'Worldwide delivery with DHL and FedEx. Non-printed products normally ship the next day after the order is placed; printed products normally take 2 to 3 weeks from order.')
+        + sec4(f'<div class="full">{tiles}</div><div class="main"><p>Initial e-proof will be made within 1 to 2 days, following adjustments. Once the e-proof is approved, printing starts; changes are not possible after approval.</p></div>',
+               label='Delivery times', h2='When your order ships', sid='s-time')
+        + sec4('<div class="main"><div class="table-wrap"><table class="cmp spec-t"><tbody>' + rows([
+                ('Carriers', 'Worldwide delivery with DHL and FedEx services.'),
+                ('Your own account', 'We can book shipments also with your company customer number.'),
+                ('Tracking', 'You will receive confirmation and tracking number from us when products are on the way.'),
+                ('Shipping cost', 'The buyer covers the shipment costs. We apply the flat rate shipment cost to the order, which you see in the order process.'),
+                ('Duties and taxes', 'The pricing does not reflect potential local import duties and taxes. The buyer covers duties and taxes costs.')]) + '</tbody></table></div></div>',
+               soft=True, label='Shipping', h2='How we ship', sid='s-ship')
+        + sec4('<div class="main"><div class="table-wrap"><table class="cmp spec-t"><tbody>' + rows([
+                ('Non-printed products', 'Minimum order 80 USD'),
+                ('Logo-printed TheCanKey openers', 'Minimum 100 each'),
+                ('Printed DustCaps', 'Minimum 150 each'),
+                ('Payment', 'All major credit cards and bank transfers. Online orders go to payment automatically; otherwise the invoice is sent to you for payment before we produce and ship the order, unless you have agreed credit terms with us.'),
+                ('Currency', 'All prices are listed in USD ($).')]) + '</tbody></table></div>'
+               f'<a class="more" href="{link("/products/")}"><span>See all products and prices</span>{ICON["arrow"]}</a></div>',
+               label='Ordering', h2='Minimum order and payment', sid='s-order')
+        + sec4('<div class="main"><ul class="steps-plain"><li>You may return a purchase within 30 days of receipt for a refund or exchange.</li>'
+               '<li>The product must be returned in its original condition and packaging.</li>'
+               '<li>Shipping costs for returns are the customer’s responsibility unless the return is due to a defect or error on our part.</li>'
+               '<li>Logo-branded items cannot be returned unless it is due to a defect or error on our part.</li></ul>'
+               f'<p class="a-links"><a href="{link("/terms-and-conditions/")}">Terms and conditions</a><a href="mailto:tj@thecankey.com">Ask about a return: tj@thecankey.com</a></p></div>',
+               soft=True, label='Returns', h2='Returns and refunds', sid='s-returns')
+        + catalogue_end())
+    url = canonical(DELIVERY_PATH)
+    pol = {'@type': 'MerchantReturnPolicy', '@id': url + '#returns', 'applicableCountry': 'DK', 'returnPolicyCountry': 'DK',
+           'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow', 'merchantReturnDays': 30,
+           'returnMethod': 'https://schema.org/ReturnByMail', 'returnFees': 'https://schema.org/ReturnShippingFees'}
+    return shell(p, main, [webpage_ld(p, name='Delivery and returns'), pol], crumbs=crumbs)

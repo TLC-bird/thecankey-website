@@ -42,3 +42,9 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - CVR number (and VAT number) for the footer and terms: EU law asks for the company registration number on the website; it is not on the current site.
 - Newsletter: Mailchimp has 4,359 subscribers but the site has no signup form. Need the Mailchimp signup form address and his OK on the consent wording.
 - Product videos for product pages (8 YouTube links exist in articles), if he wants them on the product pages.
+- Terms and conditions say the laws and courts of Spain govern them; TheCanKey ApS is Danish. Torben to confirm (likely Denmark).
+- New page /delivery-and-returns/ built only from the FAQ and terms wording; please OK.
+
+## To do (agreed with Ellie, 2 Dec)
+- Mailchimp signup form on the site (needs the form address and consent wording).
+- Google product feed for Merchant Center, when the site is ready.

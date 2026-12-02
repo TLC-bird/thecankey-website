@@ -34,6 +34,7 @@ for _path, _m in json.load(open(ROOT / 'content' / 'meta.json')).items():   # ti
     if 't' in _m: PAGES[_path]['meta_title'] = _m['t']
     if 'd' in _m: PAGES[_path]['meta_description'] = _m['d']
 ORG, PERSON = DATA['organization'], DATA['person']
+ORG['vatID'] = 'DK29509867'   # as in the live site footer
 
 esc = lambda s: H.escape(str(s or ''), quote=True)
 
@@ -295,13 +296,13 @@ def crumbs_ld(items):
 def footer():
     col = lambda title, items: f'<div class="f-col"><h2>{title}</h2><ul>' + ''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in items) + '</ul></div>'
     products = [(c['title'], c['url']) for c in NAV['products']] + [('All products', '/products/'), ('Shop', '/products/shop/')]
-    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a dealer', '/local-dealer/'), ('Become a retailer', '/retailer/'), ('Contact us', '/contact-us/')]
+    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a dealer', '/local-dealer/'), ('Become a retailer', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
     social = ''.join(f'<a href="{u}" aria-label="TheCanKey on {n}" rel="noopener" target="_blank">{ICON[n]}</a>' for n, u in NAV['social'])
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="f-top">
 <div class="f-brand"><img src="{asset('assets/img/thecankey-logo-white.webp')}" width="400" height="122" alt="" loading="lazy" decoding="async">
 <p>Certified FOD-free oil servicing tools for aircraft engineers, from TheCanKey ApS since 2006.</p><p class="f-proof">Saybolt certified FOD-free: 0.00023% new, 0.00032% used. NATO Stock Number 7240-22-619-5935.</p>
-<address>TheCanKey ApS<br>Pallasvej 99, 6960 Hvide Sande, Denmark<br><a href="mailto:tj@thecankey.com">tj@thecankey.com</a><br><a href="tel:+4550910101">+45 50 91 01 01</a></address>
+<address>TheCanKey ApS<br>Pallasvej 99, 6960 Hvide Sande, Denmark<br>VAT No.: DK29509867<br><a href="mailto:tj@thecankey.com">tj@thecankey.com</a><br><a href="tel:+4550910101">+45 50 91 01 01</a></address>
 <div class="f-social">{social}</div></div>
 {col('Products', products)}
 {col('Company', company)}
@@ -819,7 +820,7 @@ def logo_sizes(html_text):
     return re.sub(r'<img src="[^"]*clients/([a-z-]+)\.webp"[^>]*style="height:(\d+)px"[^>]*>', fix, html_text)
 
 PAGES.setdefault('/search/', {'path': '/search/', 'type': 'system', 'h1': 'Search', 'meta_title': 'Search | TheCanKey', 'meta_description': '', 'html': ''})
-V4_PAGES = {'/articles/': articles_page, '/about-us/': about_v4, '/material-quality/': material_quality_page, '/author/torben-biehl-jensen/': author_page, '/search/': search_page, '/contact-us/': page_v4, '/products/': products_page, '/faq/': faq_page,
+V4_PAGES = {'/articles/': articles_page, '/delivery-and-returns/': delivery_page, '/about-us/': about_v4, '/material-quality/': material_quality_page, '/author/torben-biehl-jensen/': author_page, '/search/': search_page, '/contact-us/': page_v4, '/products/': products_page, '/faq/': faq_page,
             '/fod-guide/': guide_page, '/global-footprint/': footprint_page, '/retailer/': retailer_v5, '/local-dealer/': local_dealer_v5,
             '/knowledge-hub/': knowledge_page, '/privacy-policy/': legal_page, '/terms-and-conditions/': legal_page, '/cookie-policy/': cookie_page,
             '/404.html': notfound_page}
@@ -827,7 +828,7 @@ HOME_OPTIONS = {'/?a': home_a, '/?b': home_b, '/?c': home_c, '/?d': home_d}
 # pages this phase builds (articles, the articles list and the author page come later)
 SCOPE = ['/?a', '/?b', '/?c', '/?d', '/about-us/', '/products/'] + [c for c in CAT_ORDER if c != '/product-category/fod-bag/'] + sorted(PRODUCT_PATHS, key=lambda p: PROD_ORDER.index(p.strip('/').split('/')[-1])) + [
          '/material-quality/', '/faq/', '/fod-guide/', '/global-footprint/', '/retailer/', '/local-dealer/', '/knowledge-hub/', '/contact-us/',
-         '/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/404.html'] + ['/articles/'] + ARTICLES + ['/author/torben-biehl-jensen/', '/search/']
+         '/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/404.html'] + ['/articles/', '/delivery-and-returns/'] + ARTICLES + ['/author/torben-biehl-jensen/', '/search/']
 
 def render(path):
     if path in HOME_OPTIONS: return HOME_OPTIONS[path](PAGES['/'])
