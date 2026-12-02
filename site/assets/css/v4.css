@@ -938,3 +938,4 @@ html:not(.js) .share .js-only{display:none}
 }
 @media(max-width:1023px){.nav .mega-in.wrap{width:auto;max-width:none;padding:0;margin:0;gap:var(--space-5)}}
 @media(min-width:1024px){.mc-img img{padding:0;mix-blend-mode:normal;object-fit:cover}}
+@media(min-width:1024px){.mc-img img{object-fit:contain;aspect-ratio:5/4}}
