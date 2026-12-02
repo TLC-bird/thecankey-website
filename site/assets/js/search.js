@@ -154,7 +154,9 @@
       const ok = (!topic || c.dataset.topics.split(' ').includes(topic)) && words.every(w => c.dataset.text.includes(w));
       c.hidden = !ok; if (ok) n++;
     });
-    chips.forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.topic === topic)));
+    chips.forEach(ch => ch.setAttribute('aria-current', String(ch.dataset.topic === topic)));
+    const on = chips.find(ch => ch.dataset.topic === topic);
+    if (on && on.parentElement.scrollWidth > on.parentElement.clientWidth) on.parentElement.scrollLeft = on.offsetLeft - 20;
     count.textContent = (topic || words.length) ? `${n} article${n === 1 ? '' : 's'}` : '';
     none.hidden = n > 0;
   };

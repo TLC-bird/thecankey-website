@@ -276,8 +276,8 @@ def article_card(q, eager=False):
 def articles_page(p):
     items = [PAGES[a] for a in LIVE_ARTICLES]
     counts = {slug: sum(1 for q in items if slug in art_topics(q)) for _, slug, _ in TOPICS}
-    chips = (f'<a class="chip" href="{link("/articles/")}" aria-pressed="true" data-topic="">All <span>{len(items)}</span></a>'
-             + ''.join(f'<a class="chip" href="{link("/articles/")}?topic={slug}" aria-pressed="false" data-topic="{slug}">{esc(name)} <span>{counts[slug]}</span></a>'
+    chips = (f'<a class="chip" href="{link("/articles/")}" aria-current="true" data-topic="">All <span>{len(items)}</span></a>'
+             + ''.join(f'<a class="chip" href="{link("/articles/")}?topic={slug}" aria-current="false" data-topic="{slug}">{esc(name)} <span>{counts[slug]}</span></a>'
                        for _, slug, name in TOPICS if counts[slug]))
     tools = (f'<div class="afilter"><div class="chips" role="group" aria-label="Filter by topic">{chips}</div>'
              f'<label class="sr" for="aq">Search articles</label><input id="aq" class="aq" type="search" placeholder="Search articles" autocomplete="off"></div>'
