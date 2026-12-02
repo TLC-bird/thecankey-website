@@ -373,7 +373,7 @@ BENEFIT_PROOF = {
     'cost': ('/75-000-engine-hours-of-proven-fod-prevention-with-thecankey/', '75,000 engine hours'),
     'efficiency': ('/product-category/dust-cap/', 'DustCap'),
     'longevity': ('/why-fod-shortens-turbine-engine-bearing-life/', 'FOD and bearing life'),
-    'improved': ('/management-plays-a-critical-role-in-fod-prevention/', 'Management and FOD prevention'),
+    'improved': ('/management-plays-a-critical-role-in-fod-prevention/', 'Management’s role'),
     'compliance': ('/material-quality/', 'Saybolt test results'),
     'environmental': ('/seaplane-operators-avoid-oil-spilling-and-environmental-fines/', 'Seaplane operator case'),
     'brand': ('/product-category/thecankey/', 'Logo printed openers'),
@@ -400,7 +400,7 @@ def home_e(p):
     def tile(t, d, src):
         k = next((k for k in proof if t.lower().startswith(k)), None)
         more = f'<a class="more" href="{link(proof[k][0])}"><span>{proof[k][1]}</span>{ICON["arrow"]}</a>' if k else ''
-        return f'<li><span class="b-ic">{img_tag(src, "", 500, 500, sizes="44px")}</span><h3>{esc(t)}</h3><p>{d}</p>{more}</li>'
+        return f'<li><span class="b-ic">{img_tag(ben_ic(src), "", 500, 500, sizes="44px")}</span><h3>{esc(t)}</h3><p>{d}</p>{more}</li>'
     # one connected section: the approved introduction, then the benefits it leads into
     ben = sec4(f'<div class="main"><p class="statement-sm wide">{esc(n["i1"])}</p><p class="intro-2">{esc(n["i2"])}</p>'
                f'<h3 class="sub-h">Benefits of using our FOD prevention products</h3></div>'
@@ -454,8 +454,21 @@ if WHY_PATH in ARTICLES: ARTICLES.remove(WHY_PATH)
 if WHY_PATH in LIVE_ARTICLES: LIVE_ARTICLES.remove(WHY_PATH)
 PAGES[WHY_PATH]['type'] = 'page'
 PAGES[WHY_PATH]['meta_title'] = 'Why Choose TheCanKey: Benefits for Turbine Oil Servicing'
+# Torben calls them distributors (emails and hub), so the page's search title and description say so too
+PAGES['/local-dealer/']['meta_title'] = 'Find a Distributor of TheCanKey FOD Prevention Products'
+PAGES['/local-dealer/']['meta_description'] = 'Find a TheCanKey distributor near you. Our distributors stock the turbine oil can opener, FunnelCap, DustCap and FOD Bag for operators and MROs worldwide.'
+
+def ben_ic(src):
+    """Benefit icon: the draft's icon, trimmed to one size, one stroke weight and one colour (raw/media/2026/12/ben-*.webp)."""
+    n = src.rsplit('/', 1)[1].split('.')[0].split('_')[0].lower()
+    return f'/wp-content/uploads/2026/12/ben-{n}.webp'
 
 def why_page(p):
+    # the benefit icons from the approved homepage draft, matched by benefit name (same icons as the homepage tiles)
+    global WHY_ICONS
+    WHY_ICONS = {k: src for t, _, src in newhome_parts()['ben'] for k in BENEFIT_PROOF if t.lower().startswith(k)}
+    # Brand recognition has no icon in the draft; the live site's own LOGO badge icon from the same set fills the gap
+    WHY_ICONS.setdefault('brand', re.sub(r'[^/]+$', '76.webp', next(iter(WHY_ICONS.values()))))
     soup = BeautifulSoup(p['html'], 'html.parser')
     ps = soup.find_all('p')
     intro = next(x for x in ps if x.get_text().startswith('We are aircraft engineers'))
@@ -482,7 +495,9 @@ def why_page(p):
             for a in body.find_all('a'): a.unwrap()          # the tile's own link is the only link, as on the homepage
             if key: more = f'<a class="more" href="{link(BENEFIT_PROOF[key][0])}"><span>{BENEFIT_PROOF[key][1]}</span>{ICON["arrow"]}</a>'
             txt = re.sub(r'\s+', ' ', body.decode_contents()).strip().replace('..', '.').replace(' ,', ',').replace('.), ', ', ')
-            tiles.append(f'<li><h3>{esc(sc(b.get_text(strip=True)))}</h3><p>{fix_links(txt)}</p>{more}</li>')
+            ic = WHY_ICONS.get(key)
+            ic = f'<span class="b-ic">{img_tag(ben_ic(ic), "", 500, 500, sizes="44px")}</span>' if ic else ''
+            tiles.append(f'<li>{ic}<h3>{esc(sc(b.get_text(strip=True)))}</h3><p>{fix_links(txt)}</p>{more}</li>')
             i += 2; continue
         i += 1
     for a in intro.find_all('a'):
@@ -491,7 +506,7 @@ def why_page(p):
     main = (top4(crumbs, 'Why choose TheCanKey?', '', f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("See the Saybolt test results", "/material-quality/", "line", False)}</div>')
         + sec4(f'<div class="main"><p class="statement-sm">{fix_links(re.sub(chr(10), " ", intro.decode_contents()))}</p></div>',
                label='Who we are', h2='Aircraft engineers, passionate about FOD prevention', sid='s-intro')
-        + sec4(f'<div class="full"><ul class="feats four">{"".join(tiles)}</ul></div>', soft=True, label='Benefits', h2='Benefits of using our FOD prevention products', sid='s-ben')
+        + sec4(f'<div class="full"><ul class="feats four icons">{"".join(tiles)}</ul></div>', soft=True, label='Benefits', h2='Benefits of using our FOD prevention products', sid='s-ben')
         + sec4(f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2024/06/cankey.jpg", "Wall of TheCanKey openers printed with customer logos", 654, 960, sizes="(min-width: 1024px) 400px, 100vw")}</figure>'
                f'<div class="tor-text"><p class="statement-sm">Our products have already been embraced and used by many, and are distributed by selected retail partners.</p>'
                f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a distributor</a><a href="{link("/global-footprint/")}">Global footprint</a></p></div></div>',

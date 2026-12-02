@@ -662,7 +662,8 @@ main p{max-width:72ch}
 .a-meta a{color:var(--text);text-decoration:none}.a-meta a:hover{text-decoration:underline}
 .a-hero{margin-top:var(--space-7)}
 .a-hero img{width:100%;border-radius:var(--radius-l);aspect-ratio:7/4;object-fit:cover}
-.a-grid{padding:var(--space-8) var(--gutter) var(--space-9);align-items:start}
+.a-grid{padding:var(--space-8) var(--gutter);align-items:start}
+@media(min-width:1024px){.a-grid{padding-bottom:var(--space-9)}}
 .prose4{grid-column:1/-1;min-width:0;font-size:1.125rem;line-height:1.65}
 @media(min-width:1024px){.prose4{grid-column:1/9}.a-side{grid-column:10/13;align-self:stretch}}
 .prose4>*+*{margin-top:1.1em}
@@ -940,17 +941,14 @@ html:not(.js) .share .js-only{display:none}
 @media(max-width:1023px){.nav .mega-in.wrap{width:auto;max-width:none;padding:0;margin:0;gap:var(--space-5)}}
 @media(min-width:1024px){.mc-img img{padding:0;mix-blend-mode:normal;object-fit:cover}}
 @media(min-width:1024px){.mc-img img{object-fit:contain;aspect-ratio:5/4}}
-/* ------------------------------------------------ header: larger logo at the top, compact and white once the page scrolls */
+/* ------------------------------------------------ header: one logo size and one bar height; turns white once the page scrolls */
 @media(min-width:1024px){
   :root{--header-h:88px}
-  .logo img{height:50px;transition:height var(--dur-small) var(--ease-out)}
-  .site-header .bar{transition:min-height var(--dur-small) var(--ease-out)}
-  html.scrolled .logo img{height:40px}
-  html.scrolled .site-header .bar{min-height:68px}
+  .logo img{height:50px}
   html.scrolled .site-header{color:var(--text);background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line)}
   html.scrolled .site-header .logo .on-dark{display:none}
   html.scrolled .site-header .logo .on-light{display:block}
-  /* menus hang from the header itself, so they follow it when it shrinks */
+  /* menus hang from the header itself */
   .nav details.mega>.panel{position:absolute;top:100%;max-height:calc(100vh - 100%)}
   .site-header:has(details.mega[open])::after{position:absolute;inset:100% 0 auto 0;height:100vh}
 }
@@ -1016,3 +1014,44 @@ html:not(.js) .share .js-only{display:none}
   .site-footer p a,.site-footer .f-logo,.site-footer address a{min-height:44px!important;display:inline-flex!important;align-items:center}
 }
 @media(max-width:1023px){.site-header .logo{display:inline-flex;align-items:center;min-height:44px}}
+/* ------------------------------------------------ one vertical rhythm on every page
+   content to panel and panel to content: the section padding (112 desktop, 72 phone), never more;
+   panel to panel (a grey panel above the footer): the same 20px as the panel's side inset */
+.sec :is(.wrap,.main,.full,.pbody,.body,.mission,.lab,.tor-text)>:last-child{margin-bottom:0}
+.sec .table-wrap:last-child>table:last-child{margin-bottom:0}
+.site-footer{margin-top:0}
+@media(min-width:1024px){
+  .site-footer{margin-bottom:var(--panel-inset)}
+  body:has(main>:last-child:is(.soft,.band)) .site-footer{margin-top:var(--panel-inset)}
+}
+/* the red call-to-action band: a panel inside the content width, with a full section gap on both sides */
+.band{padding:0}
+@media(min-width:1024px){.band{padding:0}}
+.band:has(+ :is(.soft,.end.soft,.hero-in)){margin-bottom:var(--space-8)}
+:is(.soft,.end.soft)+.band{margin-top:var(--space-8)}
+@media(min-width:1024px){.band:has(+ :is(.soft,.end.soft,.hero-in)){margin-bottom:var(--space-9)}:is(.soft,.end.soft)+.band{margin-top:var(--space-9)}}
+/* links under benefit tiles: the arrow stays with the words */
+.feats li>.more{align-self:flex-start}
+.sr-all>.sr-group:first-child>h2:first-child{margin-top:0}
+.sr-status:empty{margin:0;min-height:0;height:0}
+/* the first thing in a section or an article body never adds space above the section padding */
+.prose4>:first-child,.end .wrap>.label:first-child,.sec .wrap>.label:first-child{margin-top:0}
+.sr-status:empty+.sr-all{margin-top:0}
+/* benefit tiles: icon, title, text and link sit on shared rows, so titles that wrap never push one card's text out of line */
+@supports (grid-template-rows:subgrid){
+  .feats.icons{grid-auto-flow:row dense}
+  .feats.icons>li{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start}
+  .feats.icons>li>.more{align-self:end}
+}
+/* cards always stand out from their section: grey cards on white sections, white cards on grey sections
+   (sections alternate automatically, so a card can land on either) */
+.sec:not(.soft) :is(.buy2>li,.form-box,.contact4,.feats li){background:var(--surface-soft)}
+.sec.soft :is(.tiles>li,.card,.feats li,.buy2>li,.form-box,.contact4){background:#fff}
+.sec:not(.soft) .docs4 a{background:var(--surface-soft)}
+.sec:not(.soft) .docs4 a:hover{background:#ecece9}
+.docs4 small{white-space:nowrap}
+.docs4 a{padding-block:var(--space-3)}
+/* small links people tap: at least 44px tall without changing how they look */
+.bb-faq{display:inline-flex;align-items:center;min-height:44px}
+.linklike{min-height:44px;padding-block:8px}
+:is(.sec,.end) .wrap>.g12:first-child>.label:first-child{margin-top:0}

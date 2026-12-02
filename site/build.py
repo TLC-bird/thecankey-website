@@ -881,7 +881,13 @@ def write(path, html_text):
     else: target = (TMP / path.strip('/') / 'index.html') if path != '/' else TMP / 'index.html'
     target.parent.mkdir(parents=True, exist_ok=True)
     html_text = re.sub('[\u26a0\u2757\U0001F300-\U0001FAFF]\ufe0f?[ \u00a0]*', '', html_text)  # style guide: no emojis, anywhere
+    html_text = re.sub(r"(?:\s*<br\s*/?>)+\s*</p>", "</p>", html_text)  # a line break at the end of a paragraph only adds an empty line
     # every page: the page photo under a text-only title, and grey and white sections alternating (pages4.py)
+    # a section with no words and no pictures (an empty category description, say) is dropped, so no blank grey panel shows
+    def _empty(sm):
+        inner = sm.group(0)
+        return '' if not re.sub(r'<[^>]+>|\s|&nbsp;', '', inner) and not re.search(r'<(img|svg|iframe|video|form|input)\b', inner) else inner
+    html_text = re.sub(r'<section class="sec[^"]*"[^>]*>(?:(?!<section\b).)*?</section>', _empty, html_text, flags=re.S)
     m = re.search(r'(<main id="main"[^>]*>)(.*)(</main>)', html_text, flags=re.S)
     if m and (path in PAGES or path in HOME_OPTIONS):
         html_text = html_text[:m.start(2)] + page_rhythm(page_hero(PAGES.get(path, {}), m.group(2))) + html_text[m.end(2):]

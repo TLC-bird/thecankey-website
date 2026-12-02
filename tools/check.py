@@ -51,5 +51,27 @@ for f in sorted(D.rglob('*.html')):
     for j in s.find_all('script', type='application/ld+json'):
         try: json.loads(j.string)
         except Exception as e: P(f'bad json-ld {e}')
+# keyword plan (site/content/keywords.json): every indexable page has one primary and one secondary keyword,
+# no two pages share a primary, and the primary appears in the page's title or H1 and in its title or description
+KW = pathlib.Path('site/content/keywords.json')
+if KW.exists():
+    kw = json.load(open(KW))
+    stem = lambda w: re.sub(r'(ing|ed|s)$', '', w.lower())
+    words = lambda t: {stem(w) for w in re.findall(r"[a-z0-9][a-z0-9.+-]*", t.lower())}
+    seen = {}
+    for f in sorted(D.rglob('*.html')):
+        rel = '/' + str(f.relative_to(D)).replace('index.html', '')
+        h = f.read_text(); s = BeautifulSoup(h, 'html.parser')
+        robots = (s.find('meta', attrs={'name': 'robots'}) or {}).get('content', '')
+        if 'noindex' in robots or rel in ('/404.html',) or s.find('link', rel='canonical') is None: continue
+        k = kw.get(rel)
+        if not k or not k.get('primary') or not k.get('secondary'): problems.append((rel, 'no primary and secondary keyword in keywords.json')); continue
+        if k['primary'] in seen: problems.append((rel, f'primary keyword "{k["primary"]}" also used by {seen[k["primary"]]}'))
+        seen[k['primary']] = rel
+        t = s.title.string or ''; h1 = s.h1.get_text(' ') if s.h1 else ''
+        d = (s.find('meta', attrs={'name': 'description'}) or {}).get('content', '')
+        need = words(k['primary'])
+        if not need <= words(t + ' ' + h1): problems.append((rel, f'primary "{k["primary"]}" not in title or H1'))
+        if not need <= words(t + ' ' + d): problems.append((rel, f'primary "{k["primary"]}" not in title or description'))
 for p, m in problems: print(p, '|', m)
 print(len(built), 'pages,', len(problems), 'problems')

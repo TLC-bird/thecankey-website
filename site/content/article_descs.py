@@ -1,4 +1,5 @@
 D = {
+'/turbine-oil-contamination-prevention-helicopter-servicing/': 'How feedback from Escadron Hélicoptère 01.065 Alpilles is shaping the next FunnelCap, and what it shows about oil contamination in helicopter servicing.',
 '/oil-debris-analysis-three-witnesses/': 'Chip detector, oil filter and oil sample each tell part of the engine wear story. Keep the debris from all three and oil debris analysis sees the whole picture.',
 '/one-punch-1000-particles/': 'One basic question is rarely asked: what happens at the exact moment someone punches a hole in a turbine oil can with a screwdriver? The lab found the answer.',
 '/the-forgotten-fod-why-turbine-oil-contamination-starts-the-moment-the-can-is-opened/': 'Aviation controls the debris it can see. The debris it cannot see goes straight into the oil at one ordinary moment: when the turbine oil can is opened.',
