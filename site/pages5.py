@@ -584,3 +584,4 @@ def author_v6(p):
     out = re.sub(r'<ul class="alist">.*?</ul><a class="more" href="[^"]*"><span>Knowledge hub</span>',
                  lambda m: f'<ul class="rcards acards">{latest}</ul><a class="more" href="{link("/articles/")}"><span>All {len(LIVE_ARTICLES)} articles</span>', out, count=1, flags=re.S)
     return out.replace(f'Articles by {esc(PERSON["name"])}</h2>', 'Latest articles by Torben</h2>', 1)
+PAGES['/retailer/']['meta_description'] = "Become a distributor: join TheCanKey's network and stock certified FOD-free oil servicing tools, from the turbine oil can opener to the FunnelCap and DustCap."
