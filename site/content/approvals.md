@@ -29,3 +29,16 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - FOD Bag category redirect and new homepage title.
 - "over 400 customers" vs 520+; map shows 56 countries / 472 clients vs 520+ / 60+.
 - FunnelCap Bottle Cap "[confirm...]" placeholder; privacy policy is boilerplate; cookie policy text.
+
+## Round 3 (2 Dec): all articles, navigation, staging
+- New SEO titles for 33 articles and new meta descriptions for 40 (kept to 50-60 and 145-160 characters, built from each article's own wording): see content/article_titles.py and content/article_descs.py. Body text unchanged.
+- Three articles left out until the merges are approved: why-fod-shortens-turbine-engine-bearing-life-2, nato-stock-number-...-2, get-your-own-customized-turbine-oil-can-openers (the -2 version is built).
+- Navigation: Products / Where to buy (All products and prices, Find a dealer near you, Become a retailer) / Resources / About (adds "Meet Torben").
+- New linking lines between the dealer and retailer pages ("Want to stock TheCanKey?", "Looking to buy for your own team?").
+- Footer line changed from "made by TheCanKey ApS" to "from TheCanKey ApS", because the quality manual says there is no in-house production.
+- Old in-text links fixed: /home/material-quality/, /blog/, /news/, /fod-blog/, /product/funnelcap/, the x-50 special offer product, /sign-up-for-our-fod-blog/ (no newsletter page exists).
+
+## Needed from Torben to close gaps
+- CVR number (and VAT number) for the footer and terms: EU law asks for the company registration number on the website; it is not on the current site.
+- Newsletter: Mailchimp has 4,359 subscribers but the site has no signup form. Need the Mailchimp signup form address and his OK on the consent wording.
+- Product videos for product pages (8 YouTube links exist in articles), if he wants them on the product pages.
