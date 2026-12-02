@@ -351,3 +351,61 @@ def delivery_page(p):
            'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow', 'merchantReturnDays': 30,
            'returnMethod': 'https://schema.org/ReturnByMail', 'returnFees': 'https://schema.org/ReturnShippingFees'}
     return shell(p, main, [webpage_ld(p, name='Delivery and returns'), pol], crumbs=crumbs)
+
+# ---------------------------------------------------------------- homepage option E: research-led hybrid
+def home_e(p):
+    """E: what it is and the product range first (Baymard: show the catalogue's breadth; B2B buyers look for products first),
+    proof next to the claim it supports, the two buying routes the sales data shows (direct and dealers), the real person behind it."""
+    n = newhome_parts()
+    faq = {q: a for q, a in n['faq']}
+    one = PAGES['/product/thecankey-printed-1-color/']; im = first_image(one)
+    hero = (f'<header class="dhero" aria-labelledby="h1"><div class="wrap g12">'
+            f'<div class="dh-text"><p class="label">TheCanKey, since 2006</p>'
+            f'<h1 id="h1" data-edit="title">FOD prevention products for turbine engines</h1>'
+            f'<p class="lead" data-edit="lead">TheCanKey opens the can without adding metal. Saybolt certified FOD-free: 0.00023% new, 0.00032% used. Trusted by 520+ clients in 60+ countries.</p>'
+            f'<div class="actions">{btn4("Shop all products", "/products/")}'
+            f'<a class="btn btn-line" href="{link(CATALOGUE)}">Download the 2026 catalogue</a></div></div>'
+            f'<figure class="dh-img">{img_tag(im["src"], im["alt"], im["size"][0], im["size"][1], sizes="(min-width: 1024px) 560px, 100vw", eager=True)}'
+            f'<figcaption><a href="{link(one["path"])}">{esc(pname(one))}</a><span>From {money0(low_price([one["path"]]))} each</span></figcaption></figure></div></header>')
+    best = [PAGES[x] for x in ('/product/thecankey-printed-1-color/', '/product/thecankey-non-printed/', '/product/thecankey-printed-2-colors/')]
+    prods = sec4(f'<div class="full">{cat_cards()}</div>'
+                 f'<div class="full best"><h3 class="best-h">Best sellers</h3>{prod_cards(best)}</div>',
+                 soft=True, label='Products', h2='Shop FOD prevention products', sid='s-prod')
+    q_how = 'How does FOD enter a turbine engine during oil servicing?'
+    rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in [
+        ('Material', 'Metal', 'Reinforced composite polymer'),
+        ('What goes into the oil', 'Small metal fragments, often invisible, that pass through standard oil filters',
+         '0.00023% by weight with a new opener, 0.00032% after 150 openings, tested by Saybolt Laboratories')])
+    first = BeautifulSoup(faq[q_how], 'html.parser').get_text().split('. ')[0].rstrip('.') + '.'
+    compare = sec4(f'<div class="main"><p class="statement-sm">{esc(first)}</p>'
+                   f'<div class="table-wrap"><table class="cmp"><caption class="sr">Screwdriver or multi-tool compared with TheCanKey</caption>'
+                   f'<thead><tr><td></td><th scope="col">Screwdriver or multi-tool</th><th scope="col">TheCanKey</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                   f'<a class="more" href="{link("/material-quality/")}"><span>See the Saybolt test results</span>{ICON["arrow"]}</a></div>'
+                   f'<div class="shots full"><figure class="shot">{img_tag("/wp-content/uploads/2026/07/screwdriver-test-result-768x737.webp", "Torben Biehl Jensen punching a hole in a turbine oil can lid with a screwdriver.", 768, 737, sizes="(min-width: 700px) 40vw, 100vw")}<figcaption>Punching a hole in a can lid with a screwdriver</figcaption></figure>'
+                   f'<figure class="shot">{img_tag("/wp-content/uploads/2026/10/sem-turbine-oil-can-particles-one-screwdriver-punch.webp", "Scanning electron microscope image of metal particles collected from one screwdriver punch through a turbine oil can", sizes="(min-width: 700px) 58vw, 100vw")}<figcaption>More than 1,000 particles from one screwdriver punch, under the microscope</figcaption></figure></div>',
+                   label='Why it matters', h2='Screwdriver or TheCanKey', sid='s-compare')
+    case = sec4('<div class="main"><p class="statement-sm">Avincis Aviation Norway AS operates air ambulance services with ten Textron Aviation Beechcraft King Air 250 aircraft, in service since July 2019.</p></div>'
+                '<div class="full"><ul class="tiles" aria-label="Avincis Aviation Norway results"><li class="t-dark"><span>King Air 250 aircraft</span><b>10</b></li>'
+                '<li><span>Engine hours</span><b>105,000</b></li><li><span>TBO hours extended</span><b class="sm">3,600→5,600</b></li><li class="t-red"><span>Invested in openers, estimated saving</span><b class="sm">$1,800 → $7M</b></li></ul>'
+                f'<a class="more" href="{link("/fod-guide/")}#s21"><span>Read the case in the FOD Prevention Guide</span>{ICON["arrow"]}</a></div>',
+                soft=True, label='A fleet result', h2='$1,800 in openers, $7 million saved', sid='s-case')
+    logo = sec4('<div class="main"><p class="statement-sm">Most promotional gifts end up in a drawer. TheCanKey does not. It lives on a key ring or in a flight bag, used every time a can of turbine oil is opened, keeping your brand in your customer’s hand and showing your commitment to aviation safety.</p>'
+                '<ol class="steps4"><li>Select the number of can openers and the color you need.</li><li>Upload your logo as a PDF or similar graphics file, or email it to tj@thecankey.com.</li><li>Approve the e-proof we send you, then printing begins.</li></ol>'
+                f'<div class="actions">{btn4("Shop printed openers", "/product-category/thecankey/", "line", False)}<a class="more" href="{link("/contact-us/")}"><span>Ask Torben for a quote</span>{ICON["arrow"]}</a></div></div>',
+                label='Logo branded', h2='A gift that gets used, not filed away', sid='s-logo')
+    buy = sec4('<div class="full"><ul class="buy2">'
+               f'<li><h3>Order direct</h3><p>Order online with prices shown, or ask for a quote for larger and printed orders. Worldwide delivery with DHL and FedEx.</p>'
+               f'<p class="b2-links"><a href="{link("/products/")}">All products and prices</a><a href="{link("/delivery-and-returns/")}">Delivery and returns</a></p></li>'
+               f'<li><h3>Buy from a dealer</h3>{retail_logos()}'
+               f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a dealer near you</a><a href="{link("/retailer/")}">Become a retailer</a></p></li></ul></div>',
+               soft=True, label='Where to buy', h2='Buy direct or from a dealer', sid='s-buy')
+    tor = sec4(f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2026/12/torben-ec120-helicopter.jpg", "Torben Biehl Jensen working on an Airbus EC120 helicopter", 1600, 720, sizes="(min-width: 1024px) 700px, 100vw")}</figure>'
+               f'<div class="tor-text"><p class="statement-sm">{esc(PERSON["description"])}</p>'
+               f'<a class="more" href="{link("/author/torben-biehl-jensen/")}"><span>Meet Torben</span>{ICON["arrow"]}</a></div></div>',
+               label='Who is behind it', h2='From an aircraft engineer, since 2006', sid='s-tor')
+    pick = [x for x in n['quotes'] if x[1] in ('Paul Murray', 'Stephen Gosling', 'Gary Hueser')]
+    say = sec4(f'<div class="full">{quote_list(pick)}</div>', soft=True, label='What our clients say', h2='Trusted by aviation professionals around the world', sid='s-say')
+    fq = [(q, a) for q, a in n['faq'] if q != q_how][:4]
+    fq += [(q, a) for g in faq_groups(PAGES['/faq/']['html']) for q, a in g[1] if q in ('What is the standard delivery time?',)]
+    faqs = sec4(f'<div class="main">{accordion(fq, "hf")}<a class="more" href="{link("/faq/")}"><span>See all questions</span>{ICON["arrow"]}</a></div>', label='Common questions', h2='Before you order', sid='s-faq')
+    return home_shell(p, hero + logo_strip() + prods + compare + case + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq}, dark=False)

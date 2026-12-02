@@ -246,7 +246,7 @@ def head(p, title, desc, image=None, og_type='article', extra_ld=()):
 {ga}<script type="application/ld+json">{ld}</script>
 </head>'''
 
-PREVIEW_NAMES = {'/articles/': 'Articles (all, with filters)', '/oil-debris-analysis-three-witnesses/': 'Article: Oil debris analysis', '/turbine-engine-oil-analysis-interpretation/': 'Article (draft): SOAP oil analysis', '/author/torben-biehl-jensen/': 'Author: Torben', '/search/': 'Search', '/?a': 'Homepage option A: the story', '/?b': 'Homepage option B: shop first', '/?c': 'Homepage option C: the evidence', '/?d': 'Homepage option D: results first', '/about-us/': 'About', '/material-quality/': 'Material quality', '/contact-us/': 'Contact', '/nato-stock-number-fod-free-turbine-oil-can-opener/': 'Article'}
+PREVIEW_NAMES = {'/articles/': 'Articles (all, with filters)', '/oil-debris-analysis-three-witnesses/': 'Article: Oil debris analysis', '/turbine-engine-oil-analysis-interpretation/': 'Article (draft): SOAP oil analysis', '/author/torben-biehl-jensen/': 'Author: Torben', '/search/': 'Search', '/?a': 'Homepage option A: the story', '/?b': 'Homepage option B: shop first', '/?c': 'Homepage option C: the evidence', '/?d': 'Homepage option D: results first', '/?e': 'Homepage option E: research-led hybrid', '/about-us/': 'About', '/material-quality/': 'Material quality', '/contact-us/': 'Contact', '/nato-stock-number-fod-free-turbine-oil-can-opener/': 'Article'}
 
 def preview_bar():
     if not PREVIEW or len(PREVIEW_FILES) < 2: return ''
@@ -824,9 +824,9 @@ V4_PAGES = {'/articles/': articles_page, '/delivery-and-returns/': delivery_page
             '/fod-guide/': guide_page, '/global-footprint/': footprint_page, '/retailer/': retailer_v5, '/local-dealer/': local_dealer_v5,
             '/knowledge-hub/': knowledge_page, '/privacy-policy/': legal_page, '/terms-and-conditions/': legal_page, '/cookie-policy/': cookie_page,
             '/404.html': notfound_page}
-HOME_OPTIONS = {'/?a': home_a, '/?b': home_b, '/?c': home_c, '/?d': home_d}
+HOME_OPTIONS = {'/?a': home_a, '/?b': home_b, '/?c': home_c, '/?d': home_d, '/?e': home_e}
 # pages this phase builds (articles, the articles list and the author page come later)
-SCOPE = ['/?a', '/?b', '/?c', '/?d', '/about-us/', '/products/'] + [c for c in CAT_ORDER if c != '/product-category/fod-bag/'] + sorted(PRODUCT_PATHS, key=lambda p: PROD_ORDER.index(p.strip('/').split('/')[-1])) + [
+SCOPE = ['/?a', '/?b', '/?c', '/?d', '/?e', '/about-us/', '/products/'] + [c for c in CAT_ORDER if c != '/product-category/fod-bag/'] + sorted(PRODUCT_PATHS, key=lambda p: PROD_ORDER.index(p.strip('/').split('/')[-1])) + [
          '/material-quality/', '/faq/', '/fod-guide/', '/global-footprint/', '/retailer/', '/local-dealer/', '/knowledge-hub/', '/contact-us/',
          '/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/404.html'] + ['/articles/', '/delivery-and-returns/'] + ARTICLES + ['/author/torben-biehl-jensen/', '/search/']
 
