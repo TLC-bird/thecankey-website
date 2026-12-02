@@ -259,13 +259,13 @@ CAT_PDF = '/wp-content/uploads/2026/07/TheCanKey_Catalogue_2026.pdf'
 MEGA = {
     'buy': ([('Order direct', '/products/', 'Prices shown online. Worldwide delivery with DHL and FedEx.',
               [('All products and prices', '/products/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]),
-             ('Buy from a dealer', '/local-dealer/', 'Aviation shops in the Americas, Europe and Africa.',
-              [('Find a dealer', '/local-dealer/'), ('Dealers in the Americas', '/local-dealer/?region=americas'), ('Dealers in Europe', '/local-dealer/?region=europe'), ('Dealers in Africa', '/local-dealer/?region=africa')])],
+             ('Buy from a retail partner', '/local-dealer/', 'Aviation shops in the Americas, Europe and Africa.',
+              [('Find a retail partner', '/local-dealer/'), ('In the Americas', '/local-dealer/?region=americas'), ('In Europe', '/local-dealer/?region=europe'), ('In Africa', '/local-dealer/?region=africa')])],
             ('Larger or printed order?', 'Ask for a quote with your quantity and logo.', 'Ask for a quote', '/contact-us/', None)),
     'resources': ([('Articles', '/articles/', 'FOD prevention articles by Torben Biehl Jensen.',
                     [('Latest articles', '/articles/'), ('Engine health', '/articles/?topic=engine-health'), ('Oil servicing', '/articles/?topic=oil-servicing'), ('Client stories', '/articles/?topic=client-stories')]),
                    ('Learn', '/knowledge-hub/', 'Guides, answers and videos.',
-                    [('FAQ', '/faq/'), ('Knowledge hub', '/knowledge-hub/'), ('2026 catalogue (PDF)', CAT_PDF), ('YouTube channel', 'https://www.youtube.com/@TheCanKeyFOD')])],
+                    [('FAQ', '/faq/'), ('Knowledge hub', '/knowledge-hub/'), ('2026 catalog (PDF)', CAT_PDF), ('YouTube channel', 'https://www.youtube.com/@TheCanKeyFOD')])],
                   ('FOD Prevention Guide', 'A free 37-page guide to preventing FOD in turbine oil servicing.', 'Get the FOD Guide', '/fod-guide/', None)),
     'about': ([('TheCanKey', '/about-us/', 'Aircraft engineers making FOD prevention products since 2006.',
                 [('About us', '/about-us/'), ('Why choose TheCanKey', '/why-choose-thecankey/'), ('Global footprint', '/global-footprint/'), ('Meet Torben', '/author/torben-biehl-jensen/')]),
@@ -298,7 +298,7 @@ def mega_panel(key):
     if key == 'products':
         img = {name: src for u, name, src, alt in CAT_CARDS}
         cols = ''.join(mega_col(c['title'], c['url'], c['note'], c['items'], img.get(c['title'])) for c in NAV['products'])
-        feat = mega_feature('products', '2026 catalogue', 'Every product, size and print option in one PDF.', 'Download', CAT_PDF)
+        feat = mega_feature('products', '2026 catalog', 'Every product, size and print option in one PDF.', 'Download', CAT_PDF)
         n = 'five'
     else:
         cs, (title, text, cta, url, big) = MEGA[key]
@@ -345,7 +345,7 @@ def crumbs_ld(items):
 def footer():
     col = lambda title, items: f'<div class="f-col"><h2>{title}</h2><ul>' + ''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in items) + '</ul></div>'
     products = [(c['title'], c['url']) for c in NAV['products']] + [('All products', '/products/'), ('Shop', '/products/shop/')]
-    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a dealer', '/local-dealer/'), ('Become a dealer', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
+    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a retail partner', '/local-dealer/'), ('Become a retail partner', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
     social = ''.join(f'<a href="{u}" aria-label="TheCanKey on {n}" rel="noopener" target="_blank">{ICON[n]}</a>' for n, u in NAV['social'])
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="f-top">
@@ -645,9 +645,10 @@ def header_v4():
                   f'<img class="on-light" src="{asset("assets/img/thecankey-logo.webp")}" width="400" height="122" alt="TheCanKey, FOD Prevention Products, 20 years">')
     h = h.replace(f'<div class="header-actions">\n<a class="icon-link" href="{link("/cart/")}" aria-label="Cart">{ICON["cart"]}</a>\n<a class="btn btn-primary" href="{link("/contact-us/")}">Contact us</a>',
                   f'<div class="header-actions">\n<a class="icon-link search-open" href="{link("/search/")}" aria-label="Search" data-index="{asset("search-index.json")}">{SEARCH_ICON}</a>\n'
+                  f'<a class="icon-link" href="{link("/my-account/")}" aria-label="Your account" title="Your account">{ICON["user"]}</a>\n'
                   f'<a class="icon-link" href="{link("/cart/")}" aria-label="Cart">{ICON["cart"]}</a>\n{btn4("Contact us", "/contact-us/")}')
     h = h.replace(f'<div class="mobile-cta"><a class="btn btn-primary" href="{link("/contact-us/")}">Contact us</a></div>',
-                  f'<div class="mobile-cta">{btn4("Contact us", "/contact-us/")}</div>')
+                  f'<div class="mobile-cta">{btn4("Contact us", "/contact-us/")}<a class="m-account" href="{link("/my-account/")}">{ICON["user"]}Your account</a></div>')
     assert 'utility' not in h and 'on-light' in h and h.count('class="ic"') >= 2, 'header_v4 replacements failed'
     return h
 
@@ -847,6 +848,20 @@ exec(open(ROOT / 'pages4.py', encoding='utf-8').read())
 exec(open(ROOT / 'pages5.py', encoding='utf-8').read())
 
 # ---------------------------------------------------------------- build
+# Image frames and the shape each one shows its photo in. A photo whose own shape differs by more than 12%
+# is shown whole instead (class "natural"), so nothing is ever cut off: heads, products, text in graphics.
+FRAME_RATIO = {'rc-img': 16 / 9, 'a-hero': 16 / 9, 'phero': 16 / 9, 'tor-img': 16 / 9, 'mf-img': 16 / 9}
+def no_crop(html_text):
+    def fix(m):
+        cls, img = m.group(2), m.group(3)
+        key = next((k for k in FRAME_RATIO if k in cls.split()), None)
+        wh = re.search(r'width="(\d+)" height="(\d+)"', img)
+        if not key or not wh: return m.group(0)
+        nat = int(wh.group(1)) / int(wh.group(2)); fr = FRAME_RATIO[key]
+        if abs(nat / fr - 1) <= 0.12: return m.group(0)
+        return m.group(0).replace(f'class="{cls}"', f'class="{cls} natural"', 1)
+    return re.sub(r'<(div|figure|span|a) class="([^"]*)"[^>]*>\s*(<img [^>]*>)', fix, html_text)
+
 def write(path, html_text):
     if PREVIEW: target = TMP / PREVIEW_FILES[path]
     elif path == '/404.html': target = TMP / '404.html'
@@ -857,6 +872,7 @@ def write(path, html_text):
     m = re.search(r'(<main id="main"[^>]*>)(.*)(</main>)', html_text, flags=re.S)
     if m and (path in PAGES or path in HOME_OPTIONS):
         html_text = html_text[:m.start(2)] + page_rhythm(page_hero(PAGES.get(path, {}), m.group(2))) + html_text[m.end(2):]
+    html_text = no_crop(html_text)
     if STAGING:
         html_text = re.sub(r'<meta name="robots"[^>]*>\n?', '', html_text)
         html_text = html_text.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)

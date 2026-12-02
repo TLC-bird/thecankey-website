@@ -4,6 +4,10 @@
   const desktop = window.matchMedia('(min-width: 1024px)');
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+  /* header: compact once the page has scrolled */
+  const onScroll = () => html.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive: true});
+
   /* mobile menu */
   const burger = document.querySelector('.burger');
   const nav = document.getElementById('site-nav');

@@ -34,7 +34,7 @@ PAGE_HERO = {
     '/why-choose-thecankey/': ('/wp-content/uploads/2026/07/oil-fill-engine-bay.webp', 'Engineer filling turbine oil in an open engine bay'),
     '/material-quality/': ('/wp-content/uploads/2026/11/oil-debris-analysis-three-witnesses.webp', 'Oil filter, chip detector and oil sample bottle on a workbench'),
     '/local-dealer/': ('/wp-content/uploads/2026/07/engine-in-hangar.webp', 'Turbine engine on a stand in a maintenance hangar'),
-    '/retailer/': ('/wp-content/uploads/2024/07/image4-1024x768.webp', 'TheCanKey stand at an aviation trade show'),
+    '/retailer/': ('/wp-content/uploads/2026/09/netjets-fod-prevention-thecankey-openers.webp', 'Boxes of red TheCanKey openers ready to ship'),
     '/knowledge-hub/': ('/wp-content/uploads/2026/07/cockpit-chip-warning.webp', 'Cockpit instrument panel with warning lights'),
     '/contact-us/': ('/wp-content/uploads/2023/03/tck01.webp', 'Torben Biehl Jensen pouring turbine oil through a FunnelCap'),
     '/delivery-and-returns/': ('/wp-content/uploads/2024/09/cankeys-1024x691.webp', 'Rows of logo printed TheCanKey openers ready to ship'),
@@ -166,10 +166,10 @@ def first_image(p):
 
 # category cards, wording and "from" prices as on the live products page
 CAT_CARDS = [
-    ('/product-category/thecankey/', 'TheCanKey', '/wp-content/uploads/2024/05/4.png', 'TheCanKey turbine oil can opener'),
-    ('/product-category/dust-cap/', 'DustCap', '/wp-content/uploads/2024/05/6.png', 'DustCaps with the FOD reminder logo on an opened turbine oil can'),
-    ('/product-category/funnel-cap/', 'FunnelCap', '/wp-content/uploads/2024/05/5.png', 'FunnelCap with flex hose and two bottle adapters'),
-    ('/product/fod-bag/', 'FOD Bag', '/wp-content/uploads/2024/05/7.png', 'Red TheCanKey FOD Bag with adjustable belt and FOD logo'),
+    ('/product-category/thecankey/', 'TheCanKey', '/wp-content/uploads/2026/12/cat-thecankey.webp', 'TheCanKey turbine oil can opener'),
+    ('/product-category/dust-cap/', 'DustCap', '/wp-content/uploads/2026/12/cat-dustcap.webp', 'DustCaps with the FOD reminder logo on an opened turbine oil can'),
+    ('/product-category/funnel-cap/', 'FunnelCap', '/wp-content/uploads/2026/12/cat-funnelcap.webp', 'FunnelCap with flex hose and two bottle adapters'),
+    ('/product/fod-bag/', 'FOD Bag', '/wp-content/uploads/2026/12/cat-fodbag.webp', 'Red TheCanKey FOD Bag with adjustable belt and FOD logo'),
 ]
 
 def low_price(paths):
@@ -207,9 +207,9 @@ CATALOGUE = '/wp-content/uploads/2026/07/TheCanKey_Catalogue_2026.pdf'
 
 def catalogue_end(title=None, text=None, label='Next step'):
     """Closing block with the catalogue (copy as in the menu) and a quote route."""
-    title = title or '2026 catalogue'
+    title = title or '2026 catalog'
     text = text or 'Every product, size and print option in one PDF.'
-    acts = (f'<div class="actions"><a class="btn btn-primary" href="{link(CATALOGUE)}">Download the catalogue<span class="ic">{ICON["download"]}</span></a>'
+    acts = (f'<div class="actions"><a class="btn btn-primary" href="{link(CATALOGUE)}">Download the catalog<span class="ic">{ICON["download"]}</span></a>'
             f'{btn4("Contact us", "/contact-us/", "line", False)}</div>')
     return (f'<section class="end" aria-labelledby="s-end"><div class="wrap g12"><p class="label">{esc(label)}</p>'
             f'<div class="main e-main"><div><h2 id="s-end">{esc(title)}</h2><p>{esc(text)}</p></div>{acts}</div></div></section>')
@@ -555,10 +555,10 @@ def footprint_page(p):
 
 
 # ---------------------------------------------------------------- retail and dealers
-RETAIL = [('/wp-content/uploads/2024/07/94.png', 'Helicopter Work Aids'), ('/wp-content/uploads/2024/07/95.png', 'Aircraft Spruce & Specialty Co.'),
-          ('/wp-content/uploads/2024/05/66.png', 'Boeing'), ('/wp-content/uploads/2024/07/93.png', 'Pooleys Flight Equipment'),
-          ('/wp-content/uploads/2024/07/96.png', 'SkyGeek'), ('/wp-content/uploads/2024/09/TheCanKey_Logo-2.png', 'SJU Pilot Store'),
-          ('/wp-content/uploads/2024/07/92.png', 'Stahlwille'), ('/wp-content/uploads/2025/09/Untitled-design-19.png', 'Aero Parts Africa')]
+RETAIL = [('/wp-content/uploads/2026/12/partner-94.webp', 'Helicopter Work Aids'), ('/wp-content/uploads/2026/12/partner-95.webp', 'Aircraft Spruce & Specialty Co.'),
+          ('/wp-content/uploads/2026/12/partner-66.webp', 'Boeing'), ('/wp-content/uploads/2026/12/partner-93.webp', 'Pooleys Flight Equipment'),
+          ('/wp-content/uploads/2026/12/partner-96.webp', 'SkyGeek'), ('/wp-content/uploads/2026/12/partner-sju.webp', 'SJU Pilot Store'),
+          ('/wp-content/uploads/2026/12/partner-92.webp', 'Stahlwille'), ('/wp-content/uploads/2026/12/partner-apa.webp', 'Aero Parts Africa')]
 
 def retail_logos():
     li = ''.join(f'<li>{img_tag(src, n + " logo", 500, 500, sizes="160px")}</li>' for src, n in RETAIL)
@@ -852,7 +852,7 @@ def home_d(p):
             f'<h1 id="h1" data-edit="title">Make every oil service FOD free</h1>'
             f'<p class="lead" data-edit="lead">Saybolt certified FOD-free: 0.00023% new, 0.00032% used. Trusted by 520+ clients in 60+ countries.</p>'
             f'<div class="actions">{btn4("Shop all products", "/products/")}'
-            f'<a class="btn btn-line" href="{link(CATALOGUE)}">Download the 2026 catalogue</a></div></div>'
+            f'<a class="btn btn-line" href="{link(CATALOGUE)}">Download the 2026 catalog</a></div></div>'
             f'<figure class="dh-img">{img_tag(im["src"], im["alt"], im["size"][0], im["size"][1], sizes="(min-width: 1024px) 560px, 100vw", eager=True)}'
             f'<figcaption><a href="{link(one["path"])}">{esc(pname(one))}</a><span>From {money0(low_price([one["path"]]))} each</span></figcaption></figure></div></header>')
     strip = ('<section class="astrip" aria-label="At a glance"><div class="wrap"><ul>'

@@ -64,3 +64,17 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Page photos added under the title on Products, Why choose, Material quality, Find a dealer, Become a dealer, Knowledge hub, Contact, Delivery and returns, FAQ, Global footprint and Torben's page. All from TheCanKey's own photo library. Please check each photo suits its page.
 - Article topics: every article now has one topic (Engine health, Oil servicing, FOD awareness, Safety and environment, Client stories, TheCanKey news). The rule is in content/ARTICLE_TOPICS.md. Please check the topic chosen for each article.
 - Knowledge hub: "Latest articles" with the three newest articles.
+
+## Review round (2 Dec, afternoon)
+- Merged articles (301 to the stronger address, by Search Console clicks and GA4 visits):
+  NATO Stock Number: kept the original (176 clicks vs 5), added the closing paragraph from the newer copy.
+  Customized openers: kept the "-2" address (68 clicks, 153 visits vs 10 and 14); nothing unique in the other.
+  Bearing life: kept the original address (7 clicks, 42 visits vs 0 and 13), now with Torben's fuller 2025 text from the copy.
+- Word for partners: "retail partner" (Torben's own term, 8 uses on the old site; "dealer" 3, "distributor" only for customers). Pages: "Find a retail partner", "Become a retail partner". On Find a retail partner, Torben's two intro lines say "retail partners" instead of "dealers".
+- Homepage: "Stay FOD Free." with the approved line "Foreign Object Damage Prevention Products. Certified. Safe. Logo Branded." under it, and the approved introduction ("We are aircraft engineers with over 33 years of experience…") word for word.
+- Headings now taken from Torben's own words: "Aircraft engineers, passionate about FOD prevention", "Benefits of using our FOD prevention products", "Our founder".
+- US spelling: "catalog" instead of "catalogue" in buttons and menus (the PDF file name is unchanged); "millimeter" in the FOD guide glossary.
+- Benefit links: every benefit tile has one link to its proof; links inside the tile text were removed.
+- To check: the FOD guide is still titled "Clean oil starts at the can", which the style guide lists as a resting line.
+- New product photo: TheCanKey on a light grey studio background to match the other product photos (made from the existing photo).
+- Retail partner logos resized so they all show at the same visual size.
