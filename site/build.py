@@ -89,7 +89,7 @@ def media_variants(src):
         h = round(im.height * w / im.width)
         f = outdir / f'{base}-{w}.webp'
         c = CACHE / f.relative_to(OUT)                       # encoded once, reused by later builds
-        if not c.exists():
+        if not c.exists() or c.stat().st_mtime < found.stat().st_mtime:   # re-encode when the original changed
             c.parent.mkdir(parents=True, exist_ok=True)
             im.resize((w, h), Image.LANCZOS).save(c, 'WEBP', quality=82, method=6)
         if not f.exists(): shutil.copy2(c, f)
@@ -246,7 +246,7 @@ def head(p, title, desc, image=None, og_type='article', extra_ld=()):
 {ga}<script type="application/ld+json">{ld}</script>
 </head>'''
 
-PREVIEW_NAMES = {'/articles/': 'Articles (all, with filters)', '/oil-debris-analysis-three-witnesses/': 'Article: Oil debris analysis', '/turbine-engine-oil-analysis-interpretation/': 'Article (draft): SOAP oil analysis', '/author/torben-biehl-jensen/': 'Author: Torben', '/search/': 'Search', '/?a': 'Homepage option A: the story', '/?b': 'Homepage option B: shop first', '/?c': 'Homepage option C: the evidence', '/?d': 'Homepage option D: results first', '/?e': 'Homepage option E: research-led hybrid', '/about-us/': 'About', '/material-quality/': 'Material quality', '/contact-us/': 'Contact', '/nato-stock-number-fod-free-turbine-oil-can-opener/': 'Article'}
+PREVIEW_NAMES = {'/articles/': 'Articles (all, with filters)', '/oil-debris-analysis-three-witnesses/': 'Article: Oil debris analysis', '/turbine-engine-oil-analysis-interpretation/': 'Article (draft): SOAP oil analysis', '/author/torben-biehl-jensen/': 'Author: Torben', '/search/': 'Search', '/?a': 'Homepage option A: the story', '/?b': 'Homepage option B: shop first', '/?c': 'Homepage option C: the evidence', '/?d': 'Homepage option D: results first', '/?e': 'Homepage', '/about-us/': 'About', '/material-quality/': 'Material quality', '/contact-us/': 'Contact', '/nato-stock-number-fod-free-turbine-oil-can-opener/': 'Article'}
 
 def preview_bar():
     if not PREVIEW or len(PREVIEW_FILES) < 2: return ''
@@ -259,8 +259,8 @@ CAT_PDF = '/wp-content/uploads/2026/07/TheCanKey_Catalogue_2026.pdf'
 MEGA = {
     'buy': ([('Order direct', '/products/', 'Prices shown online. Worldwide delivery with DHL and FedEx.',
               [('All products and prices', '/products/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]),
-             ('Buy from a retail partner', '/local-dealer/', 'Aviation shops in the Americas, Europe and Africa.',
-              [('Find a retail partner', '/local-dealer/'), ('In the Americas', '/local-dealer/?region=americas'), ('In Europe', '/local-dealer/?region=europe'), ('In Africa', '/local-dealer/?region=africa')])],
+             ('Buy from a distributor', '/local-dealer/', 'Aviation shops in the Americas, Europe and Africa.',
+              [('Find a distributor', '/local-dealer/'), ('In the Americas', '/local-dealer/?region=americas'), ('In Europe', '/local-dealer/?region=europe'), ('In Africa', '/local-dealer/?region=africa')])],
             ('Larger or printed order?', 'Ask for a quote with your quantity and logo.', 'Ask for a quote', '/contact-us/', None)),
     'resources': ([('Articles', '/articles/', 'FOD prevention articles by Torben Biehl Jensen.',
                     [('Latest articles', '/articles/'), ('Engine health', '/articles/?topic=engine-health'), ('Oil servicing', '/articles/?topic=oil-servicing'), ('Client stories', '/articles/?topic=client-stories')]),
@@ -345,7 +345,7 @@ def crumbs_ld(items):
 def footer():
     col = lambda title, items: f'<div class="f-col"><h2>{title}</h2><ul>' + ''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in items) + '</ul></div>'
     products = [(c['title'], c['url']) for c in NAV['products']] + [('All products', '/products/'), ('Shop', '/products/shop/')]
-    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a retail partner', '/local-dealer/'), ('Become a retail partner', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
+    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a distributor', '/local-dealer/'), ('Become a distributor', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
     social = ''.join(f'<a href="{u}" aria-label="TheCanKey on {n}" rel="noopener" target="_blank">{ICON[n]}</a>' for n, u in NAV['social'])
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="f-top">
@@ -851,7 +851,20 @@ exec(open(ROOT / 'pages5.py', encoding='utf-8').read())
 # Image frames and the shape each one shows its photo in. A photo whose own shape differs by more than 12%
 # is shown whole instead (class "natural"), so nothing is ever cut off: heads, products, text in graphics.
 FRAME_RATIO = {'rc-img': 16 / 9, 'a-hero': 16 / 9, 'phero': 16 / 9, 'tor-img': 16 / 9, 'mf-img': 16 / 9}
+def shots_row(html_text):
+    """Photos side by side get widths in proportion to their shape, so they share one height and none is cropped."""
+    def row(m):
+        inner = m.group(2)
+        def fig(f):
+            wh = re.search(r'width="(\d+)" height="(\d+)"', f.group(0))
+            if not wh: return f.group(0)
+            r = int(wh.group(1)) / int(wh.group(2))
+            return f.group(0).replace('<figure class="shot"', f'<figure class="shot" style="--r:{r:.3f}"', 1)
+        return m.group(1) + re.sub(r'<figure class="shot".*?</figure>', fig, inner, flags=re.S) + m.group(3)
+    return re.sub(r'(<div class="shots[^"]*">)(.*?)(</div>)', row, html_text, flags=re.S)
+
 def no_crop(html_text):
+    html_text = shots_row(html_text)
     def fix(m):
         cls, img = m.group(2), m.group(3)
         key = next((k for k in FRAME_RATIO if k in cls.split()), None)
@@ -873,6 +886,10 @@ def write(path, html_text):
     if m and (path in PAGES or path in HOME_OPTIONS):
         html_text = html_text[:m.start(2)] + page_rhythm(page_hero(PAGES.get(path, {}), m.group(2))) + html_text[m.end(2):]
     html_text = no_crop(html_text)
+    # one header everywhere: white, above the page, never laid over a photo; photo heroes sit under it as an inset panel
+    if '<section class="hero' in html_text:
+        html_text = re.sub(r'<section class="hero"', '<section class="hero hero-in"', html_text)
+        html_text = html_text.replace('<header class="site-header">', '<header class="site-header solid">').replace(HEADER_JS, '')
     if STAGING:
         html_text = re.sub(r'<meta name="robots"[^>]*>\n?', '', html_text)
         html_text = html_text.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
@@ -896,7 +913,7 @@ V4_PAGES = {'/articles/': articles_page, '/delivery-and-returns/': delivery_page
             '/404.html': notfound_page}
 HOME_OPTIONS = {'/?a': home_a, '/?b': home_b, '/?c': home_c, '/?d': home_d, '/?e': home_e}
 # pages this phase builds (articles, the articles list and the author page come later)
-SCOPE = ['/?a', '/?b', '/?c', '/?d', '/?e', '/about-us/', '/products/'] + [c for c in CAT_ORDER if c != '/product-category/fod-bag/'] + sorted(PRODUCT_PATHS, key=lambda p: PROD_ORDER.index(p.strip('/').split('/')[-1])) + [
+SCOPE = ['/?e', '/about-us/', '/products/'] + [c for c in CAT_ORDER if c != '/product-category/fod-bag/'] + sorted(PRODUCT_PATHS, key=lambda p: PROD_ORDER.index(p.strip('/').split('/')[-1])) + [
          '/material-quality/', '/faq/', '/fod-guide/', '/global-footprint/', '/retailer/', '/local-dealer/', '/why-choose-thecankey/', '/knowledge-hub/', '/contact-us/',
          '/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/404.html'] + ['/articles/', '/delivery-and-returns/'] + ARTICLES + ['/author/torben-biehl-jensen/', '/search/']
 
@@ -921,15 +938,13 @@ def main():
     BUILT.update('/' if t in HOME_OPTIONS else t for t in todo)
     if PREVIEW:
         for path in todo:
-            if path == '/?a': PREVIEW_FILES[path] = 'index.html'
+            if path == HOME: PREVIEW_FILES[path] = 'index.html'
             elif path in HOME_OPTIONS: PREVIEW_FILES[path] = 'home-' + path[-1] + '.html'
             else: PREVIEW_FILES[path] = path.strip('/').replace('/', '-').replace('.html', '') + '.html'
         PREVIEW_FILES['/'] = 'index.html'
     for path in todo:
         html_text = render(path)
         if not PREVIEW and path in HOME_OPTIONS:
-            if STAGING:   # every option stays viewable on staging at /home-option-x/
-                write('/home-option-' + path[-1] + '/', html_text)
             if path != HOME: continue
             path = '/'
         write(path, html_text)
@@ -945,7 +960,7 @@ def main():
     TMP.rename(final)
     print('built', len(todo), 'page(s) into', final.name)
 
-HOME = '/?a'   # the homepage option that goes live; set after Ellie chooses
+HOME = '/?e'   # Ellie chose option E (2 Dec); A to D are no longer built
 
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; "
        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "

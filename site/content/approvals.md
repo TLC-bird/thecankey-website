@@ -70,7 +70,7 @@ Running list, added to as we build. Turn into the final sign-off list when the b
   NATO Stock Number: kept the original (176 clicks vs 5), added the closing paragraph from the newer copy.
   Customized openers: kept the "-2" address (68 clicks, 153 visits vs 10 and 14); nothing unique in the other.
   Bearing life: kept the original address (7 clicks, 42 visits vs 0 and 13), now with Torben's fuller 2025 text from the copy.
-- Word for partners: "retail partner" (Torben's own term, 8 uses on the old site; "dealer" 3, "distributor" only for customers). Pages: "Find a retail partner", "Become a retail partner". On Find a retail partner, Torben's two intro lines say "retail partners" instead of "dealers".
+- Word for partners: "distributor", as in the hub (goal "Distributors stocking TheCanKey", Torben's note about an "Oil distributor" segment) and the style guide. Pages: "Find a distributor", "Become a distributor". On Find a distributor, Torben's two intro lines say "distributors" instead of "dealers".
 - Homepage: "Stay FOD Free." with the approved line "Foreign Object Damage Prevention Products. Certified. Safe. Logo Branded." under it, and the approved introduction ("We are aircraft engineers with over 33 years of experience…") word for word.
 - Headings now taken from Torben's own words: "Aircraft engineers, passionate about FOD prevention", "Benefits of using our FOD prevention products", "Our founder".
 - US spelling: "catalog" instead of "catalogue" in buttons and menus (the PDF file name is unchanged); "millimeter" in the FOD guide glossary.
@@ -78,3 +78,10 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - To check: the FOD guide is still titled "Clean oil starts at the can", which the style guide lists as a resting line.
 - New product photo: TheCanKey on a light grey studio background to match the other product photos (made from the existing photo).
 - Retail partner logos resized so they all show at the same visual size.
+
+## Review round 3 (2 Dec, afternoon)
+- Homepage is now option E. Options A to D are no longer built.
+- FOD guide on the website is titled "The FOD Prevention Guide" (was "Clean oil starts at the can", a resting line). Page title for Google: "FOD Prevention Guide for Turbine Oil Servicing". The PDF cover still shows the old title: does Torben want it changed in the PDF too?
+- Homepage: the approved introduction and the benefits are now one section.
+- TheCanKey category photo: the existing studio photo of TheCanKey on an oil can (it was already on the product page).
+- To decide: article headlines are in Title Case (Torben's originals), the rest of the site in sentence case. Change all 75 headlines to sentence case, or keep his originals?

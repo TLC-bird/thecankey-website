@@ -166,7 +166,7 @@ def first_image(p):
 
 # category cards, wording and "from" prices as on the live products page
 CAT_CARDS = [
-    ('/product-category/thecankey/', 'TheCanKey', '/wp-content/uploads/2026/12/cat-thecankey.webp', 'TheCanKey turbine oil can opener'),
+    ('/product-category/thecankey/', 'TheCanKey', '/wp-content/uploads/2026/12/cat-thecankey.webp', 'TheCanKey opener on a one-quart turbine oil can'),
     ('/product-category/dust-cap/', 'DustCap', '/wp-content/uploads/2026/12/cat-dustcap.webp', 'DustCaps with the FOD reminder logo on an opened turbine oil can'),
     ('/product-category/funnel-cap/', 'FunnelCap', '/wp-content/uploads/2026/12/cat-funnelcap.webp', 'FunnelCap with flex hose and two bottle adapters'),
     ('/product/fod-bag/', 'FOD Bag', '/wp-content/uploads/2026/12/cat-fodbag.webp', 'Red TheCanKey FOD Bag with adjustable belt and FOD logo'),
@@ -561,7 +561,7 @@ RETAIL = [('/wp-content/uploads/2026/12/partner-94.webp', 'Helicopter Work Aids'
           ('/wp-content/uploads/2026/12/partner-92.webp', 'Stahlwille'), ('/wp-content/uploads/2026/12/partner-apa.webp', 'Aero Parts Africa')]
 
 def retail_logos():
-    li = ''.join(f'<li>{img_tag(src, n + " logo", 500, 500, sizes="160px")}</li>' for src, n in RETAIL)
+    li = ''.join(f'<li>{img_tag(src, n + " logo", 500, 200, sizes="240px")}</li>' for src, n in RETAIL)
     return f'<ul class="logo-dark">{li}</ul>'
 
 def benefits(soup):
@@ -620,7 +620,7 @@ def knowledge_page(p):
     soup = BeautifulSoup(p['html'], 'html.parser')
     lead = text_of(soup.find('p'))
     hero = top4(crumbs_for(p), p['h1'], esc(lead), f'<div class="actions">{btn4("Read the FOD Prevention Guide", "/fod-guide/")}{btn4("Contact us", "/contact-us/", "line", False)}</div>')
-    guide = sec4(f'<div class="main"><div class="guide-card"><div><p class="label">FOD Prevention Guide</p><h3>Clean oil starts at the can</h3>'
+    guide = sec4(f'<div class="main"><div class="guide-card"><div><p class="label">Edition two, 2026</p><h3>The FOD Prevention Guide</h3>'
                  f'<p>The forgotten foreign object debris. What it does to a turbine engine, and how to keep it out.</p><p class="meta">Edition two, 2026 · 37 pages · free to read, download and share</p></div>'
                  f'<div class="actions">{btn4("Read the guide", "/fod-guide/")}<a class="btn btn-line" href="{link("/wp-content/uploads/2026/08/TheCanKey_FOD_Guide_2026.pdf")}">Download the PDF<span class="ic">{ICON["download"]}</span></a></div></div></div>',
                  soft=True, h2='The FOD Prevention Guide', sid='s-guide')
@@ -700,7 +700,9 @@ def guide_page(p):
     h = h.replace('href="#toc-h">Back to contents', 'href="#toc-h">Back to contents')
     # the hero h1 is the page's only h1
     assert h.count('<h1') == 1
-    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Knowledge Hub', 'url': '/knowledge-hub/'}, {'name': 'FOD Prevention Guide', 'url': '/fod-guide/'}]
+    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Knowledge hub', 'url': '/knowledge-hub/'}, {'name': 'FOD Prevention Guide', 'url': '/fod-guide/'}]
+    h = re.sub(r'<a class="tck-btn" (href="[^"]+") download>Download the PDF</a>',
+               lambda m: f'<a class="btn btn-primary" {m.group(1)} download>Download the PDF<span class="ic">{ICON["download"]}</span></a>', h)
     main = f'<div class="wrap guide-crumbs label-crumbs">{crumbs_v4(crumbs)}</div>{h}'
     # FAQ answers for structured data, read from the guide's own FAQ block
     soup = BeautifulSoup(h, 'html.parser')
@@ -709,7 +711,7 @@ def guide_page(p):
         q = text_of(it.select_one('.tck-faq-q-text')); a = text_of(it.select_one('.tck-faq-a'))
         qa.append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}})
     ld = webpage_ld(p, 'WebPage', 'FOD Prevention Guide'); ld['mainEntity'] = {'@type': 'FAQPage', 'mainEntity': qa}
-    art = {'@type': 'Article', '@id': canonical(p['path']) + '#guide', 'headline': 'Clean oil starts at the can: the FOD Prevention Guide',
+    art = {'@type': 'Article', '@id': canonical(p['path']) + '#guide', 'headline': 'The FOD Prevention Guide: keeping debris out of turbine engine oil',
            'author': {'@id': PERSON['@id']} if PERSON.get('@id') else {'@type': 'Person', 'name': 'Torben Biehl Jensen'},
            'publisher': {'@id': ORG['@id']}, 'inLanguage': 'en-US', 'mainEntityOfPage': {'@id': canonical(p['path']) + '#webpage'},
            }

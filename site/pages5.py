@@ -321,7 +321,7 @@ def local_dealer_v5(p):
 
 def retailer_v5(p):
     return _cross(retailer_page(p), 'For engineers and operators', 'Looking to buy for your own team?',
-                  'Order online with prices shown, or buy from one of our retail partners.', 'Find a retail partner', '/local-dealer/')
+                  'Order online with prices shown, or buy from one of our distributors.', 'Find a distributor', '/local-dealer/')
 
 # ---------------------------------------------------------------- delivery and returns (facts from the FAQ and the terms, in their wording)
 DELIVERY_PATH = '/delivery-and-returns/'
@@ -388,7 +388,7 @@ def home_e(p):
     # the approved brand line from the live site, shown big; the Saybolt figures as the proof right under it
     hero = home_hero('/wp-content/uploads/2026/07/oil-service-ramp.webp', 'Engineer carrying out turbine oil servicing on an aircraft',
                      '<span class="h1-k">FOD prevention products for turbine engines</span>Stay <span class="fod-box">FOD</span> Free.',
-                     '<span class="hb">Foreign Object Damage Prevention Products. Certified. Safe. Logo Branded.</span><span class="hs">Saybolt certified FOD-free: 0.00023% new, 0.00032% used.</span>',
+                     '<span class="hb"><span>Foreign Object Damage Prevention Products.</span> <span>Certified. Safe. Logo Branded.</span></span><span class="hs">Saybolt certified FOD-free: 0.00023% new, 0.00032% used.</span>',
                      [('33', 'Years of experience'), ('520+', 'Clients worldwide'), ('275K+', 'Products sold'), ('60+', 'Countries served')],
                      '', primary=('Shop all products', '/products/'), second=('Download the 2026 catalog', CATALOGUE))
     prods = sec4(f'<div class="full">{cat_cards()}</div>', soft=True, label='Products', h2='Shop FOD prevention products', sid='s-prod')
@@ -401,10 +401,12 @@ def home_e(p):
         k = next((k for k in proof if t.lower().startswith(k)), None)
         more = f'<a class="more" href="{link(proof[k][0])}"><span>{proof[k][1]}</span>{ICON["arrow"]}</a>' if k else ''
         return f'<li><span class="b-ic">{img_tag(src, "", 500, 500, sizes="44px")}</span><h3>{esc(t)}</h3><p>{d}</p>{more}</li>'
-    ben = sec4(f'<div class="main"><p class="statement-sm">The benefits of using TheCanKey products include significant improvements to safety, efficiency, compliance, and the long-term performance of your engines and gearboxes.</p></div>'
+    # one connected section: the approved introduction, then the benefits it leads into
+    ben = sec4(f'<div class="main"><p class="statement-sm wide">{esc(n["i1"])}</p><p class="intro-2">{esc(n["i2"])}</p>'
+               f'<h3 class="sub-h">Benefits of using our FOD prevention products</h3></div>'
                f'<div class="full"><ul class="feats four icons">{"".join(tile(*b) for b in n["ben"] if b[0].lower().startswith(("safety", "prevents", "compliance", "cost")))}</ul>'
                f'<a class="more" href="{link("/why-choose-thecankey/")}"><span>See all the benefits</span>{ICON["arrow"]}</a></div>',
-               label='Why TheCanKey', h2='Benefits of using our FOD prevention products', sid='s-ben')
+               label='Certified. Safe. Logo Branded.', h2='FOD prevention products for turbine engines', sid='s-ben')
     q_how = 'How does FOD enter a turbine engine during oil servicing?'
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in [
         ('Material', 'Metal', 'Reinforced composite polymer'),
@@ -430,9 +432,9 @@ def home_e(p):
     buy = sec4('<div class="full"><ul class="buy2">'
                f'<li><h3>Order direct</h3><p>Order online with prices shown, or ask for a quote for larger and printed orders. Worldwide delivery with DHL and FedEx.</p>'
                f'<p class="b2-links"><a href="{link("/products/")}">All products and prices</a><a href="{link("/delivery-and-returns/")}">Delivery and returns</a></p></li>'
-               f'<li><h3>Buy from a retail partner</h3>{retail_logos()}'
-               f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a retail partner</a><a href="{link("/retailer/")}">Become a retail partner</a></p></li></ul></div>',
-               soft=True, label='Where to buy', h2='Buy direct or from a retail partner', sid='s-buy')
+               f'<li><h3>Buy from a distributor</h3>{retail_logos()}'
+               f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a distributor</a><a href="{link("/retailer/")}">Become a distributor</a></p></li></ul></div>',
+               soft=True, label='Where to buy', h2='Buy direct or from a distributor', sid='s-buy')
     tor = sec4(f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2026/12/torben-ec120-helicopter.jpg", "Torben Biehl Jensen working on an Airbus EC120 helicopter", 1600, 720, sizes="(min-width: 1024px) 700px, 100vw")}</figure>'
                f'<div class="tor-text"><p class="statement-sm">{esc(PERSON["description"])}</p>'
                f'<a class="more" href="{link("/author/torben-biehl-jensen/")}"><span>Meet Torben</span>{ICON["arrow"]}</a></div></div>',
@@ -444,7 +446,7 @@ def home_e(p):
     faqs = sec4(f'<div class="main">{accordion(fq, "hf")}<a class="more" href="{link("/faq/")}"><span>See all questions</span>{ICON["arrow"]}</a></div>', label='Common questions', h2='Before you order', sid='s-faq')
     band = (f'<section class="band"><div class="wrap"><div class="band-in"><h2>Ready to make every oil service FOD free?</h2>'
             f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("Ask Torben for a quote", "/contact-us/", "light", False)}</div></div></div></section>')
-    return home_shell(p, hero + logo_strip() + prods + intro + ben + compare + case + band + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq}, dark=False).replace('<section class="hero"', '<section class="hero hero-in"', 1)
+    return home_shell(p, hero + logo_strip() + prods + ben + compare + case + band + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq}, dark=False).replace('<section class="hero"', '<section class="hero hero-in"', 1)
 
 # ---------------------------------------------------------------- Why choose TheCanKey: Torben's benefits page, now a page under About (was a blog post)
 WHY_PATH = '/why-choose-thecankey/'
@@ -492,7 +494,7 @@ def why_page(p):
         + sec4(f'<div class="full"><ul class="feats four">{"".join(tiles)}</ul></div>', soft=True, label='Benefits', h2='Benefits of using our FOD prevention products', sid='s-ben')
         + sec4(f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2024/06/cankey.jpg", "Wall of TheCanKey openers printed with customer logos", 654, 960, sizes="(min-width: 1024px) 400px, 100vw")}</figure>'
                f'<div class="tor-text"><p class="statement-sm">Our products have already been embraced and used by many, and are distributed by selected retail partners.</p>'
-               f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a retail partner</a><a href="{link("/global-footprint/")}">Global footprint</a></p></div></div>',
+               f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a distributor</a><a href="{link("/global-footprint/")}">Global footprint</a></p></div></div>',
                label='Used worldwide', h2='520+ clients in 60+ countries', sid='s-used')
         + sec4(f'<div class="full">{cat_cards()}</div>', soft=True, label='Products', h2='Our FOD prevention products', sid='s-prod')
         + catalogue_end())
@@ -514,15 +516,15 @@ REGIONS = [('', 'All'), ('americas', 'Americas'), ('europe', 'Europe'), ('africa
 
 def dealer_page(p):
     soup = BeautifulSoup(p['html'], 'html.parser')
-    # Torben's two lines, with his own word "retail partners" in place of "dealers" so the page uses one term
-    h3 = text_of(soup.find('h3')).replace('Authorized Local Dealers for TheCanKey Products', 'Authorized retail partners for TheCanKey products')
+    # Torben's two lines, with "distributors" (his word in the hub and in email) in place of "dealers", so the page uses one term
+    h3 = text_of(soup.find('h3')).replace('Authorized Local Dealers for TheCanKey Products', 'Authorized distributors for TheCanKey products')
     intro = [x for x in soup.find_all('p') if 'Find trusted local dealers' in x.get_text()][0]
-    for t in intro.find_all(string=True): t.replace_with(t.replace('Find trusted local dealers', 'Find trusted retail partners'))
-    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Find a retail partner', 'url': '/local-dealer/'}]
+    for t in intro.find_all(string=True): t.replace_with(t.replace('Find trusted local dealers', 'Find trusted distributors'))
+    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Find a distributor', 'url': '/local-dealer/'}]
     cards = ''
     for n, country, reg, logo, shop, art in DEALERS:
         links = (f'<a href="{shop}" rel="noopener" target="_blank">Shop at {esc(n.split(" &")[0])}</a>' if shop else '') + (f'<a href="{link(art)}">Read more</a>' if art else '')
-        cards += (f'<li class="dcard" data-region="{reg}" data-text="{esc((n + " " + country).lower())}"><span class="d-logo">{img_tag(logo, n + " logo", 500, 500, sizes="72px")}</span>'
+        cards += (f'<li class="dcard" data-region="{reg}" data-text="{esc((n + " " + country).lower())}"><span class="d-logo">{img_tag(logo, n + " logo", 500, 200, sizes="120px")}</span>'
                   f'<div><h3>{esc(n)}</h3><p class="d-c">{esc(country)}</p>{f"<p class={chr(34)}b2-links{chr(34)}>{links}</p>" if links else ""}</div></li>')
     chips = ''.join(f'<a class="chip" href="?region={k}" data-region="{k}" aria-current="{str(not k).lower()}">{v}</a>' for k, v in REGIONS)
     finder = (f'<div class="main"><p class="statement-sm">{intro.decode_contents()}</p>'
@@ -530,19 +532,19 @@ def dealer_page(p):
               f'<input id="dq" class="aq" type="search" placeholder="Search by country or company" autocomplete="off"></form>'
               f'<nav class="chips" aria-label="Regions">{chips}</nav><p class="a-count" aria-live="polite"></p></div>'
               f'<div class="full"><ul class="dcards">{cards}</ul>'
-              f'<div class="d-none" hidden><p><b>No retail partner in that country yet.</b> Order direct: we ship worldwide with DHL and FedEx.</p></div>'
-              f'<div class="d-direct"><div><h3>No retail partner near you?</h3><p>Order direct from TheCanKey. Prices are shown online, and we ship worldwide with DHL and FedEx.</p></div>'
+              f'<div class="d-none" hidden><p><b>No distributor in that country yet.</b> Order direct: we ship worldwide with DHL and FedEx.</p></div>'
+              f'<div class="d-direct"><div><h3>No distributor near you?</h3><p>Order direct from TheCanKey. Prices are shown online, and we ship worldwide with DHL and FedEx.</p></div>'
               f'<div class="actions">{btn4("Shop all products", "/products/")}<a class="more" href="{link("/delivery-and-returns/")}"><span>Delivery and returns</span>{ICON["arrow"]}</a></div></div></div>')
-    main = (top4(crumbs, 'Find a retail partner', esc(h3))
-            + sec4(finder, soft=True, label='Retail partners', h2='Where to buy TheCanKey products', sid='s-dealers')
+    main = (top4(crumbs, 'Find a distributor', esc(h3))
+            + sec4(finder, soft=True, label='Distributors', h2='Where to buy TheCanKey products', sid='s-dealers')
             + sec4(f'<div class="main"><p class="statement-sm">Aviation shops, distributors and MROs can sell TheCanKey products to their own customers.</p>'
-                   f'<a class="more" href="{link("/retailer/")}"><span>Become a retail partner</span>{ICON["arrow"]}</a></div>', label='For businesses', h2='Want to stock TheCanKey?', sid='s-become')
+                   f'<a class="more" href="{link("/retailer/")}"><span>Become a distributor</span>{ICON["arrow"]}</a></div>', label='For businesses', h2='Want to stock TheCanKey?', sid='s-become')
             + catalogue_end())
     return shell(p, main, [webpage_ld(p)], crumbs=crumbs)
 
-# Torben's own word for the shops that sell TheCanKey: retail partner (8 uses on the old site, against 3 for dealer)
-PAGES['/retailer/'].update(h1='Become a retail partner', meta_title='Become a Retail Partner: Stock TheCanKey FOD Products')
-PAGES['/local-dealer/'].update(h1='Find a retail partner')
+# The word for the companies that sell TheCanKey on: distributor, as in the hub and Torben's emails
+PAGES['/retailer/'].update(h1='Become a distributor', meta_title='Become a Distributor: Stock TheCanKey FOD Products')
+PAGES['/local-dealer/'].update(h1='Find a distributor')
 retailer_v6 = retailer_v5
 
 # ---------------------------------------------------------------- author page: photo, and the latest articles rather than all of them

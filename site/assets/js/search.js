@@ -182,7 +182,7 @@
     let n = 0;
     cards.forEach(c => { const ok = (!region || c.dataset.region === region) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; if (ok) n++; });
     chips.forEach(ch => ch.setAttribute('aria-current', String(ch.dataset.region === region)));
-    count.textContent = (region || words.length) ? `${n} retail partner${n === 1 ? '' : 's'}` : '';
+    count.textContent = (region || words.length) ? `${n} distributor${n === 1 ? '' : 's'}` : '';
     none.hidden = n > 0;
   };
   chips.forEach(ch => ch.addEventListener('click', e => { e.preventDefault(); region = ch.dataset.region; history.replaceState(null, '', region ? '?region=' + region : location.pathname); apply(); }));
