@@ -1,0 +1,13 @@
+{
+ "path": "/contact-us/",
+ "schema_type": "ContactPage",
+ "hero": {
+  "h1": "Contact us",
+  "lead": "From product questions and order help to project discussions, contact us now."
+ },
+ "sections": [
+  {
+   "type": "contact"
+  }
+ ]
+}

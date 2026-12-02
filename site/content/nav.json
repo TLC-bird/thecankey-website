@@ -1,0 +1,164 @@
+{
+ "products": [
+  {
+   "title": "TheCanKey",
+   "url": "/product-category/thecankey/",
+   "note": "Certified opener for one-quart oil cans",
+   "items": [
+    [
+     "Non-printed",
+     "/product/thecankey-non-printed/"
+    ],
+    [
+     "1-color print",
+     "/product/thecankey-printed-1-color/"
+    ],
+    [
+     "2-color print",
+     "/product/thecankey-printed-2-colors/"
+    ],
+    [
+     "3-color print",
+     "/product/thecankey-printed-3-colors/"
+    ],
+    [
+     "FOD logo",
+     "/product/thecankey-fod-logo/"
+    ]
+   ]
+  },
+  {
+   "title": "FunnelCap",
+   "url": "/product-category/funnel-cap/",
+   "note": "Spill-free filling from can or bottle",
+   "items": [
+    [
+     "Quart can",
+     "/product/funnelcap-quart-can/"
+    ],
+    [
+     "Gallon can",
+     "/product/funnelcap-gallon-can/"
+    ],
+    [
+     "Bottle cap",
+     "/product/funnelcap-bottle-cap/"
+    ],
+    [
+     "Cut-to-size filler nozzles",
+     "/product/cut-to-size-filler-nozzles-for-small-oil-filler-openings/"
+    ],
+    [
+     "Short flex hose 9 in",
+     "/product/short-flex-hose/"
+    ]
+   ]
+  },
+  {
+   "title": "DustCap",
+   "url": "/product-category/dust-cap/",
+   "note": "Shields opened oil cans from dust and debris",
+   "items": [
+    [
+     "Non-printed",
+     "/product/dust-cap-non-printed/"
+    ],
+    [
+     "1-color print",
+     "/product/dust-cap-printed-1-color/"
+    ],
+    [
+     "2-color print",
+     "/product/dust-cap-printed-2-colors/"
+    ],
+    [
+     "3-color print",
+     "/product/dust-cap-printed-3-colors/"
+    ],
+    [
+     "FOD logo",
+     "/product/dustcap-with-fod-logo/"
+    ]
+   ]
+  },
+  {
+   "title": "FOD Bag",
+   "url": "/product/fod-bag/",
+   "note": "Belt pouch for safety wire and loose hardware",
+   "items": [
+    [
+     "Shop the FOD Bag",
+     "/product/fod-bag/"
+    ]
+   ]
+  }
+ ],
+ "about": [
+  [
+   "About us",
+   "/about-us/"
+  ],
+  [
+   "Material quality",
+   "/material-quality/"
+  ],
+  [
+   "Global footprint",
+   "/global-footprint/"
+  ],
+  [
+   "Meet Torben",
+   "/author/torben-biehl-jensen/"
+  ]
+ ],
+ "resources": [
+  [
+   "Articles",
+   "/articles/"
+  ],
+  [
+   "FOD Prevention Guide",
+   "/fod-guide/"
+  ],
+  [
+   "FAQ",
+   "/faq/"
+  ],
+  [
+   "Knowledge hub",
+   "/knowledge-hub/"
+  ],
+  [
+   "2026 catalogue (PDF)",
+   "/wp-content/uploads/2026/07/TheCanKey_Catalogue_2026.pdf"
+  ]
+ ],
+ "social": [
+  [
+   "LinkedIn",
+   "https://www.linkedin.com/company/thecankey/"
+  ],
+  [
+   "Facebook",
+   "https://www.facebook.com/TheCanKey"
+  ],
+  [
+   "YouTube",
+   "https://www.youtube.com/@TheCanKeyFOD"
+  ]
+ ],
+ "buy": [
+  [
+   "All products and prices",
+   "/products/"
+  ],
+  [
+   "Find a dealer near you",
+   "/local-dealer/"
+  ],
+  [
+   "Become a retailer",
+   "/retailer/"
+  ]
+ ]
+}

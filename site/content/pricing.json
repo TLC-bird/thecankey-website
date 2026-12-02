@@ -1,0 +1,371 @@
+{
+ "_note": "Prices in USD, read from the live WooCommerce Store API and the bulk discount tables on each product page on 30 Nov 2026. Refresh before each build until prices come from the Store API at build time.",
+ "products": {
+  "/product/short-flex-hose/": {
+   "id": 9497,
+   "sku": "P/N SFH01",
+   "price": 3.95,
+   "min": 1,
+   "tiers": [],
+   "note": "$80 minimum order value (mix & match, total cart value applies)"
+  },
+  "/product/cut-to-size-filler-nozzles-for-small-oil-filler-openings/": {
+   "id": 9489,
+   "sku": "P/N CTS01",
+   "price": 4.95,
+   "min": 1,
+   "tiers": [],
+   "note": "$80 minimum order value (mix & match, total cart value applies)"
+  },
+  "/product/thecankey-fod-logo/": {
+   "id": 8980,
+   "sku": "P/N TCK01-1-1",
+   "price": 14.95,
+   "min": 1,
+   "tiers": [
+    [
+     "1 to 4",
+     14.95
+    ],
+    [
+     "5 to 9",
+     13.95
+    ],
+    [
+     "10 to 19",
+     12.95
+    ],
+    [
+     "20 to 49",
+     11.95
+    ],
+    [
+     "50 to 99",
+     8.95
+    ],
+    [
+     "100 to 499",
+     7.95
+    ],
+    [
+     "500 to 999",
+     6.95
+    ],
+    [
+     "1,000+",
+     5.95
+    ]
+   ]
+  },
+  "/product/fod-bag/": {
+   "id": 526,
+   "sku": "BAG01-1",
+   "price": 14.95,
+   "min": 1,
+   "tiers": []
+  },
+  "/product/dustcap-with-fod-logo/": {
+   "id": 525,
+   "sku": "P/N QDC01-4",
+   "price": 3.95,
+   "min": 1,
+   "tiers": []
+  },
+  "/product/funnelcap-bottle-cap/": {
+   "id": 524,
+   "sku": "P/N BCF01",
+   "price": 9.95,
+   "min": 1,
+   "tiers": [],
+   "note": "Minimum order quantity: 5 units"
+  },
+  "/product/dust-cap-printed-3-colors/": {
+   "id": 523,
+   "sku": "P/N QDC01-3",
+   "price": 4.45,
+   "min": 150,
+   "tiers": [
+    [
+     "150 to 299",
+     4.45
+    ],
+    [
+     "300 to 499",
+     3.95
+    ],
+    [
+     "500 to 999",
+     3.45
+    ],
+    [
+     "1,000 to 2,999",
+     2.95
+    ],
+    [
+     "3,000 to 4,999",
+     2.45
+    ],
+    [
+     "5,001+",
+     1.95
+    ]
+   ]
+  },
+  "/product/dust-cap-printed-2-colors/": {
+   "id": 522,
+   "sku": "P/N QDC01-2",
+   "price": 3.95,
+   "min": 150,
+   "tiers": [
+    [
+     "150 to 299",
+     3.95
+    ],
+    [
+     "300 to 499",
+     3.45
+    ],
+    [
+     "500 to 999",
+     2.95
+    ],
+    [
+     "1,000 to 2,999",
+     2.45
+    ],
+    [
+     "3,000 to 4,999",
+     1.95
+    ],
+    [
+     "5,001+",
+     1.45
+    ]
+   ]
+  },
+  "/product/thecankey-non-printed/": {
+   "id": 520,
+   "sku": "P/N TCK01",
+   "price": 9.95,
+   "min": 1,
+   "tiers": [
+    [
+     "1 to 9",
+     9.95
+    ],
+    [
+     "10 to 19",
+     8.95
+    ],
+    [
+     "20 to 49",
+     7.95
+    ],
+    [
+     "50 to 99",
+     7.45
+    ],
+    [
+     "100 to 499",
+     6.45
+    ],
+    [
+     "500 to 999",
+     5.45
+    ],
+    [
+     "1,000+",
+     4.95
+    ]
+   ],
+   "name": "TheCanKey Non-Printed"
+  },
+  "/product/funnelcap-gallon-can/": {
+   "id": 519,
+   "sku": "P/N GCF01",
+   "price": 9.95,
+   "min": 1,
+   "tiers": [],
+   "note": "Minimum order quantity: 5 units"
+  },
+  "/product/funnelcap-quart-can/": {
+   "id": 518,
+   "sku": "P/N QCF01",
+   "price": 9.95,
+   "min": 1,
+   "tiers": [],
+   "note": "Minimum order quantity: 5 units"
+  },
+  "/product/thecankey-printed-3-colors/": {
+   "id": 517,
+   "sku": "P/N TCK01-3",
+   "price": 7.95,
+   "min": 100,
+   "tiers": [
+    [
+     "100 to 199",
+     7.95
+    ],
+    [
+     "200 to 499",
+     7.45
+    ],
+    [
+     "500 to 999",
+     6.95
+    ],
+    [
+     "1,000 to 2,999",
+     6.45
+    ],
+    [
+     "3,000 to 4,999",
+     5.95
+    ],
+    [
+     "5,000+",
+     5.45
+    ]
+   ]
+  },
+  "/product/thecankey-printed-2-colors/": {
+   "id": 516,
+   "sku": "P/N TCK01-2",
+   "price": 7.45,
+   "min": 100,
+   "tiers": [
+    [
+     "100 to 199",
+     7.45
+    ],
+    [
+     "200 to 499",
+     6.95
+    ],
+    [
+     "500 to 999",
+     6.45
+    ],
+    [
+     "1,000 to 2,999",
+     5.95
+    ],
+    [
+     "3,000 to 4,999",
+     5.45
+    ],
+    [
+     "5,000+",
+     4.95
+    ]
+   ]
+  },
+  "/product/thecankey-printed-1-color/": {
+   "id": 515,
+   "sku": "P/N TCK01-1",
+   "price": 6.95,
+   "min": 100,
+   "tiers": [
+    [
+     "100 to 199",
+     6.95
+    ],
+    [
+     "200 to 499",
+     6.45
+    ],
+    [
+     "500 to 999",
+     5.95
+    ],
+    [
+     "1,000 to 2,999",
+     5.45
+    ],
+    [
+     "3,000 to 4,999",
+     4.95
+    ],
+    [
+     "5,000+",
+     4.45
+    ]
+   ],
+   "name": "TheCanKey 1-Color Print",
+   "image": "/wp-content/uploads/2024/07/2.png",
+   "image_alt": "TheCanKey openers printed with a one-color customer logo"
+  },
+  "/product/dust-cap-printed-1-color/": {
+   "id": 514,
+   "sku": "P/N QDC01-1",
+   "price": 3.45,
+   "min": 150,
+   "tiers": [
+    [
+     "150 to 299",
+     3.45
+    ],
+    [
+     "300 to 499",
+     2.95
+    ],
+    [
+     "500 to 999",
+     2.45
+    ],
+    [
+     "1,000 to 2,999",
+     1.95
+    ],
+    [
+     "3,000 to 4,999",
+     1.45
+    ],
+    [
+     "5,001+",
+     0.95
+    ]
+   ]
+  },
+  "/product/dust-cap-non-printed/": {
+   "id": 513,
+   "sku": "P/N QDC01",
+   "price": 1.25,
+   "min": 10,
+   "tiers": [
+    [
+     "10 to 24",
+     1.25
+    ],
+    [
+     "25 to 49",
+     1.15
+    ],
+    [
+     "50 to 99",
+     0.95
+    ],
+    [
+     "100 to 149",
+     0.75
+    ],
+    [
+     "150 to 299",
+     0.65
+    ],
+    [
+     "300 to 499",
+     0.6
+    ],
+    [
+     "500 to 999",
+     0.55
+    ],
+    [
+     "1,000+",
+     0.5
+    ]
+   ]
+  }
+ }
+}

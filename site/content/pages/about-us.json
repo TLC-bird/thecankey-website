@@ -1,0 +1,127 @@
+{
+ "path": "/about-us/",
+ "schema_type": "AboutPage",
+ "hero": {
+  "h1": "About us",
+  "lead": "We support safe and efficient aircraft maintenance with FOD prevention products.",
+  "actions": [
+   [
+    "Shop now",
+    "/products/",
+    "primary"
+   ]
+  ]
+ },
+ "sections": [
+  {
+   "type": "split",
+   "h2": null,
+   "html": "<p>In aviation maintenance, the integrity of turbine engines is paramount, as even the smallest debris can significantly risk performance and safety.</p><p>Every day around the world, aircraft engineers open thousands of turbine oil cans using screwdrivers, flat-nosed pliers, Leatherman tools, or “church keys.” These sharp metal tools can deposit debris from the tool and can material into the oil, which is then poured into the aircraft turbine engine or hydraulic system. This poses a significant risk of Foreign Object Debris (FOD) contamination, potentially compromising engine safety and performance.</p><p>TheCanKey was born out of a pressing need for suitable and safe tools to open and handle turbine oil cans. Recognizing this critical gap, our founder, Torben Biehl Jensen, developed TheCanKey range of FOD-free products to ensure the utmost safety and efficiency in aviation maintenance.</p>",
+   "figure": {
+    "src": "/wp-content/uploads/2024/06/Untitled-design-2024-06-12T124839.678.png",
+    "alt": "Aircraft engineer working on an engine in a hangar",
+    "w": 1000,
+    "h": 1000
+   }
+  },
+  {
+   "type": "stats",
+   "items": [
+    [
+     "33",
+     "years of experience in aviation"
+    ],
+    [
+     "520+",
+     "clients in 60+ countries"
+    ],
+    [
+     "275,000+",
+     "products sold"
+    ],
+    [
+     "2006",
+     "founded in Denmark"
+    ]
+   ]
+  },
+  {
+   "type": "split",
+   "h2": "Our founder",
+   "html": "<p>Torben Biehl Jensen established TheCanKey in Denmark, bringing with him an impressive background in aviation. Holding European EASA PART-66 B1, B2, and C licenses, as well as a USA FAA A&amp;P-I license, Torben’s expertise is built on over 33 years of experience in general aviation. His career spans work on a broad range of aircraft, from sports planes to small airliners, across Denmark, Norway, and various special projects abroad. Torben’s extensive experience includes quality audit training and hands-on practice, serving as both a Line and Base manager. His deep knowledge extends to aircraft parts and service shop management, ensuring that TheCanKey products meet the highest standards of safety and reliability.</p>",
+   "aside": {
+    "title": "Licenses",
+    "rows": [
+     [
+      "EASA Part-66",
+      "B1, B2 and C"
+     ],
+     [
+      "FAA",
+      "A&P-I"
+     ],
+     [
+      "In aviation",
+      "33 years"
+     ]
+    ],
+    "link": [
+     "Articles by Torben",
+     "/author/torben-biehl-jensen/"
+    ]
+   }
+  },
+  {
+   "type": "split",
+   "h2": "Our mission and commitment",
+   "html": "<p>We are dedicated to support safe &amp; efficient aircraft maintenance with Foreign Object Debris (FOD) prevention products. The integrity of turbine engines is paramount, as even the smallest debris can significantly risk performance and safety. Our solutions are rigorously <a href=\"/material-quality/\">tested and certified</a> to ensure no debris is left during the oil can opening and oil handling process, effectively safeguarding engines against FOD ingress.</p><p>Our dedication to innovation and safety drives us to help our customers maintain the highest standards in aviation maintenance. We are passionate about educating the industry about FOD issues and the importance of using proper tools to prevent contamination.</p>",
+   "aside": {
+    "title": "Certified FOD-free",
+    "rows": [
+     [
+      "Saybolt test, new",
+      "0.00023% wt"
+     ],
+     [
+      "Saybolt test, used",
+      "0.00032% wt"
+     ],
+     [
+      "NATO Stock Number",
+      "7240-22-619-5935"
+     ]
+    ],
+    "link": [
+     "See the test results",
+     "/material-quality/"
+    ]
+   }
+  }
+ ],
+ "end": {
+  "title": "Make a difference in your operations",
+  "text": "Discover how TheCanKey can make a difference in your operations by exploring our suite of FOD-free products.",
+  "actions": [
+   [
+    "Shop now",
+    "/products/",
+    "primary"
+   ],
+   [
+    "Contact us",
+    "/contact-us/",
+    "quiet"
+   ]
+  ],
+  "proof": [
+   "airbus",
+   "safran",
+   "lufthansa-technik",
+   "us-navy",
+   "united",
+   "delta",
+   "exxonmobil",
+   "shell"
+  ]
+ }
+}

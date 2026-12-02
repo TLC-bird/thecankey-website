@@ -1,0 +1,6 @@
+site/dist/
+site/dist-preview/
+site/*.tmp/
+site/.cache/
+__pycache__/
+.DS_Store

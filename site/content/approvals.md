@@ -1,0 +1,31 @@
+# TheCanKey website: items for Torben to check and approve
+
+Running list, added to as we build. Turn into the final sign-off list when the build is done.
+
+## Quality manual (QM-001, Rev 1.0)
+- Cover page says "Approved" but "Approved by", "Signature" and "Approval date" are empty: sign before it goes live.
+- Letterhead version (his request): to make.
+- OK the summary on the Material quality page (taken from the manual's own wording).
+
+## Article: Why Is Turbine Engine Oil Analysis So Difficult to Interpret? (draft, noindex)
+- Style guide edits to his text: em dashes removed (headings use a colon, sentences a comma); US spelling: aluminium to aluminum, Programmes to Programs, micrometres to micrometers, litre to liter, analysed to analyzed. Headings in sentence case.
+- Oil analysis report (Spectro | Jet-Care, PT6A-67P, 10 samples 2019 to 2026): shown as a redrawn table with operator, contact person, registration and serial number removed. Needs the operator's permission (Air Service Vamdrup) and his OK on the caption.
+- Photos added: PT6A-67P engine (hero crop and one in the text) and the propeller gearbox chip detector. Captions from his hub notes.
+- Internal links added: M50 article, the screwdriver test (One punch, 1,000 particles), Three witnesses article, chip detector sensors article.
+- Possible overlap with the M50 bearing steel article (June 2026): both explain M50 composition. Decide whether the M50 article links here or the two are merged.
+- Publish date: set when he approves (preview shows 2 December 2026).
+- Not included from the .doc: the newsletter header and footer banners and "Stay FOD free." tagline.
+
+## Article: Oil Debris Analysis: The Three Witnesses
+- Template only; his text unchanged. Should link to the SOAP article once that is live.
+
+## Hub media
+- Five of the seven photos labelled "PT6A-67P propeller gearbox" are other files: a private beach photo, four tender documents, printed openers. He asked for the tender documents and private photo to be deleted.
+
+## From earlier rounds (see overview)
+- New headings and labels (homepage option D: "Make every oil service FOD free", "Screwdriver or TheCanKey", "Before you order").
+- Minimum order: FAQ says $80 for non-printed, the shop allows one item.
+- "The only certified opener" and "zero debris" claims in the FAQ.
+- FOD Bag category redirect and new homepage title.
+- "over 400 customers" vs 520+; map shows 56 countries / 472 clients vs 520+ / 60+.
+- FunnelCap Bottle Cap "[confirm...]" placeholder; privacy policy is boilerplate; cookie policy text.

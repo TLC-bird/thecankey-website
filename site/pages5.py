@@ -1,0 +1,310 @@
+# Articles, the author page and site search (v4 design). Exec'd by build.py after pages4.py.
+
+ART_CATS = {26: 'Dust Cap', 56: 'FOD Bag', 34: 'FOD blog', 31: 'FOD-free oil servicing tools', 27: 'FOD management', 19: 'FunnelCap', 30: 'TheCanKey'}
+AUTHOR_PATH = '/author/torben-biehl-jensen/'
+# articles built so far; the rest follow once the merges are approved
+MERGE_PENDING = {'/nato-stock-number-fod-free-turbine-oil-can-opener-2/', '/get-your-own-customized-turbine-oil-can-openers/',
+                 '/why-fod-shortens-turbine-engine-bearing-life-2/'}
+ARTICLES = sorted((q['path'] for q in PAGES.values() if q.get('type') == 'post' and q['path'] not in MERGE_PENDING),
+                  key=lambda a: PAGES[a]['date'], reverse=True)
+# SEO titles (50 to 60 characters) and descriptions (145 to 160) where the WordPress ones fell outside the range
+exec(open(ROOT / 'content' / 'article_titles.py', encoding='utf-8').read())
+exec(open(ROOT / 'content' / 'article_descs.py', encoding='utf-8').read())
+def _auto_title(h):
+    for t in (h + ' | TheCanKey', h, h + ' | TheCanKey FOD Blog'):
+        if 50 <= len(t) <= 60: return t
+for _a in ARTICLES:
+    _q = PAGES[_a]
+    _q['meta_title'] = T.get(_a) or _auto_title(_q['h1'].strip()) or _q.get('meta_title')
+    if _a in D: _q['meta_description'] = D[_a]
+    elif not _q.get('meta_description'): _q['meta_description'] = _q.get('old_meta_description')
+# new articles written for the new site (not on WordPress yet); 'draft': True keeps them noindex, out of the sitemap, search and listings
+for _f in sorted((ROOT / 'content' / 'articles').glob('*.json')):
+    _a = json.load(open(_f, encoding='utf-8'))
+    PAGES[_a['path']] = _a
+    ARTICLES.append(_a['path'])
+DRAFTS = {a for a in ARTICLES if PAGES[a].get('draft')}
+LIVE_ARTICLES = [a for a in ARTICLES if a not in DRAFTS]
+
+def slugify(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:60]
+
+def art_desc(p): return p.get('meta_description') or p.get('old_meta_description') or ''
+
+def art_dates(p):
+    pub = p['date']; mod = max(p['date'], p.get('modified') or p['date'])
+    return pub, mod
+
+def art_crumbs(p):
+    return [{'name': 'Home', 'url': '/'}, {'name': 'Articles', 'url': '/articles/'}, {'name': p['h1'], 'url': p['path']}]
+
+def wp_clean(raw):
+    """Older WordPress posts: plain headings (no bold or italic wrapped round the whole heading), no rules,
+    a question set as a heading inside a quote becomes the quote's text."""
+    soup = BeautifulSoup(raw, 'html.parser')
+    for h in soup.find_all(['h2', 'h3', 'h4']):
+        for t in h.find_all(['strong', 'b', 'em', 'i', 'span']): t.unwrap()
+    for hr in soup.find_all('hr'): hr.decompose()
+    for bq in soup.find_all('blockquote'):
+        for h in bq.find_all(['h2', 'h3']): h.name = 'p'
+    for h in soup.find_all(['h4', 'h5', 'h6']): h.name = 'h3'
+    for x in soup.find_all('p'):
+        if not x.get_text(strip=True) and not x.find('img'): x.decompose()
+    return str(soup)
+
+def art_parts(p):
+    """Torben's article markup, unchanged in wording: 'In short' box, responsive figures, table wrapper,
+    heading ids for the contents list, the FAQ as an accordion, the closing link as a button."""
+    wp = '<article' not in p['html']
+    soup = BeautifulSoup(body_html(wp_clean(p['html'])) if wp else p['html'], 'html.parser')
+    art = soup.find('article') or soup
+    # In short
+    first = art.find('p')
+    if first and first.get_text(strip=True).lower() == 'in short':
+        ul = first.find_next_sibling()
+        if ul is not None and ul.name == 'ul':
+            box = BeautifulSoup(f'<aside class="inshort" aria-label="In short"><p class="label">In short</p>{ul}</aside>', 'html.parser')
+            ul.decompose(); first.replace_with(box)
+    # figures
+    # every image not already made responsive (WordPress figures and linked images pass through body_html untouched)
+    for im in [i for i in art.find_all('img') if not i.get('srcset') and not i.find_parent('picture') and i.get('src', '').startswith('/wp-content/')]:
+        w, h = int(im.get('width') or 0) or None, int(im.get('height') or 0) or None
+        narrow = bool(w and h and h >= w * 0.9)   # square and portrait photos at reading width, not full column
+        if narrow and im.find_parent('figure'): im.find_parent('figure')['class'] = 'narrow'
+        new = BeautifulSoup(img_tag(im['src'], im.get('alt', ''), w, h, sizes='(min-width: 700px) 520px, 100vw' if narrow else '(min-width: 1024px) 720px, 100vw'), 'html.parser')
+        im.replace_with(new)
+    for k, t in enumerate(art.find_all('table'), 1):
+        t['class'] = 'cmp'
+        cols = ', '.join(th.get_text(strip=True) for th in t.find_all('th')[:3])
+        t.wrap(soup.new_tag('div', attrs={'class': 'table-wrap', 'tabindex': '0', 'role': 'region', 'aria-label': f'Table {k}: {cols}'}))
+    # FAQ out of the body, into an accordion with its own schema
+    faq = []
+    fh = next((h for h in art.find_all('h2') if 'frequently asked' in h.get_text().lower()), None)
+    if fh:
+        for d in fh.find_all_next('details'):
+            q = d.find('summary').get_text(strip=True); d.find('summary').decompose()
+            faq.append((q, d.decode_contents().strip())); d.decompose()
+        fh.decompose()
+    # the closing download link becomes a button
+    for a in art.find_all('a', recursive=False):
+        a['class'] = 'btn btn-primary'
+        a.wrap(soup.new_tag('p', attrs={'class': 'art-btn'}))
+    toc = []
+    for h in art.find_all('h2'):
+        h['id'] = slugify(h.get_text()); toc.append((h['id'], h.get_text(strip=True)))
+    if faq: toc.append(('faq', 'Frequently asked questions'))
+    return tidy(art.decode_contents()), faq, toc
+
+def related_cards(p, n=3):
+    items = ''
+    for x in related_for(p, n):
+        im = img_tag(x['featured_media'], x.get('featured_alt') or '', sizes='(min-width: 900px) 30vw, 100vw') if x.get('featured_media') else ''
+        items += (f'<li class="rcard"><div class="rc-img">{im}</div><div class="rc-body"><h3><a href="{link(x["path"])}">{esc(x["h1"])}</a></h3>'
+                  f'<p class="rc-meta"><time datetime="{x["date"][:10]}">{fmt_date(x["date"])}</time> · {read_min(x.get("words"))} min read</p></div></li>')
+    return f'<ul class="rcards">{items}</ul>'
+
+def author_box():
+    return (f'<div class="author4"><p class="label">Written by</p><p class="a-name"><a href="{link(AUTHOR_PATH)}">{esc(PERSON["name"])}</a></p>'
+            f'<p>{esc(PERSON["description"])}</p></div>')
+
+def article_v4(p):
+    url = canonical(p['path']); crumbs = art_crumbs(p)
+    body, faq, toc = art_parts(p)
+    pub, mod = art_dates(p)
+    cat = next((name for cid, slug, name in TOPICS if cid in (p.get('categories') or [])), 'FOD blog')
+    meta = (f'<p class="a-meta">{ICON["user"]}<a href="{link(AUTHOR_PATH)}">{esc(PERSON["name"])}</a>'
+            f'<span>{ICON["cal"]}<time datetime="{pub[:10]}">{fmt_date(pub)}</time></span>'
+            f'<span>{ICON["clock"]}{read_min(p.get("words"))} min read</span></p>')
+    # one left edge: crumbs, topic, headline, standfirst and byline sit in the reading column, above a full-width photo
+    top = (f'<header class="atop"><div class="wrap"><div class="a-col">{crumbs_v4(crumbs[:-1] + [{"name": "Article", "url": p["path"]}])}'
+           f'<p class="a-topic"><a href="{link("/articles/")}?topic={(art_topics(p) or ["fod-management"])[0]}">{esc(cat)}</a></p><h1 data-edit="title">{esc(p["h1"])}</h1>'
+           + (f'<p class="lead" data-edit="lead">{esc(p["standfirst"])}</p>' if p.get('standfirst') else '') + f'{meta}</div></div></header>')
+    fm, fs = p.get('featured_media'), p.get('featured_size') or [None, None]
+    hero = (f'<figure class="a-hero wrap" data-edit="hero-image">{img_tag(fm, p.get("featured_alt") or "", fs[0], fs[1], sizes="(min-width: 1280px) 1200px, 100vw", eager=True)}</figure>') if fm else ''
+    lo = low_price([q['path'] for q in prods_in('/product-category/thecankey/')])
+    toc_html = ''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
+    aside = (f'<aside class="a-side" aria-label="On this page"><div class="a-stick">'
+             f'<nav class="a-toc" aria-labelledby="toc-h"><p class="label" id="toc-h">On this page</p><ol>{toc_html}</ol></nav>'
+             f'<div class="a-prod">{img_tag("/wp-content/uploads/2024/05/4.png", "TheCanKey turbine oil can opener", sizes="240px")}'
+             f'<p><b>TheCanKey</b> opens the can without adding metal.</p><p class="a-price">From {money0(lo)} each</p>'
+             f'{btn4("Shop TheCanKey", "/product-category/thecankey/", "line", False)}</div></div></aside>')
+    faq_html = (f'<section class="a-faq" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>{accordion(faq, "af", more=False)}</section>') if faq else ''
+    main = (f'{top}{hero}<div class="wrap g12 a-grid"><article class="prose4" data-edit="body">{body}{faq_html}'
+            f'<div class="a-end">{share(url, p["h1"])}{author_box()}</div></article>{aside}</div>'
+            + sec4(f'<div class="full">{related_cards(p)}</div>', soft=True, label='Keep reading', h2='More from the FOD blog', sid='s-more'))
+    og = {'url': SITE + fm, 'w': fs[0], 'h': fs[1], 'alt': p.get('featured_alt') or ''} if fm else None
+    if fm:
+        o = og_for({'src': fm, 'alt': p.get('featured_alt') or ''})
+        og = o or og
+    post = {'@type': 'BlogPosting', '@id': url + '#article', 'headline': p['h1'], 'description': art_desc(p), 'datePublished': pub, 'dateModified': mod,
+            'author': {'@id': PERSON['@id']}, 'publisher': {'@id': ORG['@id']}, 'mainEntityOfPage': {'@id': url + '#webpage'}, 'inLanguage': 'en-US',
+            'wordCount': p.get('words'), 'articleSection': cat}
+    if fm: post['image'] = SITE + fm
+    ld = [webpage_ld(p, name=p['h1']), post, dict(PERSON)]
+    ld[0]['description'] = art_desc(p)
+    if faq:
+        ld.append({'@type': 'FAQPage', '@id': url + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': BeautifulSoup(a, 'html.parser').get_text(' ', strip=True)}} for q, a in faq]})
+    out = shell(p, main, ld, image=og, og_type='article', desc=art_desc(p), crumbs=crumbs)
+    if p.get('draft'):   # awaiting Torben's sign-off: never indexed
+        out = out.replace('<head>', '<head>\n<meta name="robots" content="noindex, follow">', 1)
+    return out
+
+def author_page(p):
+    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'About us', 'url': '/about-us/'}, {'name': PERSON['name'], 'url': AUTHOR_PATH}]
+    li = ''.join(f'<li><a href="{link(a)}">{esc(PAGES[a]["h1"])}</a><span><time datetime="{PAGES[a]["date"][:10]}">{fmt_date(PAGES[a]["date"])}</time></span></li>' for a in LIVE_ARTICLES)
+    main = (top4(crumbs, PERSON['name'], esc(PERSON['jobTitle']))
+            + sec4(f'<div class="main"><p class="statement-sm">{esc(PERSON["description"])}</p>'
+                   '<ul class="tiles three" aria-label="Experience"><li><span>Aviation maintenance</span><b>33 years</b></li>'
+                   '<li><span>EASA Part-66</span><b class="sm">B1/B2/C</b></li><li><span>FAA</span><b class="sm">A&amp;P-I</b></li></ul>'
+                   f'<p class="a-links"><a href="https://www.linkedin.com/in/torben-biehl-jensen/" rel="noopener" target="_blank">Torben on LinkedIn</a>'
+                   f'<a href="{link("/about-us/")}">The TheCanKey story</a></p></div>', label='About Torben', h2='Aircraft maintenance engineer and founder', sid='s-bio')
+            + sec4(f'<div class="main"><ul class="alist">{li}</ul><a class="more" href="{link("/knowledge-hub/")}"><span>Knowledge hub</span>{ICON["arrow"]}</a></div>',
+                   soft=True, label='Articles', h2=f'Articles by {esc(PERSON["name"])}', sid='s-arts'))
+    person = dict(PERSON); person['sameAs'] = ['https://www.linkedin.com/in/torben-biehl-jensen/']
+    ld = [{'@type': 'ProfilePage', '@id': canonical(AUTHOR_PATH) + '#webpage', 'url': canonical(AUTHOR_PATH), 'name': PERSON['name'],
+           'mainEntity': {'@id': PERSON['@id']}, 'isPartOf': {'@id': SITE + '/#website'}, 'inLanguage': 'en-US'}, person]
+    return shell(p, main, ld, crumbs=crumbs, og_type='profile')
+
+# ---------------------------------------------------------------- search
+SEARCH_PATH = '/search/'
+
+def search_entries():
+    """Everything on the built site a visitor might look for, from the same data the pages use."""
+    out = []
+    def add(kind, title, url, desc='', extra='', price=''):
+        out.append({'k': kind, 't': title, 'u': link(url), 'd': desc, 'x': re.sub(r'\s+', ' ', extra).strip()[:600], 'p': price})
+    alias = {'thecankey': 'oil can opener turbine oil can opener key opener', 'dust': 'dustcap dust cap lid cover can cap',
+             'funnel': 'funnelcap funnel cap pour spout', 'hose': 'flex hose funnelcap', 'nozzle': 'filler nozzle spout',
+             'fod-bag': 'fod pouch bag belt pouch debris bag'}
+    for path in sorted(PRODUCT_PATHS, key=lambda x: PROD_ORDER.index(x.strip('/').split('/')[-1])):
+        q = PAGES[path]; slug = path.strip('/').split('/')[-1]
+        al = ' '.join(v for k, v in alias.items() if k in slug)
+        pr = PRICES.get(path, {})
+        nsn = (q.get('schema_product') or {}).get('nsn')
+        if 'printed' in slug and 'non-printed' not in slug: al += ' printed logo print custom branded company logo'
+        extra = f'{al} {pr.get("sku", "")} {"NSN NATO stock number " + nsn if nsn else ""} {BeautifulSoup(q["html"], "html.parser").get_text(" ")[:500]}'
+        add('Product', pname(q), path, q.get('meta_description') or '', extra, f'From {money0(low_price([path]))}')
+    for url, name, src, alt in CAT_CARDS:
+        if url.startswith('/product-category/') and url in PAGES:
+            add('Category', name, url, PAGES[url].get('meta_description') or '', alias.get(name.lower().replace('cap', '').strip(), '') + ' ' + alt, cat_from(url))
+    for a in LIVE_ARTICLES:
+        q = PAGES[a]
+        add('Article', q['h1'], a, art_desc(q), BeautifulSoup(q['html'], 'html.parser').get_text(' ')[:1500])
+    # FAQ page questions, with their accordion anchors
+    for k, (g, items) in enumerate(faq_groups(PAGES['/faq/']['html'])):
+        for n, (qq, aa) in enumerate(items):
+            add('Question', qq, f'/faq/#q{k}-{n + 1}', BeautifulSoup(aa, 'html.parser').get_text(' ', strip=True)[:220])
+    # FOD Prevention Guide sections
+    g = BeautifulSoup(open(ROOT / 'content' / 'fod_guide.html', encoding='utf-8').read(), 'html.parser')
+    for h in g.find_all(['h2']):
+        sec = h.find_parent(id=True) or h
+        hid = h.get('id') or sec.get('id')
+        if hid and h.get_text(strip=True):
+            add('Guide', h.get_text(' ', strip=True), f'/fod-guide/#{hid}', 'FOD Prevention Guide')
+    add('Page', 'Quality Manual QM-001', '/material-quality/#s-qm', 'How TheCanKey ApS controls quality: incoming inspection, storage, outgoing inspection and customer feedback.', 'quality manual quality control inspection QM-001 PDF')
+    for path in ['/products/', '/about-us/', '/material-quality/', '/fod-guide/', '/faq/', '/global-footprint/', '/retailer/', '/local-dealer/',
+                 '/knowledge-hub/', '/contact-us/', AUTHOR_PATH, '/terms-and-conditions/', '/privacy-policy/', '/cookie-policy/']:
+        q = PAGES.get(path)
+        if q: add('Page', sc(q['h1']) if path != AUTHOR_PATH else PERSON['name'], path, q.get('meta_description') or '')
+    seen, uniq = set(), []
+    for e in out:
+        if e['u'] in seen: continue
+        seen.add(e['u']); uniq.append(e)
+    return uniq
+
+KIND_ORDER = ['Product', 'Category', 'Article', 'Guide', 'Question', 'Page']
+KIND_LABEL = {'Product': 'Products', 'Category': 'Product ranges', 'Article': 'Articles', 'Guide': 'FOD Prevention Guide', 'Question': 'Questions', 'Page': 'Pages'}
+
+def search_page(p):
+    ents = search_entries()
+    groups = ''
+    for k in KIND_ORDER:
+        items = [e for e in ents if e['k'] == k]
+        if not items: continue
+        li = ''.join(f'<li><a href="{esc(e["u"])}"><b>{esc(e["t"])}</b>{f"<span class=sr-price>{esc(e["p"])}</span>" if e["p"] else ""}</a>'
+                     f'{f"<p>{esc(e["d"][:160])}</p>" if e["d"] and k != "Guide" else ""}</li>' for e in items)
+        groups += f'<section class="sr-group" data-kind="{k}"><h2>{KIND_LABEL[k]}</h2><ul>{li}</ul></section>'
+    form = (f'<form class="sform" role="search" action="{link(SEARCH_PATH)}" method="get"><label class="sr" for="sq">Search products, articles and answers</label>'
+            f'<input id="sq" name="q" type="search" placeholder="Search products, articles and answers" autocomplete="off" enterkeyhint="search">'
+            f'<button class="btn btn-primary" type="submit">Search</button></form>')
+    main = (top4([{'name': 'Home', 'url': '/'}, {'name': 'Search', 'url': SEARCH_PATH}], 'Search', 'Products, articles, the FOD Prevention Guide and answers to common questions.', extra=form)
+            + f'<section class="sec"><div class="wrap g12"><div class="main"><p class="sr-status" aria-live="polite"></p><div class="sr-all">{groups}</div></div></div></section>')
+    out = shell(p, main, [], crumbs=[{'name': 'Home', 'url': '/'}, {'name': 'Search', 'url': SEARCH_PATH}],
+                title='Search Products, Articles and FOD Answers | TheCanKey', desc='Search TheCanKey oil can openers, DustCaps, FunnelCaps and FOD Bags, plus articles, the FOD Prevention Guide and answers to the most common questions.')
+    out = out.replace('<meta name="robots" content="noindex">\n', '')
+    return out.replace('<head>', '<head>\n<meta name="robots" content="noindex, follow">', 1)
+
+def write_search_index():
+    (OUT / 'search-index.json').write_text(json.dumps(search_entries(), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>'
+
+QM_PDF = 'assets/docs/TheCanKey-Quality-Manual-QM-001-Rev-1.0.pdf'
+
+def material_quality_page(p):
+    """Material quality plus the quality manual Torben asked to publish (QM-001, his wording for the summary)."""
+    out = page_v4(p)
+    dl = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>')
+    size = round((ROOT / QM_PDF).stat().st_size / 1024)
+    sec = ('<section class="sec" aria-labelledby="s-qm"><div class="wrap"><div class="g12"><p class="label">Quality manual</p>'
+           '<div class="main"><h2 id="s-qm">How we control quality</h2>'
+           '<p>TheCanKey ApS has no in-house production. Quality control is performed through incoming inspections, proper storage, outgoing inspections and the handling of customer feedback.</p>'
+           '<ul class="steps-plain"><li>Products meet the approved design and specifications.</li><li>Products intended for oil handling are clean and free from visible foreign material.</li>'
+           '<li>Customer-specific printing corresponds to the approved artwork.</li><li>Defective products are prevented from being delivered to customers.</li></ul>'
+           f'<ul class="docs4"><li><a href="{asset(QM_PDF) if PREVIEW else "/" + QM_PDF}">{dl}<span>Quality Manual QM-001, Revision 1.0, 3 November 2026</span><small>PDF, {size} KB</small></a></li></ul></div></div></div></section>')
+    i = out.find('<section class="end"')
+    assert i > 0
+    return out[:i] + sec + out[i:]
+
+# ---------------------------------------------------------------- articles listing
+TOPICS = [(27, 'fod-management', 'FOD management'), (31, 'oil-servicing', 'Oil servicing tools'), (30, 'thecankey', 'TheCanKey'),
+          (19, 'funnelcap', 'FunnelCap'), (26, 'dustcap', 'DustCap'), (56, 'fod-bag', 'FOD Bag')]
+
+def art_topics(q):
+    return [slug for cid, slug, _ in TOPICS if cid in (q.get('categories') or [])]
+
+def article_card(q, eager=False):
+    fm, fs = q.get('featured_media'), q.get('featured_size') or [None, None]
+    im = img_tag(fm, q.get('featured_alt') or '', fs[0], fs[1], sizes='(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw', eager=eager) if fm else ''
+    tops = art_topics(q)
+    label = next((name for cid, slug, name in TOPICS if slug in tops), 'FOD blog')
+    return (f'<li class="rcard acard" data-topics="{" ".join(tops)}" data-text="{esc(q["h1"].lower())}">'
+            f'<div class="rc-img">{im}</div><div class="rc-body"><p class="rc-label">{esc(label)}</p>'
+            f'<h2 class="rc-h"><a href="{link(q["path"])}">{esc(q["h1"])}</a></h2>'
+            f'<p class="rc-meta"><time datetime="{q["date"][:10]}">{fmt_date(q["date"])}</time> · {read_min(q.get("words"))} min read</p></div></li>')
+
+def articles_page(p):
+    items = [PAGES[a] for a in LIVE_ARTICLES]
+    counts = {slug: sum(1 for q in items if slug in art_topics(q)) for _, slug, _ in TOPICS}
+    chips = (f'<a class="chip" href="{link("/articles/")}" aria-pressed="true" data-topic="">All <span>{len(items)}</span></a>'
+             + ''.join(f'<a class="chip" href="{link("/articles/")}?topic={slug}" aria-pressed="false" data-topic="{slug}">{esc(name)} <span>{counts[slug]}</span></a>'
+                       for _, slug, name in TOPICS if counts[slug]))
+    tools = (f'<div class="afilter"><div class="chips" role="group" aria-label="Filter by topic">{chips}</div>'
+             f'<label class="sr" for="aq">Search articles</label><input id="aq" class="aq" type="search" placeholder="Search articles" autocomplete="off"></div>'
+             '<p class="a-count" aria-live="polite"></p>')
+    cards = ''.join(article_card(q, eager=(k < 3)) for k, q in enumerate(items))
+    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Articles', 'url': '/articles/'}]
+    main = (top4(crumbs, 'FOD prevention articles', f'{len(items)} articles by {esc(PERSON["name"])} on FOD prevention, oil servicing and engine health, from 33 years in aviation maintenance.', extra=tools)
+            + f'<section class="sec soft alist4"><div class="wrap"><ul class="rcards acards">{cards}</ul>'
+              '<p class="a-none" hidden>No articles match. <a href="?">Show all articles</a></p></div></section>')
+    ld = [{'@type': 'CollectionPage', '@id': canonical('/articles/') + '#webpage', 'url': canonical('/articles/'), 'name': 'FOD prevention articles',
+           'isPartOf': {'@id': SITE + '/#website'}, 'inLanguage': 'en-US',
+           'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(items),
+                          'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'url': canonical(q['path']), 'name': q['h1']} for k, q in enumerate(items)]}}]
+    desc = 'FOD prevention articles by aircraft engineer Torben Biehl Jensen: turbine oil servicing, contamination, chip detectors, oil analysis and engine health.'
+    return shell(p, main, ld, crumbs=crumbs, title='FOD Prevention Articles for Aircraft Engineers | TheCanKey', desc=desc)
+
+# ---------------------------------------------------------------- where to buy: the two pages point at each other
+def _cross(out, label, h2, text, cta, url):
+    sec = (f'<section class="sec soft" aria-labelledby="s-x"><div class="wrap"><div class="g12"><p class="label">{label}</p>'
+           f'<div class="main"><h2 id="s-x">{h2}</h2><p>{text}</p><a class="more" href="{link(url)}"><span>{cta}</span>{ICON["arrow"]}</a></div></div></div></section>')
+    i = out.find('<section class="end"')
+    return out[:i] + sec + out[i:] if i > 0 else out.replace('</main>', sec + '</main>', 1)
+
+def local_dealer_v5(p):
+    return _cross(local_dealer_page(p), 'For businesses', 'Want to stock TheCanKey?',
+                  'Aviation shops, distributors and MROs can sell TheCanKey products to their own customers.', 'Become a retailer', '/retailer/')
+
+def retailer_v5(p):
+    return _cross(retailer_page(p), 'For engineers and operators', 'Looking to buy for your own team?',
+                  'Order online with prices shown, or buy from a dealer near you.', 'Find a dealer near you', '/local-dealer/')

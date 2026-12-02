@@ -1,0 +1,36 @@
+{
+  "_note": "Per article: which product the article leads to, where the in-article order panel goes (after the paragraph containing 'after'), and the end-of-article order block. Every line of copy here is taken from approved site text.",
+  "/nato-stock-number-fod-free-turbine-oil-can-opener/": {
+    "after": "printed with the NSN on the handle",
+    "panel": {
+      "product": "/product/thecankey-printed-1-color/",
+      "title": "Your logo, printed on the handle",
+      "text": "The same Saybolt-certified opener, carrying your print in one color. The print is resistant to chemicals like hydraulic fluids, oils, Skydrol and MEK."
+    },
+    "proof": [
+      "airbus",
+      "safran",
+      "lufthansa-technik",
+      "us-navy",
+      "united",
+      "delta",
+      "exxonmobil",
+      "shell"
+    ],
+    "end": {
+      "title": "Order TheCanKey for your team",
+      "options": [
+        {
+          "product": "/product/thecankey-printed-1-color/",
+          "label": "Printed with your logo",
+          "note": "Minimum 100 openers. Upload your artwork at checkout."
+        },
+        {
+          "product": "/product/thecankey-non-printed/",
+          "label": "Plain opener, no print",
+          "note": "Order from one opener."
+        }
+      ]
+    }
+  }
+}

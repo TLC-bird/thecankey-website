@@ -1,0 +1,357 @@
+[
+ [
+  "/new-home/",
+  "/",
+  "merge (301), needs your OK"
+ ],
+ [
+  "/comparison-table/",
+  "/products/",
+  "merge (301), needs your OK"
+ ],
+ [
+  "/category/dust-cap/",
+  "/product-category/dust-cap/",
+  "301, proposed"
+ ],
+ [
+  "/category/fod-bag/",
+  "/product/fod-bag/",
+  "301, proposed"
+ ],
+ [
+  "/category/news/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/category/fod-free-oil-servicing-tools/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/category/fod-management/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/category/funnelcap/",
+  "/product-category/funnel-cap/",
+  "301, proposed"
+ ],
+ [
+  "/category/thecankey/",
+  "/product-category/thecankey/",
+  "301, proposed"
+ ],
+ [
+  "/category/uncategorized/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/aircraft/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/aircraft-spruce-specialty-co/",
+  "/stay-fod-free-with-aircraft-spruce-specialty-co/",
+  "301, proposed"
+ ],
+ [
+  "/tag/aviall/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/aviation-lubricant-oil-can/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/boieng-distribution/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/can-key/",
+  "/product-category/thecankey/",
+  "301, proposed"
+ ],
+ [
+  "/tag/dust-cap/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/dustcap/",
+  "/product-category/dust-cap/",
+  "301, proposed"
+ ],
+ [
+  "/tag/dustcaps/",
+  "/product-category/dust-cap/",
+  "301, proposed"
+ ],
+ [
+  "/tag/engine/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/fod/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/fod-bag/",
+  "/product/fod-bag/",
+  "301, proposed"
+ ],
+ [
+  "/tag/fod-free/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/fod-free-oil-servicing-tools/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/fod-management/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/fod-managment/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/funnel-cap/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/funnelcap/",
+  "/product-category/funnel-cap/",
+  "301, proposed"
+ ],
+ [
+  "/tag/funnelcaps/",
+  "/product-category/funnel-cap/",
+  "301, proposed"
+ ],
+ [
+  "/tag/oil/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/printed/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/skygeek/",
+  "/skygeek-supports-oil-system-fod-prevention/",
+  "301, proposed"
+ ],
+ [
+  "/tag/the-can-key/",
+  "/product-category/thecankey/",
+  "301, proposed"
+ ],
+ [
+  "/tag/thecankey/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/turbine/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/tag/turbine-oil-can-opening/",
+  "/product-category/thecankey/",
+  "301, proposed"
+ ],
+ [
+  "/tag/turbine-oils/",
+  "/articles/",
+  "301, proposed"
+ ],
+ [
+  "/author/dbell/",
+  "/author/torben-biehl-jensen/",
+  "301"
+ ],
+ [
+  "/author/hm/",
+  "/author/torben-biehl-jensen/",
+  "301"
+ ],
+ [
+  "/author/tj/",
+  "/author/torben-biehl-jensen/",
+  "301"
+ ],
+ [
+  "/2019/10/11/credit-card-issues-solved",
+  "/faq/",
+  "301 new"
+ ],
+ [
+  "/2020/01/07/meet-us-at-2020-hai-heli-expo/",
+  "/articles/",
+  "301 new"
+ ],
+ [
+  "/meet-us-at-2020-hai-heli-expo/",
+  "/articles/",
+  "301 new"
+ ],
+ [
+  "/meet-us-at-the-2021-nha-symposium/",
+  "/articles/",
+  "301 new"
+ ],
+ [
+  "/funnelcap/quater-can-funnelcap.html",
+  "/product/funnelcap-quart-can/",
+  "301 new"
+ ],
+ [
+  "/index.htm",
+  "/",
+  "301 new"
+ ],
+ [
+  "/product/thecankey-black/",
+  "/product-category/thecankey/",
+  "301 new"
+ ],
+ [
+  "/product/short-flexhose/",
+  "/product/short-flex-hose/",
+  "301 new"
+ ],
+ [
+  "/product/funnelcap-quarter-can/",
+  "/product/funnelcap-quart-can/",
+  "301 new"
+ ],
+ [
+  "/knowledge-hub/fod-guide-new/",
+  "/fod-guide/",
+  "301 new"
+ ],
+ [
+  "/knowledge-hub/fod-guide-new/TheCanKey_Logo_2nd-Round-7",
+  "/fod-guide/",
+  "301 new"
+ ],
+ [
+  "/product/TheCanKey_Logo_2nd-Round-7",
+  "/products/",
+  "301 new"
+ ],
+ [
+  "/certified-fod-free-products-what-makes-them-different-and-why-it-matters/TheCanKey_Logo_2nd-Round-7",
+  "/certified-fod-free-products-what-makes-them-different-and-why-it-matters/",
+  "301 new"
+ ],
+ [
+  "/news/",
+  "/articles/",
+  "301 new"
+ ],
+ [
+  "/blog/",
+  "/articles/",
+  "301 new"
+ ],
+ [
+  "/product/dust-nak-non-printed/",
+  "/product/dust-cap-non-printed/",
+  "301 new"
+ ],
+ [
+  "/product/thecankey-oil-can-opener/",
+  "/product/thecankey-non-printed/",
+  "301 new"
+ ],
+ [
+  "/refund_returns/",
+  "/terms-and-conditions/",
+  "301 new"
+ ],
+ [
+  "/fod-prevent-strategies-in-aviation/",
+  "/fod-prevention-strategies-in-aviation/",
+  "301 new"
+ ],
+ [
+  "/the-shocking-inside-of-turbine-oil-can-opening/",
+  "/the-shocking-inside-of-a-turbine-oil-can-opening/",
+  "301 new"
+ ],
+ [
+  "/the-forgotten-fod-why-turbine-oil-contamination-starts-the-can-is-opened/",
+  "/the-forgotten-fod-why-turbine-oil-contamination-starts-the-moment-the-can-is-opened/",
+  "301 new"
+ ],
+ [
+  "/files/gallery/52/600/600",
+  "/products/",
+  "301 new"
+ ],
+ [
+  "/files/manager/documents/4658funnelcap_brochure_2017.pdf",
+  "/product-category/funnel-cap/",
+  "301 new"
+ ],
+ [
+  "/nato",
+  "/nato-stock-number-fod-free-turbine-oil-can-opener/",
+  "keep 301"
+ ],
+ [
+  "/shop/",
+  "/products/shop/",
+  "keep 301"
+ ],
+ [
+  "/product-category/fod-bag/",
+  "/product/fod-bag/",
+  "merge (301): a category with one product, competing with the product page for \"fod bag\""
+ ],
+ [
+  "/home/material-quality/",
+  "/material-quality/",
+  "301 new: old address linked from article text"
+ ],
+ [
+  "/fod-blog/",
+  "/articles/",
+  "301 new: old address linked from article text"
+ ],
+ [
+  "/product/funnelcap/",
+  "/product-category/funnel-cap/",
+  "301 new: old address linked from article text"
+ ],
+ [
+  "/sign-up-for-our-fod-blog/",
+  "/articles/",
+  "301 new: old address linked from article text"
+ ],
+ [
+  "/product/thecankey-printed-1-color-x-50-special-offer/",
+  "/product/thecankey-printed-1-color/",
+  "301 new: old address linked from article text"
+ ]
+]

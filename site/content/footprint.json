@@ -1,0 +1,656 @@
+{
+"_note": "From the live map data in /wp-content/uploads/2026/03/thecankey_world_map.html, read 30 Nov 2026",
+"countries": {
+"United States": {
+"n": 136,
+"c": [
+-98,
+38
+],
+"s": {
+"Parts Distributor": 35,
+"Operator": 29,
+"MRO": 32,
+"Air Ambulance": 2,
+"Manufacturer": 9,
+"Airline": 8,
+"Airforce": 7,
+"Helicopter": 12
+}
+},
+"Germany": {
+"n": 45,
+"c": [
+10.5,
+51
+],
+"s": {
+"Parts Distributor": 17,
+"Air Ambulance": 3,
+"MRO": 6,
+"Airline": 4,
+"Police": 2,
+"Manufacturer": 2,
+"Helicopter": 4,
+"Operator": 6
+}
+},
+"Denmark": {
+"n": 31,
+"c": [
+10,
+56
+],
+"s": {
+"Parts Distributor": 10,
+"Airline": 6,
+"MRO": 4,
+"Airforce": 1,
+"Helicopter": 4,
+"Operator": 6
+}
+},
+"United Kingdom": {
+"n": 28,
+"c": [
+-2,
+54
+],
+"s": {
+"MRO": 9,
+"Parts Distributor": 8,
+"Airline": 4,
+"Operator": 3,
+"Helicopter": 2,
+"Airforce": 1,
+"Manufacturer": 1
+}
+},
+"Australia": {
+"n": 26,
+"c": [
+134,
+-25
+],
+"s": {
+"MRO": 6,
+"Helicopter": 6,
+"Operator": 4,
+"Parts Distributor": 4,
+"Airforce": 3,
+"Air Ambulance": 1,
+"Airline": 1,
+"Manufacturer": 1
+}
+},
+"Canada": {
+"n": 23,
+"c": [
+-96,
+56
+],
+"s": {
+"MRO": 7,
+"Helicopter": 5,
+"Airline": 3,
+"Manufacturer": 3,
+"Operator": 2,
+"Parts Distributor": 2,
+"Police": 1
+}
+},
+"France": {
+"n": 19,
+"c": [
+2.5,
+46
+],
+"s": {
+"Parts Distributor": 8,
+"MRO": 6,
+"Operator": 2,
+"Manufacturer": 2,
+"Helicopter": 1
+}
+},
+"Switzerland": {
+"n": 17,
+"c": [
+8,
+47
+],
+"s": {
+"MRO": 6,
+"Helicopter": 3,
+"Operator": 2,
+"Parts Distributor": 2,
+"Air Ambulance": 1,
+"Airforce": 1,
+"Airline": 1
+}
+},
+"Norway": {
+"n": 14,
+"c": [
+10,
+62
+],
+"s": {
+"Helicopter": 4,
+"Air Ambulance": 2,
+"MRO": 2,
+"Parts Distributor": 2,
+"Operator": 2,
+"Airline": 2
+}
+},
+"Belgium": {
+"n": 11,
+"c": [
+4.5,
+50.5
+],
+"s": {
+"Operator": 4,
+"MRO": 3,
+"Airforce": 2,
+"Parts Distributor": 2
+}
+},
+"Sweden": {
+"n": 9,
+"c": [
+17,
+62
+],
+"s": {
+"Airline": 4,
+"Parts Distributor": 2,
+"Helicopter": 2,
+"MRO": 1
+}
+},
+"Netherlands": {
+"n": 9,
+"c": [
+5.3,
+52.3
+],
+"s": {
+"MRO": 3,
+"Parts Distributor": 2,
+"Helicopter": 2,
+"Air Ambulance": 1,
+"Operator": 1
+}
+},
+"Finland": {
+"n": 8,
+"c": [
+26,
+65
+],
+"s": {
+"Operator": 3,
+"Airline": 2,
+"MRO": 2,
+"Parts Distributor": 1
+}
+},
+"Austria": {
+"n": 7,
+"c": [
+14.5,
+47.5
+],
+"s": {
+"Air Ambulance": 3,
+"Operator": 2,
+"MRO": 1,
+"Airline": 1
+}
+},
+"Spain": {
+"n": 7,
+"c": [
+-3.7,
+40
+],
+"s": {
+"Helicopter": 1,
+"Parts Distributor": 1,
+"MRO": 1,
+"Operator": 1,
+"Airline": 1
+}
+},
+"New Zealand": {
+"n": 7,
+"c": [
+172,
+-42
+],
+"s": {
+"Parts Distributor": 4,
+"Airline": 2,
+"Air Ambulance": 1
+}
+},
+"Singapore": {
+"n": 5,
+"c": [
+103.8,
+1.35
+],
+"s": {
+"Parts Distributor": 2,
+"MRO": 2,
+"Operator": 1
+}
+},
+"Ireland": {
+"n": 4,
+"c": [
+-8,
+53
+],
+"s": {
+"Airline": 2,
+"MRO": 1,
+"Parts Distributor": 1
+}
+},
+"Poland": {
+"n": 4,
+"c": [
+20,
+52
+],
+"s": {
+"Operator": 3,
+"Airline": 1
+}
+},
+"Malta": {
+"n": 4,
+"c": [
+14.4,
+35.9
+],
+"s": {
+"Airforce": 1,
+"Helicopter": 1
+}
+},
+"South Africa": {
+"n": 4,
+"c": [
+25,
+-29
+],
+"s": {
+"Parts Distributor": 2,
+"Operator": 1
+}
+},
+"Portugal": {
+"n": 4,
+"c": [
+-8,
+39.5
+],
+"s": {
+"Parts Distributor": 2,
+"Airline": 1,
+"Operator": 1
+}
+},
+"UAE": {
+"n": 4,
+"c": [
+54,
+24
+],
+"s": {
+"Airline": 2,
+"Parts Distributor": 1,
+"MRO": 1
+}
+},
+"Brazil": {
+"n": 3,
+"c": [
+-51,
+-14
+],
+"s": {
+"Manufacturer": 1,
+"Airline": 1,
+"Parts Distributor": 1
+}
+},
+"Papua New Guinea": {
+"n": 3,
+"c": [
+143,
+-6
+],
+"s": {
+"Airline": 1,
+"Helicopter": 1,
+"Operator": 1
+}
+},
+"Russia": {
+"n": 3,
+"c": [
+60,
+60
+],
+"s": {
+"Operator": 1,
+"Airline": 1,
+"MRO": 1
+}
+},
+"Czech Republic": {
+"n": 3,
+"c": [
+15.5,
+49.8
+],
+"s": {
+"Operator": 1,
+"MRO": 1,
+"Airline": 1
+}
+},
+"Iceland": {
+"n": 2,
+"c": [
+-19,
+65
+],
+"s": {
+"Airforce": 1
+}
+},
+"Japan": {
+"n": 2,
+"c": [
+138,
+36
+],
+"s": {
+"Operator": 1,
+"MRO": 1
+}
+},
+"Italy": {
+"n": 2,
+"c": [
+12,
+42
+],
+"s": {
+"MRO": 1,
+"Airline": 1
+}
+},
+"Peru": {
+"n": 2,
+"c": [
+-76,
+-10
+],
+"s": {
+"Airline": 1,
+"Parts Distributor": 1
+}
+},
+"Reunion": {
+"n": 2,
+"c": [
+55.5,
+-21
+],
+"s": {
+"Airline": 1
+}
+},
+"Cyprus": {
+"n": 1,
+"c": [
+33,
+35
+],
+"s": {
+"Operator": 1
+}
+},
+"Bulgaria": {
+"n": 1,
+"c": [
+25,
+43
+],
+"s": {}
+},
+"Chile": {
+"n": 1,
+"c": [
+-71,
+-35
+],
+"s": {}
+},
+"China": {
+"n": 1,
+"c": [
+105,
+35
+],
+"s": {
+"Parts Distributor": 1
+}
+},
+"Hong Kong": {
+"n": 1,
+"c": [
+114.1,
+22.3
+],
+"s": {
+"Parts Distributor": 1
+}
+},
+"Hungary": {
+"n": 1,
+"c": [
+19,
+47
+],
+"s": {
+"MRO": 1
+}
+},
+"India": {
+"n": 1,
+"c": [
+78,
+22
+],
+"s": {
+"Airline": 1
+}
+},
+"Indonesia": {
+"n": 1,
+"c": [
+117,
+-2
+],
+"s": {
+"MRO": 1
+}
+},
+"Estonia": {
+"n": 1,
+"c": [
+25,
+59
+],
+"s": {
+"MRO": 1
+}
+},
+"Ethiopia": {
+"n": 1,
+"c": [
+40,
+9
+],
+"s": {
+"Airline": 1
+}
+},
+"Luxembourg": {
+"n": 1,
+"c": [
+6.1,
+49.8
+],
+"s": {
+"Operator": 1
+}
+},
+"Lithuania": {
+"n": 1,
+"c": [
+24,
+56
+],
+"s": {
+"MRO": 1
+}
+},
+"Kazakhstan": {
+"n": 1,
+"c": [
+67,
+48
+],
+"s": {}
+},
+"Malaysia": {
+"n": 1,
+"c": [
+112,
+3.5
+],
+"s": {
+"Operator": 1
+}
+},
+"Romania": {
+"n": 1,
+"c": [
+25,
+46
+],
+"s": {
+"Airline": 1
+}
+},
+"Qatar": {
+"n": 1,
+"c": [
+51.5,
+25.3
+],
+"s": {
+"Parts Distributor": 1
+}
+},
+"Saudi Arabia": {
+"n": 1,
+"c": [
+45,
+25
+],
+"s": {
+"Parts Distributor": 1
+}
+},
+"Slovenia": {
+"n": 1,
+"c": [
+15,
+46
+],
+"s": {
+"MRO": 1
+}
+},
+"South Korea": {
+"n": 1,
+"c": [
+127,
+37
+],
+"s": {
+"Parts Distributor": 1
+}
+},
+"Turkey": {
+"n": 1,
+"c": [
+35,
+39
+],
+"s": {
+"MRO": 1
+}
+},
+"Thailand": {
+"n": 1,
+"c": [
+101,
+15
+],
+"s": {
+"Parts Distributor": 1
+}
+},
+"Ukraine": {
+"n": 1,
+"c": [
+32,
+49
+],
+"s": {
+"Parts Distributor": 1
+}
+},
+"French Polynesia": {
+"n": 1,
+"c": [
+-149,
+-17.5
+],
+"s": {
+"Airline": 1
+}
+},
+"Saint Vincent": {
+"n": 1,
+"c": [
+-61.2,
+13.2
+],
+"s": {
+"MRO": 1
+}
+}
+}
+}

@@ -1,0 +1,60 @@
+# TheCanKey
+
+> TheCanKey ApS (Hvide Sande, Denmark, founded 2006) makes Saybolt Laboratories certified FOD-free oil servicing tools for aircraft engineers: the TheCanKey turbine oil can opener (NATO Stock Number 7240-22-619-5935), FunnelCap, DustCap and FOD Bag. Founder: Torben Biehl Jensen, EASA Part-66 B1/B2/C and FAA A&P-I licensed, 33 years in aviation maintenance. 520+ clients in 60+ countries, 275,000+ products sold.
+
+## Products
+- [TheCanKey turbine oil can opener](https://www.thecankey.com/product-category/thecankey/): opens quart turbine oil cans without debris; plain, FOD logo or custom print
+- [FunnelCap](https://www.thecankey.com/product-category/funnel-cap/): spill-free filling from quart cans, gallon cans and bottles
+- [DustCap](https://www.thecankey.com/product-category/dust-cap/): keeps opened oil cans closed and clean between top-ups
+- [FOD Bag](https://www.thecankey.com/product/fod-bag/): belt pouch for collecting maintenance waste before it becomes FOD
+- [Material quality and Saybolt test results](https://www.thecankey.com/material-quality/)
+
+## Guides and company
+- [FOD Prevention Guide](https://www.thecankey.com/fod-guide/)
+- [FAQ](https://www.thecankey.com/faq/)
+- [About TheCanKey](https://www.thecankey.com/about-us/)
+- [Torben Biehl Jensen](https://www.thecankey.com/author/torben-biehl-jensen/)
+- [Where to buy and retailers](https://www.thecankey.com/retailer/)
+- [Contact](https://www.thecankey.com/contact-us/)
+
+## Articles
+- [Oil Debris Analysis: The Three Witnesses Inside Your Engine](https://www.thecankey.com/oil-debris-analysis-three-witnesses/)
+- [One Punch, More Than 1,000 Particles](https://www.thecankey.com/one-punch-1000-particles/)
+- [NetJets Goes All In on FOD Prevention](https://www.thecankey.com/netjets-fod-prevention/)
+- [The Exposure Nobody Logs: Turbine Oil and the Engineer Who Handles It Every Day](https://www.thecankey.com/turbine-oil-exposure-maintenance-servicing/)
+- [The Forgotten FOD: Why Turbine Oil Contamination Starts the Moment the Can Is Opened](https://www.thecankey.com/the-forgotten-fod-why-turbine-oil-contamination-starts-the-moment-the-can-is-opened/)
+- [Turbine Oil Contamination Prevention in Helicopter Servicing: What a French Army Squadron Taught Us](https://www.thecankey.com/turbine-oil-contamination-prevention-helicopter-servicing/)
+- [M50 Bearing Steel in Turbine Engines, Oil Analysis and FOD Prevention](https://www.thecankey.com/m50-bearing-steel-turbine-engine-oil-analysis-aviation/)
+- [The Moment Oil Quality Ends](https://www.thecankey.com/the-moment-oil-quality-ends/)
+- [Oil Can Opening Practices: A Regulatory Blind Spot](https://www.thecankey.com/oil-can-opening-practices-a-regulatory-blind-spot/)
+- [New Product Launch](https://www.thecankey.com/new-product-launch/)
+- [Oil Film in Aircraft Turbine Engines](https://www.thecankey.com/oil-film-in-aircraft-turbine-engines/)
+- [2025 Reflections: Dedication, Awareness, and Care in Aviation Maintenance](https://www.thecankey.com/2025-reflections-precision-awareness-and-care-in-aviation-maintenance/)
+- [A Wake-Up Call for Pilots](https://www.thecankey.com/a-wake-up-call-for-pilots/)
+- [Oil Filters Are Never 100% Safe](https://www.thecankey.com/oil-filters-are-never-100-safe/)
+- [Metal you don’t want!](https://www.thecankey.com/metal-you-dont-want/)
+- [Aircraft Maintenance Doesn’t Happen In Perfect Conditions](https://www.thecankey.com/aircraft-maintenance-doesnt-happen-in-perfect-conditions/)
+- [A Cautionary Tale From Greenland](https://www.thecankey.com/a-cautionary-tale-from-greenland/)
+- [Small Particles, Big Problems](https://www.thecankey.com/small-particles-big-problems/)
+- [FOD-Free Oil Storage: Are You Doing It Right?](https://www.thecankey.com/fod-free-oil-storage-are-you-doing-it-right/)
+- [Safe and Spill-Free Aircraft Oil Servicing](https://www.thecankey.com/safe-and-spill-free-aircraft-oil-servicing/)
+- [FOD Prevention Strategies in Aviation](https://www.thecankey.com/fod-prevention-strategies-in-aviation/)
+- [Tackling the Overlooked FOD Risk Lurking in Oil Handling](https://www.thecankey.com/tackling-the-overlooked-fod-risk-lurking-in-oil-handling/)
+- [TheCanKey: Trusted by major industry players](https://www.thecankey.com/the-cankey-trusted-by-major-industry-players/)
+- [The Importance of FOD Prevention: A New Guide from TheCanKey](https://www.thecankey.com/the-importance-of-fod-prevention-a-new-guide-from-thecankey/)
+- [Certified FOD-Free Products: What Makes Them Different and Why It Matters](https://www.thecankey.com/certified-fod-free-products-what-makes-them-different-and-why-it-matters/)
+- [How to Avoid Expensive Oil Spills](https://www.thecankey.com/how-to-avoid-expensive-oil-spills/)
+- [My Engine is Insured: Why Should I Care?](https://www.thecankey.com/my-engine-is-insured-why-should-i-care/)
+- [TheCanKey story: How Challenging Old Habits Creates Innovation](https://www.thecankey.com/thecankey-story-how-challenging-old-habits-creates-innovation/)
+- [Embrace FOD-Free aircraft maintenance](https://www.thecankey.com/embrace-fod-free-aircraft-maintenance/)
+- [Happy Holidays and FOD-free New Year!](https://www.thecankey.com/happy-holidays-and-fod-free-new-year/)
+- [AAR Corp orders 800 FOD Bags](https://www.thecankey.com/aar-corp-orders-800-fod-bags/)
+- [Oil manufacturers use TheCanKey FOD-free opener](https://www.thecankey.com/oil-manufacturers-use-thecankey-fod-free-opener/)
+- [The right tools are critical in Foreign Object Damage (FOD) prevention](https://www.thecankey.com/the-right-tools-are-critical-in-foreign-object-damage-fod-prevention/)
+- [Foreign Object Debris creates Foreign Object Damage](https://www.thecankey.com/foreign-object-debris-creates-foreign-object-damage/)
+- [Many have already trusted us. Your turn to test TheCanKey: we have a strong proposal for you!](https://www.thecankey.com/many-have-already-trusted-us-your-turn-to-test-thecankey-we-have-a-strong-proposal-for-you/)
+- [Controlling cost of operation is vital for low fare airline operators](https://www.thecankey.com/controlling-cost-of-operation-is-vital-for-low-fare-airline-operators/)
+- [You ask: we answer. TheCanKey frequently asked questions, part 2](https://www.thecankey.com/you-ask-we-answer-thecankey-frequently-asked-questions-part-2/)
+- [You ask: we answer. TheCanKey frequently asked questions, part 1](https://www.thecankey.com/you-ask-we-answer-thecankey-frequently-asked-questions-part-1/)
+- [We are on holiday, but products are still available!](https://www.thecankey.com/we-are-on-holiday-but-products-are-still-available/)
+- [Holiday gift: FOD training presentation](https://www.thecankey.com/holiday-gift-fod-training-presentation/)

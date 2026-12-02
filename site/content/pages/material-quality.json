@@ -1,0 +1,151 @@
+{
+ "path": "/material-quality/",
+ "schema_type": "WebPage",
+ "hero": {
+  "h1": "Material quality",
+  "lead": "The quality of TheCanKey has undergone rigorous testing for deposits in oil, ensuring exceptional performance and reliability.",
+  "actions": [
+   [
+    "Shop now",
+    "/products/",
+    "primary"
+   ]
+  ]
+ },
+ "sections": [
+  {
+   "type": "results",
+   "items": [
+    [
+     "0.00023%",
+     "weight deposited in the oil",
+     "New TheCanKey"
+    ],
+    [
+     "0.00032%",
+     "weight deposited in the oil",
+     "Used TheCanKey, after 150 openings"
+    ]
+   ],
+   "html": "<p>Both new and used TheCanKey products were evaluated at Saybolt oil labs in Denmark. The tests confirmed the superior quality of TheCanKey, demonstrating minimal impact on oil purity.</p>"
+  },
+  {
+   "type": "table",
+   "h2": "What the lab measured",
+   "caption": "From Saybolt Danmark A/S analysis reports 102/11072-0/06 and 102/11073-0/06, approved 20 July 2006",
+   "head": [
+    "Test",
+    "Method",
+    "New",
+    "Used (150 openings)"
+   ],
+   "rows": [
+    [
+     "Millipore filtration, quantitative, 0.8 µm",
+     "ASTM D 4055",
+     "0.00023% wt",
+     "0.00032% wt"
+    ],
+    [
+     "Microscopy examination",
+     "Microscope",
+     "No metal particles found. No polymer composites from tool found.",
+     "No metal particles found. No polymer composites from tool found."
+    ]
+   ]
+  },
+  {
+   "type": "split",
+   "h2": "Microscopy examination",
+   "html": "<p>A microscopy examination revealed that no metal particles from the turbine oil can or polymer composites from TheCanKey were found in the oil. The negligible weight deposited can be attributed solely to the handling of TheCanKey and the turbine oil can.</p>",
+   "figures": [
+    {
+     "src": "/wp-content/uploads/2024/10/Labreport-new-TheCanKey-1323x2048-1.jpg",
+     "alt": "Saybolt Laboratories analysis report for a new TheCanKey opener",
+     "w": 1323,
+     "h": 2048,
+     "label": "New TheCanKey, report 102/11072-0/06"
+    },
+    {
+     "src": "/wp-content/uploads/2024/10/labreport-used-TheCanKey-1351x2048-1.jpg",
+     "alt": "Saybolt Laboratories analysis report for a used TheCanKey opener",
+     "w": 1351,
+     "h": 2048,
+     "label": "Used TheCanKey, report 102/11073-0/06"
+    }
+   ],
+   "after": [
+    {
+     "h2": "Unbiased oil analysis",
+     "html": "<p>As a professional aircraft engineer, you understand the critical importance of oil analysis. Regular analysis can detect internal engine component breakdowns and identify contaminants that contribute to wear and tear. By monitoring debris in the oil, you can proactively address potential engine issues, keeping your aircraft engine in optimal condition and preventing costly failures.</p>"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "h2": "About Saybolt",
+   "html": "<p>The Saybolt Group provides inspection and testing services for various products, focusing on the petroleum and petrochemical sectors. With a network of over 150 offices and 80 laboratories worldwide, Saybolt ensures reliable and comprehensive testing.</p><p>Their laboratories offer a wide range of analytical services within ISO 9001:2000 certified facilities. Learn more at <a href=\"https://www.saybolt.com\" rel=\"noopener\" target=\"_blank\">www.saybolt.com</a>.</p>",
+   "aside": {
+    "title": "Saybolt Group",
+    "rows": [
+     [
+      "Offices",
+      "150+"
+     ],
+     [
+      "Laboratories",
+      "80"
+     ],
+     [
+      "Certification",
+      "ISO 9001:2000"
+     ]
+    ],
+    "link": [
+     "www.saybolt.com",
+     "https://www.saybolt.com"
+    ]
+   }
+  },
+  {
+   "type": "docs",
+   "h2": "PFAS documentation",
+   "items": [
+    [
+     "TheCanKey material declaration",
+     "/wp-content/uploads/2024/10/TheCanKey-material-declaration-.pdf"
+    ],
+    [
+     "FunnelCap material declaration",
+     "/wp-content/uploads/2024/10/FunnelCap-material-declaration-.pdf"
+    ]
+   ]
+  }
+ ],
+ "end": {
+  "title": "Certified clean, from the first opening to the 150th",
+  "text": "TheCanKey openers are made to the same tested standard, plain or printed with your logo.",
+  "actions": [
+   [
+    "Shop TheCanKey openers",
+    "/product-category/thecankey/",
+    "primary"
+   ],
+   [
+    "Contact us",
+    "/contact-us/",
+    "quiet"
+   ]
+  ],
+  "proof": [
+   "airbus",
+   "safran",
+   "lufthansa-technik",
+   "us-navy",
+   "united",
+   "delta",
+   "exxonmobil",
+   "shell"
+  ]
+ }
+}
