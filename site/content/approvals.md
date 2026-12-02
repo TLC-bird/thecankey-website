@@ -59,3 +59,8 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Find a dealer: eight dealers from Torben's Why choose page, each with country (from the hub client file), shop link and article where Torben had one. To confirm: is Stahlwille still a dealer (archived in the hub, last order 2023)? Boeing Distribution shows Netherlands, the country of the Aviall account in the hub. Any other distributors from the hub that should be listed (for example Silmid, Magema, Henchman Products, Adams Aviation Supply)?
 - Why choose TheCanKey: moved from the blog to a page under About. Torben's text unchanged; his "read more" links now sit at the end of each benefit as the link to the proof. New headings: "Engineers who know FOD first hand", "The benefits, and the proof".
 - Torben's page: EC120 photo added; shows his latest six articles with a link to all.
+
+## Design audit (2 Dec)
+- Page photos added under the title on Products, Why choose, Material quality, Find a dealer, Become a dealer, Knowledge hub, Contact, Delivery and returns, FAQ, Global footprint and Torben's page. All from TheCanKey's own photo library. Please check each photo suits its page.
+- Article topics: every article now has one topic (Engine health, Oil servicing, FOD awareness, Safety and environment, Client stories, TheCanKey news). The rule is in content/ARTICLE_TOPICS.md. Please check the topic chosen for each article.
+- Knowledge hub: "Latest articles" with the three newest articles.

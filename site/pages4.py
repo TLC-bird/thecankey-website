@@ -28,6 +28,57 @@ def webpage_ld(p, kind='WebPage', name=None):
     return {'@type': kind, '@id': url + '#webpage', 'url': url, 'name': name or p['meta_title'], 'description': p['meta_description'],
             'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': ORG['@id']}, 'inLanguage': 'en-US'}
 
+# One photo under the page title on pages that would otherwise open with text only (all approved library photos, no text in them)
+PAGE_HERO = {
+    '/products/': ('/wp-content/uploads/2026/07/gloved-oil-handling.webp', 'A row of TheCanKey openers printed with customer logos'),
+    '/why-choose-thecankey/': ('/wp-content/uploads/2026/07/oil-fill-engine-bay.webp', 'Engineer filling turbine oil in an open engine bay'),
+    '/material-quality/': ('/wp-content/uploads/2026/11/oil-debris-analysis-three-witnesses.webp', 'Oil filter, chip detector and oil sample bottle on a workbench'),
+    '/local-dealer/': ('/wp-content/uploads/2026/07/engine-in-hangar.webp', 'Turbine engine on a stand in a maintenance hangar'),
+    '/retailer/': ('/wp-content/uploads/2024/07/image4-1024x768.webp', 'TheCanKey stand at an aviation trade show'),
+    '/knowledge-hub/': ('/wp-content/uploads/2026/07/cockpit-chip-warning.webp', 'Cockpit instrument panel with warning lights'),
+    '/contact-us/': ('/wp-content/uploads/2023/03/tck01.webp', 'Torben Biehl Jensen pouring turbine oil through a FunnelCap'),
+    '/delivery-and-returns/': ('/wp-content/uploads/2024/09/cankeys-1024x691.webp', 'Rows of logo printed TheCanKey openers ready to ship'),
+    '/faq/': ('/wp-content/uploads/2026/07/oil-can-glove-cover.webp', 'Gloved hand holding a turbine oil can with a DustCap'),
+    '/global-footprint/': ('/wp-content/uploads/2024/09/airplan.webp', 'Airliner at the gate'),
+    '/author/torben-biehl-jensen/': ('/wp-content/uploads/2026/12/torben-ec120-helicopter.jpg', 'Torben Biehl Jensen working on an Airbus EC120 helicopter'),
+}
+
+def _raw_size(src):
+    from PIL import Image
+    f = ROOT.parent / 'raw' / 'media' / src.replace('/wp-content/uploads/', '')
+    if not f.exists(): f = f.with_suffix('.webp')
+    return Image.open(f).size
+
+def page_hero(p, main):
+    h = PAGE_HERO.get(p.get('path'))
+    if not h or '<header class="top4"' not in main: return main
+    src, alt = h; w, ht = _raw_size(src)
+    fig = f'<figure class="phero wrap">{img_tag(src, alt, w, ht, sizes="(min-width: 1340px) 1240px, 100vw", eager=True)}</figure>'
+    i = main.index('</header>', main.index('<header class="top4"')) + len('</header>')
+    return main[:i] + fig + main[i:]
+
+def page_rhythm(main):
+    """Sections alternate grey and white down every page, whatever each template asked for, so two
+    sections with the same background never touch. Bands, heroes and logo strips keep their own look."""
+    if 'tck-guide' in main: return main
+    prev = None
+    def fix(m):
+        nonlocal prev
+        tag, cls = m.group(1), m.group(2)
+        names = cls.split()
+        if tag == 'figure': return m.group(0)
+        if tag == 'header': prev = 'white'; return m.group(0)
+        if names[0] == 'hero': prev = 'dark'; return m.group(0)
+        if names[0] in ('logos',): prev = 'white'; return m.group(0)
+        if names[0] == 'band': prev = 'band'; return m.group(0)
+        if names[0] in ('sec', 'end'):
+            soft = prev != 'soft'
+            names = [x for x in names if x != 'soft'] + (['soft'] if soft else [])
+            prev = 'soft' if soft else 'white'
+            return m.group(0).replace(f'class="{cls}"', f'class="{" ".join(names)}"', 1)
+        return m.group(0)
+    return re.sub(r'<(section|header|figure) class="([^"]+)"', fix, main)
+
 def shell(p, main, extra_ld=(), dark=False, image=None, og_type='website', title=None, desc=None, crumbs=None):
     crumbs = crumbs if crumbs is not None else crumbs_for(p)
     ld = ([crumbs_ld(crumbs)] if len(crumbs) > 1 else []) + list(extra_ld)
@@ -42,8 +93,9 @@ def top4(crumbs, h1, lead='', actions='', extra=''):
     h1 = sc(h1, ['FOD Bag', 'FOD Prevention Guide'])
     c = crumbs_v4(crumbs[:-1] + [dict(crumbs[-1], name=h1)]) if crumbs else ''
     lead = f'<p class="lead" data-edit="lead">{lead}</p>' if lead else ''
-    return (f'<header class="top4"><div class="wrap g12"><div class="label-crumbs">{c}</div>'
-            f'<div class="main"><h1 data-edit="title">{esc(h1)}</h1>{lead}{actions}{extra}</div></div></header>')
+    # crumbs sit above the title in the reading column, the same as on articles and products
+    return (f'<header class="top4"><div class="wrap g12"><span class="label-gap" aria-hidden="true"></span>'
+            f'<div class="main">{c}<h1 data-edit="title">{esc(h1)}</h1>{lead}{actions}{extra}</div></div></header>')
 
 def sec4(inner, soft=False, label=None, h2=None, sid=None, cls=''):
     lab = f'<p class="label">{esc(label)}</p>' if label else '<span class="label-gap" aria-hidden="true"></span>'
@@ -572,7 +624,10 @@ def knowledge_page(p):
                  f'<p>The forgotten foreign object debris. What it does to a turbine engine, and how to keep it out.</p><p class="meta">Edition two, 2026 · 37 pages · free to read, download and share</p></div>'
                  f'<div class="actions">{btn4("Read the guide", "/fod-guide/")}<a class="btn btn-line" href="{link("/wp-content/uploads/2026/08/TheCanKey_FOD_Guide_2026.pdf")}">Download the PDF<span class="ic">{ICON["download"]}</span></a></div></div></div>',
                  soft=True, h2='The FOD Prevention Guide', sid='s-guide')
-    arts = sec4(f'<div class="main"><div class="actions">{btn4("Visit all articles", "/articles/")}</div></div>', h2='Articles', sid='s-arts')
+    # the three latest articles, so the section shows what is there instead of only a button
+    latest = ''.join(article_card(PAGES[a]) for a in LIVE_ARTICLES[:3])
+    arts = sec4(f'<div class="full"><ul class="rcards acards">{latest}</ul></div><div class="main"><div class="actions">{btn4(f"All {len(LIVE_ARTICLES)} articles", "/articles/")}</div></div>',
+                label='Articles', h2='Latest articles', sid='s-arts')
     vids = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank"><span class="play" aria-hidden="true"></span><span>{esc(t)}</span><small>YouTube</small></a></li>' for u, t in VIDEOS)
     video = sec4(f'<div class="main"><ul class="vids">{vids}</ul><div class="actions">'
                  f'<a class="btn btn-line" href="https://www.youtube.com/@TheCanKeyFOD/featured" rel="noopener" target="_blank">Visit our YouTube channel for more{ARROW}</a></div></div>',

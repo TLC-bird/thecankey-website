@@ -112,25 +112,11 @@ html.js .site-header{position:fixed}
 @media(min-width:1024px){
   .nav details>.panel{position:absolute;top:calc(100% + 12px);left:0;min-width:240px;padding:var(--space-3) var(--space-5)}
   .nav details>.panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-  .nav details.mega{position:static}
-  .nav details.mega>.panel{left:50%;transform:translateX(-50%);width:min(1120px,calc(100vw - 48px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.1fr;gap:var(--space-6);padding:var(--space-6)}
   html.js .nav details>.panel{transform-origin:top center;animation:panelIn var(--dur-small) var(--ease-out)}
-  html.js .nav details.mega>.panel{animation-name:megaIn}
   .nav .mobile-cta{display:none}
 }
 @keyframes panelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes megaIn{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translateX(-50%)}}
-.mega-col .mega-title{font:500 1.0625rem/1.2 var(--font-ui);margin-bottom:var(--space-1)}
-.mega-col .mega-title a{font:inherit;color:var(--text);min-height:0}
-.mega-col .mega-title a:hover{color:var(--action)}
-.mega-col p:not(.mega-title){color:var(--text-muted);font-size:.875rem;margin-bottom:var(--space-2)}
-.mega-col ul{border-top:1px solid var(--line)}
-.mega-col li a{min-height:40px;border-bottom:1px solid var(--line);border-radius:0;font-size:.9375rem}
-.mega-feature{background:var(--surface-soft);border-radius:var(--radius-m);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)}
-.mega-feature b{font:500 1.25rem/1.2 var(--font-ui)}
-.mega-feature span{color:var(--text-muted);font-size:.875rem}
-.mega-feature .btn{align-self:flex-start;margin-top:auto;padding:0 18px;min-height:44px;color:#fff}
-.mega-feature .btn svg{width:18px;height:18px}
 @media(max-width:1023px){
   .site-header .bar{flex-wrap:wrap;gap:var(--space-3)}
   .logo img{height:34px}
@@ -151,7 +137,7 @@ html.js .site-header{position:fixed}
   .nav>ul>li>a:hover,.nav summary:hover,.nav details[open]>summary,.site-header.solid .nav summary:hover,.site-header.solid .nav details[open]>summary{background:none}
   .nav .panel{box-shadow:none;padding:0 0 var(--space-4)}
   .nav details.mega>.panel{display:grid;gap:var(--space-4)}
-  .mega-col p:not(.mega-title),.mega-feature{display:none}
+  .mega-col .mega-note{display:none}
   .nav .mobile-cta{display:block;margin-top:var(--space-5)}
   .nav .mobile-cta .btn{width:100%;justify-content:space-between}
   /* without JavaScript the menu links show in the dark hero, so keep them readable */
@@ -173,7 +159,7 @@ html.js .site-header{position:fixed}
 @media(min-width:1024px){.hero .wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.hero-text{grid-column:1/8}.hero-cards{grid-column:8/13;justify-self:end;width:100%;max-width:440px}}
 .hero .label{margin-bottom:var(--space-4)}
 .hero h1{font:500 clamp(2rem,3.9vw,3.25rem)/1.08 var(--font-ui);letter-spacing:-.026em;max-width:19ch}
-.hero .lead{margin-top:var(--space-4);max-width:44ch;font-size:1.0625rem;color:rgba(255,255,255,.86)}
+.hero .lead{margin-top:var(--space-4);max-width:44ch;font-size:clamp(1.0625rem,1.4vw,1.1875rem);color:rgba(255,255,255,.86)}
 .hero .actions{margin-top:var(--space-6)}
 .hero-cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
 .hero-cards li{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-5);min-height:128px;padding:var(--space-4) var(--space-4) var(--space-4);border-radius:var(--radius-m);background:rgba(20,20,20,.55);border:1px solid rgba(255,255,255,.16)}
@@ -372,8 +358,7 @@ html:not(.js) .f-bottom .js-only{display:none}
 .logos-in .label b{display:block;font:500 1.0625rem/1.3 var(--font-ui);color:var(--text);letter-spacing:-.01em;margin-top:var(--space-1)}
 
 /* contact form */
-.sec.tight{padding-top:var(--space-6)}
-@media(min-width:1024px){.sec.tight{padding:var(--space-8) 0}}
+
 .contact-grid{align-items:start}
 @media(min-width:1024px){.contact-grid .form-box{grid-column:1/8}.contact-grid .contact4{grid-column:8/13;position:sticky;top:calc(var(--header-h) + var(--space-5))}}
 .form-box{background:#fff;border-radius:var(--radius-m);padding:var(--space-6) var(--space-5)}
@@ -592,8 +577,7 @@ html:not(.js) .js-only{display:none}
 .pv-bar summary::-webkit-details-marker{display:none}
 .pv-bar ul{list-style:none;margin:0;padding:4px 16px 12px;max-height:60vh;overflow:auto;display:grid;gap:2px}
 .pv-bar li a{display:block;padding:3px 0}
-.sec.pb{padding:var(--space-7) 0}
-@media(min-width:1024px){.sec.pb{padding:var(--space-8) 0}}
+
 .sec:not(.soft) .pcard{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .pc-img{background:#fff}
 .statement-sm.wide{max-width:52ch}
@@ -845,7 +829,7 @@ html:not(.js) .share .js-only{display:none}
 .buy2{list-style:none;padding:0;display:grid;gap:var(--space-5);grid-template-columns:1fr}
 @media(min-width:900px){.buy2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .buy2>li{background:#fff;border-radius:var(--radius-l);padding:var(--space-6)}
-.buy2 h3{font:500 1.375rem/1.25 var(--font-ui);margin-bottom:var(--space-3)}
+.buy2 h3{font:500 1.25rem/1.3 var(--font-ui);margin-bottom:var(--space-3)}
 .buy2 p{color:var(--text-soft);max-width:52ch}
 .buy2 .logo-dark{margin-top:var(--space-4);grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
 .b2-links{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-5);margin-top:var(--space-5)}
@@ -889,14 +873,67 @@ html:not(.js) .share .js-only{display:none}
 .d-direct .actions{margin:0;align-items:center}
 /* the smaller mega menus: two link columns and a call to action */
 @media(min-width:1024px){
-  .nav details.mega.mega-s>.panel{width:min(860px,calc(100vw - 48px));grid-template-columns:repeat(2,minmax(0,1fr)) 1.05fr}
 }
 .mf-big{font:500 2rem/1 var(--font-ui);letter-spacing:-.03em;color:var(--action);font-variant-numeric:tabular-nums}
 .mega-feature .btn{white-space:nowrap}
 @media(max-width:1023px){
   .nav details.mega>.panel .mega-feature{display:flex;padding:var(--space-4);gap:var(--space-2)}
-  .nav details.mega>.panel .mega-feature span{display:block}
+  .nav details.mega>.panel .mega-feature .mf-t{display:block}
   .nav .mega-feature .btn{align-self:stretch;justify-content:center;margin-top:var(--space-2)}
   .mf-big{font-size:1.5rem}
 }
 .a-photo{margin-bottom:var(--space-6)}.a-photo img{width:100%;height:auto;border-radius:var(--radius-m);display:block}
+
+/* page photo under the title (pages that would otherwise open with text only) */
+.phero{margin-top:0;margin-bottom:var(--space-8)}
+.phero img{width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-radius:var(--radius-l);display:block;background:var(--surface-soft)}
+@media(max-width:699px){.phero{margin-bottom:var(--space-6)}.phero img{aspect-ratio:3/2;border-radius:var(--radius-m)}}
+.top4 .crumbs4{margin-bottom:var(--space-5)}
+.top4:has(+ .phero){padding-bottom:var(--space-7)}
+/* the closing call-to-action band can be grey when the section before it is white */
+.end.soft{background:var(--surface-soft)}
+@media(min-width:1024px){.end.soft{margin-inline:10px;border-radius:var(--radius-l)}}
+/* subheadings inside panels: one size everywhere */
+.d-direct h3,.sec .card h3{font:500 1.25rem/1.3 var(--font-ui)}
+
+/* ------------------------------------------------ menus: one full-width panel under the header, on the page grid */
+.mega-in{display:grid;gap:var(--space-6)}
+.mega-col .mega-title{font:500 1.0625rem/1.25 var(--font-ui);margin:0 0 4px}
+.mega-col .mega-note{color:var(--text-muted);font-size:.875rem;line-height:1.45;margin:0 0 var(--space-3)}
+.mega-col ul{border-top:1px solid var(--line)}
+.mega-col li a{min-height:42px;border-bottom:1px solid var(--line);border-radius:0;font-size:.9375rem;color:var(--text-soft)}
+.mega-col li a:hover{color:var(--action)}
+.mc-img,.mf-img{display:none}
+.mega-feature{background:var(--surface-soft);border-radius:var(--radius-m);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2)}
+.mega-feature b{font:500 1.25rem/1.25 var(--font-ui);letter-spacing:-.01em}
+.mega-feature .mf-t{color:var(--text-soft);font-size:.9375rem;line-height:1.45}
+.mega-feature .btn{align-self:flex-start;margin-top:var(--space-4);color:#fff;white-space:nowrap}
+@media(min-width:1024px){
+  .nav details.mega{position:static}
+  .nav details.mega>.panel{position:fixed;left:0;right:0;top:var(--header-h);min-width:0;padding:var(--space-7) 0 var(--space-8);border-radius:0 0 var(--radius-l) var(--radius-l);
+    box-shadow:0 30px 60px rgba(13,13,13,.14);border-top:1px solid var(--line);max-height:calc(100vh - var(--header-h));overflow-y:auto}
+  .nav details.mega>.panel::before{top:-14px}
+  .mega-in.mega-five{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr)}
+  .mega-in.mega-three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);column-gap:var(--space-7)}
+  .mega-col .mega-note{min-height:2.9em}          /* two lines, so every list starts at the same height */
+  .mc-img{display:block;margin-bottom:var(--space-4);border-radius:var(--radius-m);overflow:hidden;background:var(--surface-soft);min-height:0}
+  .mc-img img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+  .mf-img{display:block;margin:calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4);border-radius:var(--radius-m) var(--radius-m) 0 0;overflow:hidden}
+  .mf-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .mega-five .mega-feature{grid-row:span 1}
+  .mf-big{margin-bottom:2px}
+  /* the header turns white while a menu is open, and the page behind dims */
+  .site-header:has(details.mega[open]){color:var(--text);background:#fff;box-shadow:0 1px 0 var(--line)}
+  .site-header:has(details.mega[open]) .logo .on-dark{display:none}
+  .site-header:has(details.mega[open]) .logo .on-light{display:block}
+  .site-header:has(details.mega[open]) .nav details[open]>summary{background:var(--surface-soft)}
+  .site-header:has(details.mega[open])::after{content:"";position:fixed;inset:var(--header-h) 0 0 0;background:rgba(13,13,13,.32);z-index:-1;pointer-events:none}
+  html.js .nav details.mega>.panel{animation:panelIn var(--dur-small) var(--ease-out)}
+}
+.mega-col .mega-title a{font:inherit;color:var(--text);min-height:0}.mega-col .mega-title a:hover{color:var(--action)}
+@media(min-width:1024px){
+  .mega-feature{align-self:start}
+  .mc-img{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+  .mc-img img{padding:var(--space-3);mix-blend-mode:multiply}
+}
+@media(max-width:1023px){.nav .mega-in.wrap{width:auto;max-width:none;padding:0;margin:0;gap:var(--space-5)}}

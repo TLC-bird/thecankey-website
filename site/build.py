@@ -263,7 +263,7 @@ MEGA = {
               [('Find a dealer', '/local-dealer/'), ('Dealers in the Americas', '/local-dealer/?region=americas'), ('Dealers in Europe', '/local-dealer/?region=europe'), ('Dealers in Africa', '/local-dealer/?region=africa')])],
             ('Larger or printed order?', 'Ask for a quote with your quantity and logo.', 'Ask for a quote', '/contact-us/', None)),
     'resources': ([('Articles', '/articles/', 'FOD prevention articles by Torben Biehl Jensen.',
-                    [('Latest articles', '/articles/'), ('FOD management', '/articles/?topic=fod-management'), ('Oil servicing tools', '/articles/?topic=oil-servicing'), ('TheCanKey', '/articles/?topic=thecankey')]),
+                    [('Latest articles', '/articles/'), ('Engine health', '/articles/?topic=engine-health'), ('Oil servicing', '/articles/?topic=oil-servicing'), ('Client stories', '/articles/?topic=client-stories')]),
                    ('Learn', '/knowledge-hub/', 'Guides, answers and videos.',
                     [('FAQ', '/faq/'), ('Knowledge hub', '/knowledge-hub/'), ('2026 catalogue (PDF)', CAT_PDF), ('YouTube channel', 'https://www.youtube.com/@TheCanKeyFOD')])],
                   ('FOD Prevention Guide', 'A free 37-page guide to preventing FOD in turbine oil servicing.', 'Get the FOD Guide', '/fod-guide/', None)),
@@ -274,17 +274,40 @@ MEGA = {
               ('Saybolt certified FOD-free', 'Weight deposited in the oil by a new TheCanKey.', 'See the test results', '/material-quality/', '0.00023%')),
 }
 
-def mega_small(key):
-    cols, (title, text, cta, url, big) = MEGA[key]
-    ext = lambda u: ' rel="noopener" target="_blank"' if u.startswith('http') else ''
-    c = ''.join(f'''<div class="mega-col"><p class="mega-title"><a href="{link(u)}">{esc(t)}</a></p><p>{esc(note)}</p><ul>{''.join(f'<li><a href="{link(lu)}"{ext(lu)}>{esc(lt)}</a></li>' for lt, lu in items)}</ul></div>''' for t, u, note, items in cols)
+def _thumb(src, alt=''):
+    """Small menu photo: one size, no srcset (keeps every page light); loads only when its menu opens."""
+    t = img_tag(src, alt, 640, 480, sizes='240px')
+    t = re.sub(r' (srcset|sizes)="[^"]*"', '', t)
+    return t if 'loading=' in t else t.replace('<img ', '<img loading="lazy" ', 1)
+
+MEGA_FEATURE_IMG = {'products': '/wp-content/uploads/2024/09/cankeys-1024x691.webp', 'buy': '/wp-content/uploads/2023/09/printed-keys.webp',
+                    'resources': '/wp-content/uploads/2026/07/screwdriver-tip-debris.webp', 'about': '/wp-content/uploads/2026/12/torben-ec120-helicopter.jpg'}
+
+def mega_feature(key, title, text, cta, url, big=None, icon=''):
     big = f'<strong class="mf-big">{big}</strong>' if big else ''
-    return c + f'<div class="mega-feature">{big}<b>{esc(title)}</b><span>{esc(text)}</span><a class="btn btn-primary" href="{link(url)}">{esc(cta)}</a></div>'
+    return (f'<div class="mega-feature"><span class="mf-img">{_thumb(MEGA_FEATURE_IMG[key])}</span>{big}<b>{esc(title)}</b><span class="mf-t">{esc(text)}</span>'
+            f'{btn4(cta, url)}</div>')
+
+def mega_col(title, url, note, items, thumb=None):
+    ext = lambda u: ' rel="noopener" target="_blank"' if u.startswith('http') else ''
+    th = f'<a class="mc-img" href="{link(url)}" tabindex="-1" aria-hidden="true">{_thumb(thumb)}</a>' if thumb else ''
+    li = ''.join(f'<li><a href="{link(lu)}"{ext(lu)}>{esc(lt)}</a></li>' for lt, lu in items)
+    return f'<div class="mega-col">{th}<p class="mega-title"><a href="{link(url)}">{esc(title)}</a></p><p class="mega-note">{esc(note)}</p><ul>{li}</ul></div>'
+
+def mega_panel(key):
+    if key == 'products':
+        img = {name: src for u, name, src, alt in CAT_CARDS}
+        cols = ''.join(mega_col(c['title'], c['url'], c['note'], c['items'], img.get(c['title'])) for c in NAV['products'])
+        feat = mega_feature('products', '2026 catalogue', 'Every product, size and print option in one PDF.', 'Download', CAT_PDF)
+        n = 'five'
+    else:
+        cs, (title, text, cta, url, big) = MEGA[key]
+        cols = ''.join(mega_col(t, u, note, items) for t, u, note, items in cs)
+        feat = mega_feature(key, title, text, cta, url, big)
+        n = 'three'
+    return f'<div class="panel"><div class="wrap mega-in mega-{n}">{cols}{feat}</div></div>'
 
 def header(current=None):
-    cols = ''.join(f'''<div class="mega-col"><p class="mega-title"><a href="{link(c['url'])}">{esc(c['title'])}</a></p><p>{esc(c['note'])}</p><ul>{''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in c['items'])}</ul></div>''' for c in NAV['products'])
-    feature = f'''<div class="mega-feature"><b>2026 catalogue</b><span>Every product, size and print option in one PDF.</span><a class="btn btn-primary" href="{link('/wp-content/uploads/2026/07/TheCanKey_Catalogue_2026.pdf')}">{ICON['download']}Download</a><a href="{link('/products/')}">See all products</a></div>'''
-    simple = lambda items: '<div class="panel"><ul>' + ''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in items) + '</ul></div>'
     return f'''<body>
 <a class="skip" href="#main">Skip to content</a>{preview_bar()}
 <header class="site-header"><div class="utility"><div class="wrap">
@@ -295,10 +318,10 @@ def header(current=None):
 <a class="logo" href="{link('/')}"><img src="{asset('assets/img/thecankey-logo.webp')}" width="400" height="122" alt="TheCanKey, FOD Prevention Products, 20 years"></a>
 <nav class="nav" id="site-nav" aria-label="Main">
 <ul>
-<li><details class="mega"><summary>Products {ICON['chev']}</summary><div class="panel">{cols}{feature}</div></details></li>
-<li><details class="mega mega-s"><summary>Where to buy {ICON['chev']}</summary><div class="panel">{mega_small('buy')}</div></details></li>
-<li><details class="mega mega-s"><summary>Resources {ICON['chev']}</summary><div class="panel">{mega_small('resources')}</div></details></li>
-<li><details class="mega mega-s"><summary>About {ICON['chev']}</summary><div class="panel">{mega_small('about')}</div></details></li>
+<li><details class="mega"><summary>Products {ICON['chev']}</summary>{mega_panel('products')}</details></li>
+<li><details class="mega"><summary>Where to buy {ICON['chev']}</summary>{mega_panel('buy')}</details></li>
+<li><details class="mega"><summary>Resources {ICON['chev']}</summary>{mega_panel('resources')}</details></li>
+<li><details class="mega"><summary>About {ICON['chev']}</summary>{mega_panel('about')}</details></li>
 </ul>
 <div class="mobile-cta"><a class="btn btn-primary" href="{link('/contact-us/')}">Contact us</a></div>
 </nav>
@@ -359,11 +382,12 @@ def money(v): return f'${v:,.2f}'
 
 def related_for(p, n=3):
     picks = RELATED.get(p['path'])
-    if picks: return [PAGES[x] for x in picks if x in PAGES][:n]
+    live = set(LIVE_ARTICLES)
+    if picks: return [PAGES[x] for x in picks if x in live][:n]
     stop = set('the a of and to in for with is your you on why how what it from are fod'.split())
     words = lambda s: {t for t in re.findall(r'[a-z]+', (s or '').lower()) if t not in stop and len(t) > 2}
     mine = words(p['h1'])
-    posts = [x for x in PAGES.values() if x['type'] == 'post' and x['path'] != p['path'] and not x.get('draft')]
+    posts = [x for x in PAGES.values() if x['path'] in live and x['path'] != p['path']]
     posts.sort(key=lambda x: (len(mine & words(x['h1'])), x['date']), reverse=True)
     return posts[:n]
 
@@ -624,7 +648,7 @@ def header_v4():
                   f'<a class="icon-link" href="{link("/cart/")}" aria-label="Cart">{ICON["cart"]}</a>\n{btn4("Contact us", "/contact-us/")}')
     h = h.replace(f'<div class="mobile-cta"><a class="btn btn-primary" href="{link("/contact-us/")}">Contact us</a></div>',
                   f'<div class="mobile-cta">{btn4("Contact us", "/contact-us/")}</div>')
-    assert 'utility' not in h and 'on-light' in h and h.count('class="ic"') == 2, 'header_v4 replacements failed'
+    assert 'utility' not in h and 'on-light' in h and h.count('class="ic"') >= 2, 'header_v4 replacements failed'
     return h
 
 HEADER_JS = '''<script>
@@ -796,8 +820,8 @@ def page_v4(p):
     crumbs = p['breadcrumbs']
     h = c['hero']
     hero = f'''<header class="top4"><div class="wrap g12">
-<div class="label-crumbs">{crumbs_v4(crumbs[:-1] + [dict(crumbs[-1], name=h['h1'])])}</div>
-<div class="main"><h1 data-edit="title">{esc(h["h1"])}</h1><p class="lead" data-edit="lead">{esc(h["lead"])}</p>{actions_v4(h.get("actions"))}</div>
+<span class="label-gap" aria-hidden="true"></span>
+<div class="main">{crumbs_v4(crumbs[:-1] + [dict(crumbs[-1], name=h['h1'])])}<h1 data-edit="title">{esc(h["h1"])}</h1><p class="lead" data-edit="lead">{esc(h["lead"])}</p>{actions_v4(h.get("actions"))}</div>
 </div></header>'''
     labels = V4_LABELS[p['path']]
     body = ''
@@ -829,6 +853,10 @@ def write(path, html_text):
     else: target = (TMP / path.strip('/') / 'index.html') if path != '/' else TMP / 'index.html'
     target.parent.mkdir(parents=True, exist_ok=True)
     html_text = re.sub('[\u26a0\u2757\U0001F300-\U0001FAFF]\ufe0f?[ \u00a0]*', '', html_text)  # style guide: no emojis, anywhere
+    # every page: the page photo under a text-only title, and grey and white sections alternating (pages4.py)
+    m = re.search(r'(<main id="main"[^>]*>)(.*)(</main>)', html_text, flags=re.S)
+    if m and (path in PAGES or path in HOME_OPTIONS):
+        html_text = html_text[:m.start(2)] + page_rhythm(page_hero(PAGES.get(path, {}), m.group(2))) + html_text[m.end(2):]
     if STAGING:
         html_text = re.sub(r'<meta name="robots"[^>]*>\n?', '', html_text)
         html_text = html_text.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)

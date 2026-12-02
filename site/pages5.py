@@ -110,13 +110,14 @@ def article_v4(p):
     url = canonical(p['path']); crumbs = art_crumbs(p)
     body, faq, toc = art_parts(p)
     pub, mod = art_dates(p)
-    cat = next((name for cid, slug, name in TOPICS if cid in (p.get('categories') or [])), 'FOD blog')
+    _t = art_topics(p)
+    cat = TOPIC_NAME.get(_t[0], 'Articles') if _t else 'Articles'
     meta = (f'<p class="a-meta"><span>{ICON["user"]}<a href="{link(AUTHOR_PATH)}">{esc(PERSON["name"])}</a></span>'
             f'<span>{ICON["cal"]}<time datetime="{pub[:10]}">{fmt_date(pub)}</time></span>'
             f'<span>{ICON["clock"]}{read_min(p.get("words"))} min read</span></p>')
     # one left edge: crumbs, topic, headline, standfirst and byline sit in the reading column, above a full-width photo
     top = (f'<header class="atop"><div class="wrap"><div class="a-col">{crumbs_v4(crumbs[:-1] + [{"name": "Article", "url": p["path"]}])}'
-           f'<p class="a-topic"><a href="{link("/articles/")}?topic={(art_topics(p) or ["fod-management"])[0]}">{esc(cat)}</a></p><h1 data-edit="title">{esc(p["h1"])}</h1>'
+           f'<p class="a-topic"><a href="{link("/articles/")}{('?topic=' + _t[0]) if _t else ''}">{esc(cat)}</a></p><h1 data-edit="title">{esc(p["h1"])}</h1>'
            + (f'<p class="lead" data-edit="lead">{esc(p["standfirst"])}</p>' if p.get('standfirst') else '') + f'{meta}</div></div></header>')
     fm, fs = p.get('featured_media'), p.get('featured_size') or [None, None]
     hero = (f'<figure class="a-hero wrap" data-edit="hero-image">{img_tag(fm, p.get("featured_alt") or "", fs[0], fs[1], sizes="(min-width: 1280px) 1200px, 100vw", eager=True)}</figure>') if fm else ''
@@ -257,18 +258,22 @@ def material_quality_page(p):
     return out[:i] + sec + out[i:]
 
 # ---------------------------------------------------------------- articles listing
-TOPICS = [(27, 'fod-management', 'FOD management'), (31, 'oil-servicing', 'Oil servicing tools'), (30, 'thecankey', 'TheCanKey'),
-          (19, 'funnelcap', 'FunnelCap'), (26, 'dustcap', 'DustCap'), (56, 'fod-bag', 'FOD Bag')]
+exec(open(ROOT / 'content' / 'article_topics.py', encoding='utf-8').read())
+TOPICS = [(None, slug, name) for slug, name in TOPIC_LIST]
+TOPIC_NAME = dict(TOPIC_LIST)
+_missing = [a for a in LIVE_ARTICLES if a != '/why-choose-thecankey/' and not (PAGES[a].get('topic') or ARTICLE_TOPIC.get(a))]
+assert not _missing, f'articles without a topic (see content/ARTICLE_TOPICS.md): {_missing}'
 
 def art_topics(q):
-    return [slug for cid, slug, _ in TOPICS if cid in (q.get('categories') or [])]
+    t = q.get('topic') or ARTICLE_TOPIC.get(q['path'])
+    return [t] if t else []
 
 def article_card(q, eager=False):
     fm, fs = q.get('featured_media'), q.get('featured_size') or [None, None]
     im = img_tag(fm, q.get('featured_alt') or '', fs[0], fs[1], sizes='(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw', eager=eager) if fm else ''
     im = re.sub(r', [^ ,"]+ 960w', '', im)   # cards are never wider than 360px, so 768w covers 2x screens
     tops = art_topics(q)
-    label = next((name for cid, slug, name in TOPICS if slug in tops), 'FOD blog')
+    label = TOPIC_NAME.get(tops[0], 'Articles') if tops else 'Articles'
     return (f'<li class="rcard acard" data-topics="{" ".join(tops)}" data-text="{esc(q["h1"].lower())}">'
             f'<div class="rc-img">{im}</div><div class="rc-body"><p class="rc-label">{esc(label)}</p>'
             f'<h2 class="rc-h"><a href="{link(q["path"])}">{esc(q["h1"])}</a></h2>'
@@ -443,7 +448,7 @@ def why_page(p):
             if last is not None and re.search(r'read more|inspired', last.get_text(), re.I):
                 href = LINK_MAP.get(last['href'], last['href'])
                 lab = {'/turbine-oil-neuro-toxicity-tcp-safety-of-maintenance-personnel/': 'Oil and personnel safety',
-                       '/75-000-engine-hours-of-proven-fod-prevention-with-thecankey/': 'Norwegian Air Ambulance, 75,000 engine hours',
+                       '/75-000-engine-hours-of-proven-fod-prevention-with-thecankey/': '75,000 engine hours',
                        '/material-quality/': 'Saybolt test results', '/seaplane-operators-avoid-oil-spilling-and-environmental-fines/': 'Seaplane operator case',
                        '/get-your-own-customized-turbine-oil-can-openers-2/': 'Logo printed openers'}.get(href, 'Read more')
                 if href == '/get-your-own-customized-turbine-oil-can-openers-2/': href = '/product-category/thecankey/'
@@ -461,7 +466,7 @@ def why_page(p):
     main = (top4(crumbs, 'Why choose TheCanKey?', '', f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("See the Saybolt test results", "/material-quality/", "line", False)}</div>')
         + sec4(f'<div class="main"><p class="statement-sm">{fix_links(re.sub(chr(10), " ", intro.decode_contents()))}</p></div>',
                label='Who we are', h2='Engineers who know FOD first hand', sid='s-intro')
-        + sec4(f'<div class="full"><ul class="feats three">{"".join(tiles)}</ul></div>', soft=True, label='Benefits', h2='The benefits, and the proof', sid='s-ben')
+        + sec4(f'<div class="full"><ul class="feats four">{"".join(tiles)}</ul></div>', soft=True, label='Benefits', h2='The benefits, and the proof', sid='s-ben')
         + sec4(f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2024/06/cankey.jpg", "Wall of TheCanKey openers printed with customer logos", 654, 960, sizes="(min-width: 1024px) 400px, 100vw")}</figure>'
                f'<div class="tor-text"><p class="statement-sm">Our products have already been embraced and used by many, and are distributed by selected retail partners.</p>'
                f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a dealer</a><a href="{link("/global-footprint/")}">Global footprint</a></p></div></div>',
@@ -519,7 +524,6 @@ retailer_v6 = retailer_v5
 def author_v6(p):
     out = author_page(p)
     photo = (f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2026/12/torben-ec120-helicopter.jpg", "Torben Biehl Jensen working on an Airbus EC120 helicopter", 1600, 720, sizes="(min-width: 1024px) 700px, 100vw", eager=True)}</figure></div>')
-    out = out.replace('<p class="label">About Torben</p>', '<p class="label">About Torben</p>' + photo.replace('class="full tor"', 'class="main a-photo"'), 1)
     latest = ''.join(article_card(PAGES[a]) for a in LIVE_ARTICLES[:6])
     out = re.sub(r'<ul class="alist">.*?</ul><a class="more" href="[^"]*"><span>Knowledge hub</span>',
                  lambda m: f'<ul class="rcards acards">{latest}</ul><a class="more" href="{link("/articles/")}"><span>All {len(LIVE_ARTICLES)} articles</span>', out, count=1, flags=re.S)
