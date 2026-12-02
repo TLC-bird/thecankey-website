@@ -364,10 +364,20 @@ def home_e(p):
                      'TheCanKey opens the can without adding metal. Saybolt certified FOD-free: 0.00023% new, 0.00032% used.',
                      [('33', 'Years of experience'), ('520+', 'Clients worldwide'), ('275K+', 'Products sold'), ('60+', 'Countries served')],
                      '', primary=('Shop all products', '/products/'), second=('Download the 2026 catalogue', CATALOGUE))
-    best = [PAGES[x] for x in ('/product/thecankey-printed-1-color/', '/product/thecankey-non-printed/', '/product/thecankey-printed-2-colors/')]
-    prods = sec4(f'<div class="full">{cat_cards()}</div>'
-                 f'<div class="full best"><h3 class="best-h">Best sellers</h3>{prod_cards(best)}</div>',
-                 soft=True, label='Products', h2='Shop FOD prevention products', sid='s-prod')
+    prods = sec4(f'<div class="full">{cat_cards()}</div>', soft=True, label='Products', h2='Shop FOD prevention products', sid='s-prod')
+    # Benefits from option A, each linked to the page that proves it (the same pages the old Why choose page linked to).
+    proof = {'safety': ('/turbine-oil-neuro-toxicity-tcp-safety-of-maintenance-personnel/', 'Oil and personnel safety'),
+             'compliance': ('/material-quality/', 'Saybolt test results'),
+             'environmental': ('/seaplane-operators-avoid-oil-spilling-and-environmental-fines/', 'Seaplane operator case'),
+             'cost': ('/75-000-engine-hours-of-proven-fod-prevention-with-thecankey/', '75,000 engine hours')}
+    def tile(t, d, src):
+        k = next((k for k in proof if t.lower().startswith(k)), None)
+        more = f'<a class="more" href="{link(proof[k][0])}"><span>{proof[k][1]}</span>{ICON["arrow"]}</a>' if k else ''
+        return f'<li><span class="b-ic">{img_tag(src, "", 500, 500, sizes="44px")}</span><h3>{esc(t)}</h3><p>{d}</p>{more}</li>'
+    ben = sec4(f'<div class="main"><p class="statement-sm">The benefits of using TheCanKey products include significant improvements to safety, efficiency, compliance, and the long-term performance of your engines and gearboxes.</p></div>'
+               f'<div class="full"><ul class="feats four icons">{"".join(tile(*b) for b in n["ben"])}</ul>'
+               f'<a class="more" href="{link("/why-choose-thecankey/")}"><span>Why engineers choose TheCanKey</span>{ICON["arrow"]}</a></div>',
+               label='Why TheCanKey', h2='Benefits of using our FOD prevention products', sid='s-ben')
     q_how = 'How does FOD enter a turbine engine during oil servicing?'
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in [
         ('Material', 'Metal', 'Reinforced composite polymer'),
@@ -380,12 +390,12 @@ def home_e(p):
                    f'<a class="more" href="{link("/material-quality/")}"><span>See the Saybolt test results</span>{ICON["arrow"]}</a></div>'
                    f'<div class="shots full"><figure class="shot">{img_tag("/wp-content/uploads/2026/07/screwdriver-test-result-768x737.webp", "Torben Biehl Jensen punching a hole in a turbine oil can lid with a screwdriver.", 768, 737, sizes="(min-width: 700px) 40vw, 100vw")}<figcaption>Punching a hole in a can lid with a screwdriver</figcaption></figure>'
                    f'<figure class="shot">{img_tag("/wp-content/uploads/2026/10/sem-turbine-oil-can-particles-one-screwdriver-punch.webp", "Scanning electron microscope image of metal particles collected from one screwdriver punch through a turbine oil can", sizes="(min-width: 700px) 58vw, 100vw")}<figcaption>More than 1,000 particles from one screwdriver punch, under the microscope</figcaption></figure></div>',
-                   label='Why it matters', h2='Screwdriver or TheCanKey', sid='s-compare')
+                   soft=True, label='Why it matters', h2='Screwdriver or TheCanKey', sid='s-compare')
     case = sec4('<div class="main"><p class="statement-sm">Avincis Aviation Norway AS operates air ambulance services with ten Textron Aviation Beechcraft King Air 250 aircraft, in service since July 2019.</p></div>'
                 '<div class="full"><ul class="tiles" aria-label="Avincis Aviation Norway results"><li class="t-dark"><span>King Air 250 aircraft</span><b>10</b></li>'
                 '<li><span>Engine hours</span><b>105,000</b></li><li><span>TBO hours extended</span><b class="sm">3,600→5,600</b></li><li class="t-red"><span>Invested in openers, estimated saving</span><b class="sm">$1,800 → $7M</b></li></ul>'
                 f'<a class="more" href="{link("/fod-guide/")}#s21"><span>Read the case in the FOD Prevention Guide</span>{ICON["arrow"]}</a></div>',
-                soft=True, label='A fleet result', h2='$1,800 in openers, $7 million saved', sid='s-case')
+                label='A fleet result', h2='$1,800 in openers, $7 million saved', sid='s-case')
     logo = sec4('<div class="main"><p class="statement-sm">Most promotional gifts end up in a drawer. TheCanKey does not. It lives on a key ring or in a flight bag, used every time a can of turbine oil is opened, keeping your brand in your customer’s hand and showing your commitment to aviation safety.</p>'
                 '<ol class="steps4"><li>Select the number of can openers and the color you need.</li><li>Upload your logo as a PDF or similar graphics file, or email it to tj@thecankey.com.</li><li>Approve the e-proof we send you, then printing begins.</li></ol>'
                 f'<div class="actions">{btn4("Shop printed openers", "/product-category/thecankey/", "line", False)}<a class="more" href="{link("/contact-us/")}"><span>Ask Torben for a quote</span>{ICON["arrow"]}</a></div></div>',
@@ -407,4 +417,4 @@ def home_e(p):
     faqs = sec4(f'<div class="main">{accordion(fq, "hf")}<a class="more" href="{link("/faq/")}"><span>See all questions</span>{ICON["arrow"]}</a></div>', label='Common questions', h2='Before you order', sid='s-faq')
     band = (f'<section class="band"><div class="wrap"><div class="band-in"><h2>Ready to make every oil service FOD free?</h2>'
             f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("Ask Torben for a quote", "/contact-us/", "light", False)}</div></div></div></section>')
-    return home_shell(p, hero + logo_strip() + prods + compare + case + band + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq})
+    return home_shell(p, hero + logo_strip() + prods + ben + compare + case + band + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq})

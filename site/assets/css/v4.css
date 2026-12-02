@@ -857,3 +857,5 @@ html:not(.js) .share .js-only{display:none}
 @media(max-width:699px){.best .pcards{display:grid;grid-auto-flow:column;grid-auto-columns:72%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 4px;scrollbar-width:none}.best .pcards>li{scroll-snap-align:start}.best .pcards::-webkit-scrollbar{display:none}}
 .hero h1 .h1-k{display:block;margin-bottom:var(--space-4);font:400 .8125rem/1.4 var(--font-mono);letter-spacing:.01em;color:rgba(255,255,255,.78)}
 .hero h1 .h1-k::before{content:"/ "}
+.feats li>.more{margin-top:var(--space-4)}
+.feats li{display:flex;flex-direction:column}.feats li>.more{margin-top:auto;padding-top:var(--space-4)}
