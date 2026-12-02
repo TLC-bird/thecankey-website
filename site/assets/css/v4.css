@@ -1090,3 +1090,23 @@ html:not(.js) .share .js-only{display:none}
 .dcard h3{margin:0}
 .pcard :is(h2,h3),.buy2>li>h3{margin-top:0}
 img.cv{object-fit:cover!important}
+.prose4 video{display:block;width:100%;height:auto;border-radius:var(--radius-m);background:#000}
+/* ------------------------------------------------ eye-check fixes, 2 December
+   framed photos with a fill keep the same edges as every other hero photo (the fill never reaches into the page gutter) */
+.a-hero.wrap.natural,.phero.wrap.natural{clip-path:inset(0 var(--gutter) round var(--radius-l));border-radius:0}
+.a-hero.natural,.phero.natural,.tor-img.natural,.rc-img.natural,.mf-img.natural{background:var(--frame-bg,var(--surface-soft))}
+.rc-img.natural img{background:transparent}
+/* videos and embeds in articles: full column width, 16:9 until the file reports its own shape */
+.prose4 video,.prose4 iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:var(--radius-m);background:#000}
+/* long web addresses in article text wrap instead of running off the screen */
+.prose4,.body,.legal{overflow-wrap:anywhere}
+/* captions: no highlighter, no raised or lowered text */
+.prose4 mark{background:none;color:inherit}
+.prose4 figcaption :is(sub,sup){font-size:inherit;vertical-align:baseline;position:static}
+/* two-column card grids: an odd last card spans the row instead of sitting alone */
+.feats:not(.three):not(.four)>li:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}
+@media(max-width:1023px){.feats>li:last-child:nth-child(odd):not(:only-child),.tiles>li:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}}
+@media(max-width:767px){.sectors>li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:768px) and (max-width:1099px){.quotes>li:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}}
+/* three article cards (latest articles) sit three in a line from tablet width up, never two and one */
+@media(min-width:700px){.acards:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}

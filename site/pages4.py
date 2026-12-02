@@ -305,6 +305,8 @@ def gallery(p):
     if key and not ims[0]['alt'].startswith(key):
         pick = next((im for im in ims if im['alt'].startswith(key)), None)
         if pick: ims.remove(pick); ims.insert(0, pick)
+    if p['path'] in CARD_SQUARE:   # wide main photo: its square version leads the gallery, so the frame is filled
+        sq = CARD_SQUARE[p['path']]; ims[0] = {**ims[0], 'src': sq, 'size': list(_raw_size(sq))}
     main = ims[0]
     big = img_tag(main['src'], main['alt'], main['size'][0], main['size'][1], sizes='(min-width: 1024px) 560px, 100vw', eager=True)
     thumbs = ''
@@ -628,7 +630,7 @@ def retailer_page(p):
     form_note = [x for x in soup.find_all('p') if 'retail partner' in x.get_text()][0]
     form = v4_contact({}, '').replace('<div class="g12 contact-grid">', '<div class="contact-grid full g12">')
     form = form.replace('<form class="form"', '<form class="form" data-topic="retail"').replace(
-        '<label>Your message', '<input type="hidden" name="topic" value="Retail partner"><label>Your message')
+        '<label>Your message', '<input type="hidden" name="topic" value="Distributor"><label>Your message')
     contact = sec4(f'<div class="main"><div class="body">{str(form_note)}</div></div>{form}', h2='Contact us', sid='s-form', cls='tight-top')
     return shell(p, hero + net + ben + prods + contact, [webpage_ld(p)])
 
@@ -641,7 +643,7 @@ def local_dealer_page(p):
                 soft=True, h2='Where to buy TheCanKey products', sid='s-dealers')
     # The mission text on the live page repeats the About page word for word; it lives there, and this page links to it.
     more = sec4(f'<div class="main"><div class="body"><p>Our mission and commitment, the tests behind the products and the founder are on the '
-                f'<a href="{link("/about-us/")}">About us</a> page. To stock TheCanKey products yourself, see <a href="{link("/retailer/")}">Retail</a>.</p></div></div>',
+                f'<a href="{link("/about-us/")}">About us</a> page. To stock TheCanKey products yourself, see <a href="{link("/retailer/")}">Become a distributor</a>.</p></div></div>',
                 h2='About TheCanKey', sid='s-about')
     return shell(p, hero + body + more + catalogue_end(), [webpage_ld(p)])
 

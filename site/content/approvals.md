@@ -94,3 +94,6 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - "New Product Launch" article: the dead "Notify Me at Launch" sign-up form and its "Sign up below now" sentence were removed (the nozzles are on sale now).
 - Four articles now show a better-fitting photo from the same article on their card and at the top: TheCanKey story, 75,000 engine hours, FOD prevention vs HUMS, Sensitive chip detector sensors.
 - Distributor cards: links read "Visit shop" and "Read more". Puerto Rico Aircraft Suppliers, Stahlwille and Aero Parts Africa have no shop link or article yet.
+- Three article videos restored (Metal you don't want, New Product Launch, Aircraft maintenance doesn't happen in perfect conditions). They play from the files on www.thecankey.com, so those files must stay online after the move, or be copied across.
+- Become a distributor page: "retailers" and "retail network" in the old text now read "distributors" and "distributor network".
+- "Introducing the FunnelCap for bottles" has no photo of its own; its card shows the FunnelCap bottle product photo.

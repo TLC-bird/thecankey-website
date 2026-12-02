@@ -276,9 +276,12 @@ def art_topics(q):
     t = q.get('topic') or ARTICLE_TOPIC.get(q['path'])
     return [t] if t else []
 
+CARD_ONLY = {'/introducing-the-funnelcap-for-bottles/': ('/wp-content/uploads/2024/07/16.png', 'FunnelCap with flex hose and two bottle adapters')}
+
 def article_card(q, eager=False):
     fm, fs = q.get('featured_media'), q.get('featured_size') or [None, None]
-    im = img_tag(fm, q.get('featured_alt') or '', fs[0], fs[1], sizes='(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw', eager=eager) if fm else ''
+    if not fm and q['path'] in CARD_ONLY: fm, fs = CARD_ONLY[q['path']][0], [500, 500]   # article with a video and no photo: its card shows the product
+    im = img_tag(fm, (q.get('featured_alt') or CARD_ONLY.get(q['path'], ('', ''))[1]), fs[0], fs[1], sizes='(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw', eager=eager) if fm else ''
     im = re.sub(r', [^ ,"]+ 960w', '', im)   # cards are never wider than 360px, so 768w covers 2x screens
     tops = art_topics(q)
     label = TOPIC_NAME.get(tops[0], 'Articles') if tops else 'Articles'
@@ -319,8 +322,18 @@ def local_dealer_v5(p):
     return _cross(local_dealer_page(p), 'For businesses', 'Want to stock TheCanKey?',
                   'Aviation shops, distributors and MROs can sell TheCanKey products to their own customers.', 'Become a retailer', '/retailer/')
 
+def _distributor_words(h):
+    # Torben calls them distributors (emails and hub); the old page said retailers
+    for a, b in (('Our collaborative retail network', 'Our distributor network'), ('retail network', 'distributor network'), ('why retailers should', 'why distributors should'),
+                 ('any retailer’s offerings', 'any distributor’s offerings'), ('becoming a retail partner', 'becoming a distributor'), ('Retailers', 'Distributors'), ('retailers', 'distributors')):
+        h = h.replace(a, b)
+    return h
+
+for _c in PAGES['/retailer/'].get('breadcrumbs') or []:
+    if _c.get('name') == 'Retail': _c['name'] = 'Become a distributor'
+
 def retailer_v5(p):
-    return _cross(retailer_page(p), 'For engineers and operators', 'Looking to buy for your own team?',
+    return _cross(_distributor_words(retailer_page(p)), 'For engineers and operators', 'Looking to buy for your own team?',
                   'Order online with prices shown, or buy from one of our distributors.', 'Find a distributor', '/local-dealer/')
 
 # ---------------------------------------------------------------- delivery and returns (facts from the FAQ and the terms, in their wording)

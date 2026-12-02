@@ -177,3 +177,5 @@ html:not(.js) .tck-chk-foot{display:none}
 html.js .tck-faq-item:not(.tck-open) .tck-faq-a{display:none}
 
 @media(min-width:1024px){.guide-crumbs{padding-left:calc(var(--gutter) + (min(var(--maxw), 100vw) - 2 * var(--gutter) - 264px) / 4 + 72px)}}
+@media(max-width:560px){.tck-grid:not(.tck-2)>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:400px){.tck-grid.tck-2 .tck-cell-value{font-size:clamp(1.125rem,6.2vw,1.5rem);letter-spacing:-.03em}}

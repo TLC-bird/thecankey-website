@@ -869,7 +869,9 @@ def shots_row(html_text):
 FRAME_RATIO['pc-img'] = 1.0
 FRAME_RATIO['mf-img'] = 16 / 9
 FRAME_RATIO['mc-img'] = 1.0
+FRAME_RATIO['gal-main'] = 1.0
 _FIT = {}
+_BG = {}
 def subject_fit(src, fr):
     """How to show a photo in a frame of ratio fr without losing anything that matters.
     Finds the subject (what differs from the plain background at the photo's edges).
@@ -884,10 +886,14 @@ def subject_fit(src, fr):
     f = max(cands, key=lambda c: Image.open(c).width) if cands else None
     res = ('blur', None)
     if f:
-        im = Image.open(f).convert('RGB'); w, h = im.size; nat = w / h
+        im = Image.open(f)
+        if im.mode in ('RGBA', 'LA', 'P'):   # see-through photos sit on white, as they do on the page
+            im = im.convert('RGBA'); _w = Image.new('RGBA', im.size, 'white'); _w.alpha_composite(im); im = _w
+        im = im.convert('RGB'); w, h = im.size; nat = w / h
         sm = im.resize((200, max(1, round(200 / nat)))); W, H = sm.size; px = sm.load()
         border = [px[x, y] for x in range(W) for y in (0, 1, H - 2, H - 1)] + [px[x, y] for y in range(H) for x in (0, 1, W - 2, W - 1)]
         bg = tuple(sorted(c[i] for c in border)[len(border) // 2] for i in range(3))
+        _BG[src] = '#%02x%02x%02x' % bg
         spread = sum(1 for c in border if max(abs(c[i] - bg[i]) for i in range(3)) > 24) / len(border)
         far = lambda c: max(abs(c[i] - bg[i]) for i in range(3)) > 30
         cols = [sum(far(px[x, y]) for y in range(H)) for x in range(W)]
@@ -948,6 +954,8 @@ def no_crop(html_text):
         if abs(nat / fr - 1) <= 0.04: return m.group(0)
         src = re.search(r'src="([^"]+)"', img).group(1)
         how, val = subject_fit(src, fr)
+        if key == 'gal-main':   # product gallery: the whole photo always shows; the frame takes the photo's own background colour
+            return m.group(0).replace(f'class="{cls}"', f'class="{cls}" style="background:{_BG.get(src, "#fff")}"', 1) if how != 'blur' or src in _BG else m.group(0)
         if how == 'cover':
             new_img = img.replace('<img ', '<img class="cv" ' if val == '50% 50%' else f'<img class="cv" style="object-position:{val}" ', 1)
             return m.group(0).replace(img, new_img)
@@ -957,6 +965,12 @@ def no_crop(html_text):
         return m.group(0).replace(f'class="{cls}"', f'class="{cls} natural blurbg" style="--frame-img:url(\'{u}\')"', 1)
     return re.sub(r'<(div|figure|span|a) class="([^"]*)"[^>]*>\s*(<img [^>]*>)', fix, html_text)
 
+ARTICLE_VIDEO = {
+    '/metal-you-dont-want/': 'https://www.thecankey.com/wp-content/uploads/2025/10/THECANKEY-1000-x-500-px.mp4',
+    '/new-product-launch/': 'https://www.thecankey.com/wp-content/uploads/2026/02/The-Cut-To-Size-nozzle-.mp4',
+    '/aircraft-maintenance-doesnt-happen-in-perfect-conditions/': 'https://www.thecankey.com/wp-content/uploads/2025/09/Product-Durability-Under-Extreme-Conditions-THECANKEY.mp4',
+}
+
 def write(path, html_text):
     if PREVIEW: target = TMP / PREVIEW_FILES[path]
     elif path == '/404.html': target = TMP / '404.html'
@@ -965,6 +979,9 @@ def write(path, html_text):
     html_text = re.sub('[\u26a0\u2757\U0001F300-\U0001FAFF]\ufe0f?[ \u00a0]*', '', html_text)  # style guide: no emojis, anywhere
     html_text = re.sub(r"(?:\s*<br\s*/?>)+\s*</p>", "</p>", html_text)  # a line break at the end of a paragraph only adds an empty line
     # every page: the page photo under a text-only title, and grey and white sections alternating (pages4.py)
+    # videos in three articles: the capture kept the empty tag only; the files are on the live site (checked 2 December 2026)
+    if path in ARTICLE_VIDEO:
+        html_text = html_text.replace('<video></video>', f'<video controls preload="metadata" playsinline src="{ARTICLE_VIDEO[path]}"></video>')
     # leftovers from the old site's editor: empty headings and their empty contents-list entries, and a dead newsletter form
     html_text = re.sub(r'<h([2-6])[^>]*>(?:\s|&nbsp;|<br\s*/?>|</?(?:strong|em|b|span)[^>]*>)*</h\1>', '', html_text)
     html_text = re.sub(r'<li><a href="#[^"]*"></a></li>', '', html_text)
@@ -1060,7 +1077,7 @@ HOME = '/?e'   # Ellie chose option E (2 Dec); A to D are no longer built
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; "
        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
        "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; "
-       "font-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+       "font-src 'self'; media-src 'self' https://www.thecankey.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 def llms_txt():
     """llms.txt, built from the same data as the pages, so it never lists a merged, draft or renamed page.
