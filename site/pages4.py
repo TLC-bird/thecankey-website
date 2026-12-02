@@ -591,7 +591,10 @@ def legal_html(html_text):
 
 def legal_page(p):
     hero = top4(crumbs_for(p), p['h1'], '', '')
-    body = sec4(f'<div class="main body legal">{legal_html(p["html"])}</div>')
+    html_text = legal_html(p["html"])
+    if p['path'] == '/terms-and-conditions/':   # TheCanKey ApS is Danish (confirmed by Ellie, 2 Dec 2026)
+        html_text = html_text.replace('laws of Spain', 'laws of Denmark').replace('courts of Spain', 'courts of Denmark')
+    body = sec4(f'<div class="main body legal">{html_text}</div>')
     return shell(p, hero + body, [webpage_ld(p)])
 
 COOKIES = [
