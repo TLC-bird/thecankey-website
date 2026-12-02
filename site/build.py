@@ -868,7 +868,8 @@ def main():
     if STAGING:
         (TMP / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
         hd = (TMP / '_headers').read_text().replace("form-action 'self'", "form-action 'self' https://www.thecankey.com")
-        (TMP / '_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n\n' + hd)
+        hd = hd.replace('/*\n', '/*\n  X-Robots-Tag: noindex, nofollow\n', 1)   # into the one site-wide block
+        (TMP / '_headers').write_text(hd)
         (TMP / '_redirects').write_text('')   # redirects belong to the live domain
     if final.exists(): shutil.rmtree(final)
     TMP.rename(final)
