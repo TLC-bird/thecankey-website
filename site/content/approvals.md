@@ -85,3 +85,8 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Homepage: the approved introduction and the benefits are now one section.
 - TheCanKey category photo: the existing studio photo of TheCanKey on an oil can (it was already on the product page).
 - To decide: article headlines are in Title Case (Torben's originals), the rest of the site in sentence case. Change all 75 headlines to sentence case, or keep his originals?
+
+## Round of 2 December 2026 (for Torben)
+- Why choose TheCanKey: the "Brand recognition" benefit had no icon in the draft. It now uses the LOGO badge icon from the same icon set on the live site. All benefit icons were evened out to one size, weight and colour.
+- One published article headline says "French Army Squadron". The squadron is Escadron Hélicoptère 01.065 Alpilles. Headline left as published; its search description now names the squadron. Torben to decide whether to change the headline.
+- Distributor page search title: "Find a Distributor of TheCanKey FOD Prevention Products".
