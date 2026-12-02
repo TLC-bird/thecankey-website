@@ -143,7 +143,7 @@
 /* Articles page: topic chips (deep link ?topic=) and a text filter; every card is in the HTML */
 (() => {
   const list = document.querySelector('.acards');
-  if (!list) return;
+  if (!list || !document.getElementById('aq')) return;
   const cards = [...list.children], chips = [...document.querySelectorAll('.chips .chip')], q = document.getElementById('aq');
   const count = document.querySelector('.a-count'), none = document.querySelector('.a-none');
   let topic = new URLSearchParams(location.search).get('topic') || '';
@@ -167,5 +167,27 @@
   }));
   q.addEventListener('input', apply);
   if (!chips.some(ch => ch.dataset.topic === topic)) topic = '';
+  apply();
+})();
+
+/* Find a dealer: region chips (deep link ?region=) and a country or company filter; every dealer is in the HTML */
+(() => {
+  const list = document.querySelector('.dcards');
+  if (!list) return;
+  const cards = [...list.children], chips = [...document.querySelectorAll('.chips .chip')], q = document.getElementById('dq');
+  const count = document.querySelector('.a-count'), none = document.querySelector('.d-none');
+  let region = new URLSearchParams(location.search).get('region') || '';
+  const apply = () => {
+    const words = (q.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let n = 0;
+    cards.forEach(c => { const ok = (!region || c.dataset.region === region) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; if (ok) n++; });
+    chips.forEach(ch => ch.setAttribute('aria-current', String(ch.dataset.region === region)));
+    count.textContent = (region || words.length) ? `${n} dealer${n === 1 ? '' : 's'}` : '';
+    none.hidden = n > 0;
+  };
+  chips.forEach(ch => ch.addEventListener('click', e => { e.preventDefault(); region = ch.dataset.region; history.replaceState(null, '', region ? '?region=' + region : location.pathname); apply(); }));
+  q.form.addEventListener('submit', e => e.preventDefault());
+  q.addEventListener('input', apply);
+  if (!chips.some(ch => ch.dataset.region === region)) region = '';
   apply();
 })();

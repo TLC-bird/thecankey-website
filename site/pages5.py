@@ -111,7 +111,7 @@ def article_v4(p):
     body, faq, toc = art_parts(p)
     pub, mod = art_dates(p)
     cat = next((name for cid, slug, name in TOPICS if cid in (p.get('categories') or [])), 'FOD blog')
-    meta = (f'<p class="a-meta">{ICON["user"]}<a href="{link(AUTHOR_PATH)}">{esc(PERSON["name"])}</a>'
+    meta = (f'<p class="a-meta"><span>{ICON["user"]}<a href="{link(AUTHOR_PATH)}">{esc(PERSON["name"])}</a></span>'
             f'<span>{ICON["cal"]}<time datetime="{pub[:10]}">{fmt_date(pub)}</time></span>'
             f'<span>{ICON["clock"]}{read_min(p.get("words"))} min read</span></p>')
     # one left edge: crumbs, topic, headline, standfirst and byline sit in the reading column, above a full-width photo
@@ -201,7 +201,7 @@ def search_entries():
         if hid and h.get_text(strip=True):
             add('Guide', h.get_text(' ', strip=True), f'/fod-guide/#{hid}', 'FOD Prevention Guide')
     add('Page', 'Quality Manual QM-001', '/material-quality/#s-qm', 'How TheCanKey ApS controls quality: incoming inspection, storage, outgoing inspection and customer feedback.', 'quality manual quality control inspection QM-001 PDF')
-    for path in ['/products/', '/delivery-and-returns/', '/about-us/', '/material-quality/', '/fod-guide/', '/faq/', '/global-footprint/', '/retailer/', '/local-dealer/',
+    for path in ['/products/', '/delivery-and-returns/', '/about-us/', '/material-quality/', '/fod-guide/', '/faq/', '/global-footprint/', '/retailer/', '/local-dealer/', '/why-choose-thecankey/',
                  '/knowledge-hub/', '/contact-us/', AUTHOR_PATH, '/terms-and-conditions/', '/privacy-policy/', '/cookie-policy/']:
         q = PAGES.get(path)
         if q: add('Page', sc(q['h1']) if path != AUTHOR_PATH else PERSON['name'], path, q.get('meta_description') or '')
@@ -266,6 +266,7 @@ def art_topics(q):
 def article_card(q, eager=False):
     fm, fs = q.get('featured_media'), q.get('featured_size') or [None, None]
     im = img_tag(fm, q.get('featured_alt') or '', fs[0], fs[1], sizes='(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw', eager=eager) if fm else ''
+    im = re.sub(r', [^ ,"]+ 960w', '', im)   # cards are never wider than 360px, so 768w covers 2x screens
     tops = art_topics(q)
     label = next((name for cid, slug, name in TOPICS if slug in tops), 'FOD blog')
     return (f'<li class="rcard acard" data-topics="{" ".join(tops)}" data-text="{esc(q["h1"].lower())}">'
@@ -375,8 +376,8 @@ def home_e(p):
         more = f'<a class="more" href="{link(proof[k][0])}"><span>{proof[k][1]}</span>{ICON["arrow"]}</a>' if k else ''
         return f'<li><span class="b-ic">{img_tag(src, "", 500, 500, sizes="44px")}</span><h3>{esc(t)}</h3><p>{d}</p>{more}</li>'
     ben = sec4(f'<div class="main"><p class="statement-sm">The benefits of using TheCanKey products include significant improvements to safety, efficiency, compliance, and the long-term performance of your engines and gearboxes.</p></div>'
-               f'<div class="full"><ul class="feats four icons">{"".join(tile(*b) for b in n["ben"])}</ul>'
-               f'<a class="more" href="{link("/why-choose-thecankey/")}"><span>Why engineers choose TheCanKey</span>{ICON["arrow"]}</a></div>',
+               f'<div class="full"><ul class="feats four icons">{"".join(tile(*b) for b in n["ben"] if b[0].lower().startswith(("safety", "prevents", "compliance", "cost")))}</ul>'
+               f'<a class="more" href="{link("/why-choose-thecankey/")}"><span>See all the benefits</span>{ICON["arrow"]}</a></div>',
                label='Why TheCanKey', h2='Benefits of using our FOD prevention products', sid='s-ben')
     q_how = 'How does FOD enter a turbine engine during oil servicing?'
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in [
@@ -418,3 +419,108 @@ def home_e(p):
     band = (f'<section class="band"><div class="wrap"><div class="band-in"><h2>Ready to make every oil service FOD free?</h2>'
             f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("Ask Torben for a quote", "/contact-us/", "light", False)}</div></div></div></section>')
     return home_shell(p, hero + logo_strip() + prods + ben + compare + case + band + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq})
+
+# ---------------------------------------------------------------- Why choose TheCanKey: Torben's benefits page, now a page under About (was a blog post)
+WHY_PATH = '/why-choose-thecankey/'
+if WHY_PATH in ARTICLES: ARTICLES.remove(WHY_PATH)
+if WHY_PATH in LIVE_ARTICLES: LIVE_ARTICLES.remove(WHY_PATH)
+PAGES[WHY_PATH]['type'] = 'page'
+PAGES[WHY_PATH]['meta_title'] = 'Why Choose TheCanKey: Benefits for Turbine Oil Servicing'
+
+def why_page(p):
+    soup = BeautifulSoup(p['html'], 'html.parser')
+    ps = soup.find_all('p')
+    intro = next(x for x in ps if x.get_text().startswith('We are aircraft engineers'))
+    tiles, i = [], 0
+    while i < len(ps):
+        b = ps[i].find('strong')
+        if ps[i].get_text().startswith('Our products have already'): break
+        if b and i + 1 < len(ps) and len(ps[i].get_text(strip=True)) == len(b.get_text(strip=True)) and not ps[i + 1].find('strong') and not ps[i + 1].find('img'):
+            body = ps[i + 1]
+            # Torben's closing "read more" link becomes the tile's link to the proof; the sentence itself is unchanged
+            more = ''
+            last = body.find_all('a')[-1] if body.find_all('a') else None
+            if last is not None and re.search(r'read more|inspired', last.get_text(), re.I):
+                href = LINK_MAP.get(last['href'], last['href'])
+                lab = {'/turbine-oil-neuro-toxicity-tcp-safety-of-maintenance-personnel/': 'Oil and personnel safety',
+                       '/75-000-engine-hours-of-proven-fod-prevention-with-thecankey/': 'Norwegian Air Ambulance, 75,000 engine hours',
+                       '/material-quality/': 'Saybolt test results', '/seaplane-operators-avoid-oil-spilling-and-environmental-fines/': 'Seaplane operator case',
+                       '/get-your-own-customized-turbine-oil-can-openers-2/': 'Logo printed openers'}.get(href, 'Read more')
+                if href == '/get-your-own-customized-turbine-oil-can-openers-2/': href = '/product-category/thecankey/'
+                prev = last.previous_sibling
+                last.extract()
+                if isinstance(prev, str): prev.replace_with(re.sub(r'[\s,(]+$', '', prev) + '.')
+                more = f'<a class="more" href="{link(href)}"><span>{lab}</span>{ICON["arrow"]}</a>'
+            txt = re.sub(r'\s+', ' ', body.decode_contents()).strip().replace('..', '.').replace(' ,', ',')
+            tiles.append(f'<li><h3>{esc(sc(b.get_text(strip=True)))}</h3><p>{fix_links(txt)}</p>{more}</li>')
+            i += 2; continue
+        i += 1
+    for a in intro.find_all('a'):
+        a['href'] = LINK_MAP.get(a['href'], a['href'])
+    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'About us', 'url': '/about-us/'}, {'name': 'Why choose TheCanKey', 'url': WHY_PATH}]
+    main = (top4(crumbs, 'Why choose TheCanKey?', '', f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("See the Saybolt test results", "/material-quality/", "line", False)}</div>')
+        + sec4(f'<div class="main"><p class="statement-sm">{fix_links(re.sub(chr(10), " ", intro.decode_contents()))}</p></div>',
+               label='Who we are', h2='Engineers who know FOD first hand', sid='s-intro')
+        + sec4(f'<div class="full"><ul class="feats three">{"".join(tiles)}</ul></div>', soft=True, label='Benefits', h2='The benefits, and the proof', sid='s-ben')
+        + sec4(f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2024/06/cankey.jpg", "Wall of TheCanKey openers printed with customer logos", 654, 960, sizes="(min-width: 1024px) 400px, 100vw")}</figure>'
+               f'<div class="tor-text"><p class="statement-sm">Our products have already been embraced and used by many, and are distributed by selected retail partners.</p>'
+               f'<p class="b2-links"><a href="{link("/local-dealer/")}">Find a dealer</a><a href="{link("/global-footprint/")}">Global footprint</a></p></div></div>',
+               label='Used worldwide', h2='520+ clients in 60+ countries', sid='s-used')
+        + sec4(f'<div class="full">{cat_cards()}</div>', soft=True, label='Products', h2='Our FOD prevention products', sid='s-prod')
+        + catalogue_end())
+    return shell(p, main, [webpage_ld(p)], crumbs=crumbs)
+
+# ---------------------------------------------------------------- dealers: who sells TheCanKey, searchable by country
+# Names, shop links and articles from Torben's own pages; countries from the Client Hub client file.
+DEALERS = [
+    ('Aircraft Spruce & Specialty Co.', 'United States', 'americas', '/wp-content/uploads/2024/07/95.png', 'https://www.aircraftspruce.com/catalog/eppages/cankey08-13836.php', '/stay-fod-free-with-aircraft-spruce-specialty-co/'),
+    ('SkyGeek', 'United States', 'americas', '/wp-content/uploads/2024/07/96.png', 'https://skygeek.com/shop/?search_query=THECANKEY', '/skygeek-supports-oil-system-fod-prevention/'),
+    ('Helicopter Work Aids', 'United States', 'americas', '/wp-content/uploads/2024/07/94.png', 'https://helicopterworkaids.com/oil-can-opener/', '/stay-fod-free-with-helicopter-work-aids/'),
+    ('Puerto Rico Aircraft Suppliers & SJU Pilot Store', 'Puerto Rico', 'americas', '/wp-content/uploads/2024/09/TheCanKey_Logo-2.png', None, None),
+    ('Boeing Distribution', 'Netherlands', 'europe', '/wp-content/uploads/2024/05/66.png', 'https://shop.boeing.com/aviation-supply/search?text=funnelcap01', '/are-you-chasing-engine-oil-leaks-or-someone-just-spilled-the-oil/'),
+    ('Pooleys Flight Equipment', 'United Kingdom', 'europe', '/wp-content/uploads/2024/07/93.png', 'https://www.pooleys.com/shop/cankey/thecankey/?from=search', '/pooleys-flight-equipment-is-a-new-dealer-of-thecankey-fod-free-products/'),
+    ('Stahlwille', 'United Kingdom', 'europe', '/wp-content/uploads/2024/07/92.png', None, None),
+    ('Aero Parts Africa', 'South Africa', 'africa', '/wp-content/uploads/2025/09/Untitled-design-19.png', None, None),
+]
+REGIONS = [('', 'All'), ('americas', 'Americas'), ('europe', 'Europe'), ('africa', 'Africa')]
+
+def dealer_page(p):
+    soup = BeautifulSoup(p['html'], 'html.parser')
+    h3 = text_of(soup.find('h3'))
+    intro = [x for x in soup.find_all('p') if 'Find trusted local dealers' in x.get_text()][0]
+    crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Find a dealer', 'url': '/local-dealer/'}]
+    cards = ''
+    for n, country, reg, logo, shop, art in DEALERS:
+        links = (f'<a href="{shop}" rel="noopener" target="_blank">Shop at {esc(n.split(" &")[0])}</a>' if shop else '') + (f'<a href="{link(art)}">Read more</a>' if art else '')
+        cards += (f'<li class="dcard" data-region="{reg}" data-text="{esc((n + " " + country).lower())}"><span class="d-logo">{img_tag(logo, n + " logo", 500, 500, sizes="72px")}</span>'
+                  f'<div><h3>{esc(n)}</h3><p class="d-c">{esc(country)}</p>{f"<p class={chr(34)}b2-links{chr(34)}>{links}</p>" if links else ""}</div></li>')
+    chips = ''.join(f'<a class="chip" href="?region={k}" data-region="{k}" aria-current="{str(not k).lower()}">{v}</a>' for k, v in REGIONS)
+    finder = (f'<div class="main"><p class="statement-sm">{intro.decode_contents()}</p>'
+              f'<form class="d-tools" role="search" action=""><label class="sr" for="dq">Search by country or company</label>'
+              f'<input id="dq" class="aq" type="search" placeholder="Search by country or company" autocomplete="off"></form>'
+              f'<nav class="chips" aria-label="Regions">{chips}</nav><p class="a-count" aria-live="polite"></p></div>'
+              f'<div class="full"><ul class="dcards">{cards}</ul>'
+              f'<div class="d-none" hidden><p><b>No dealer in that country yet.</b> Order direct: we ship worldwide with DHL and FedEx.</p></div>'
+              f'<div class="d-direct"><div><h3>No dealer near you?</h3><p>Order direct from TheCanKey. Prices are shown online, and we ship worldwide with DHL and FedEx.</p></div>'
+              f'<div class="actions">{btn4("Shop all products", "/products/")}<a class="more" href="{link("/delivery-and-returns/")}"><span>Delivery and returns</span>{ICON["arrow"]}</a></div></div></div>')
+    main = (top4(crumbs, 'Find a dealer', esc(h3))
+            + sec4(finder, soft=True, label='Dealers', h2='Where to buy TheCanKey products', sid='s-dealers')
+            + sec4(f'<div class="main"><p class="statement-sm">Aviation shops, distributors and MROs can sell TheCanKey products to their own customers.</p>'
+                   f'<a class="more" href="{link("/retailer/")}"><span>Become a dealer</span>{ICON["arrow"]}</a></div>', label='For businesses', h2='Want to stock TheCanKey?', sid='s-become')
+            + catalogue_end())
+    return shell(p, main, [webpage_ld(p)], crumbs=crumbs)
+
+# one word for the people who sell TheCanKey: dealer (buyers find a dealer, businesses become one)
+PAGES['/retailer/'].update(h1='Become a dealer', meta_title='Become a Dealer: Stock TheCanKey FOD Prevention Products')
+PAGES['/local-dealer/'].update(h1='Find a dealer')
+retailer_v6 = retailer_v5
+
+# ---------------------------------------------------------------- author page: photo, and the latest articles rather than all of them
+def author_v6(p):
+    out = author_page(p)
+    photo = (f'<div class="full tor"><figure class="tor-img">{img_tag("/wp-content/uploads/2026/12/torben-ec120-helicopter.jpg", "Torben Biehl Jensen working on an Airbus EC120 helicopter", 1600, 720, sizes="(min-width: 1024px) 700px, 100vw", eager=True)}</figure></div>')
+    out = out.replace('<p class="label">About Torben</p>', '<p class="label">About Torben</p>' + photo.replace('class="full tor"', 'class="main a-photo"'), 1)
+    latest = ''.join(article_card(PAGES[a]) for a in LIVE_ARTICLES[:6])
+    out = re.sub(r'<ul class="alist">.*?</ul><a class="more" href="[^"]*"><span>Knowledge hub</span>',
+                 lambda m: f'<ul class="rcards acards">{latest}</ul><a class="more" href="{link("/articles/")}"><span>All {len(LIVE_ARTICLES)} articles</span>', out, count=1, flags=re.S)
+    return out.replace(f'Articles by {esc(PERSON["name"])}</h2>', 'Latest articles by Torben</h2>', 1)

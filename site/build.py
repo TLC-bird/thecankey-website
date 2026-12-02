@@ -255,6 +255,32 @@ def preview_bar():
     items = ''.join(f'<li><a href="{f}">{esc(PREVIEW_NAMES.get(p) or PAGES.get(p, {}).get("h1") or p)}</a></li>' for p, f in shown.items())
     return f'<details class="pv-bar"><summary>Preview pages ({len(shown)})</summary><ul>{items}</ul></details>'
 
+CAT_PDF = '/wp-content/uploads/2026/07/TheCanKey_Catalogue_2026.pdf'
+MEGA = {
+    'buy': ([('Order direct', '/products/', 'Prices shown online. Worldwide delivery with DHL and FedEx.',
+              [('All products and prices', '/products/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]),
+             ('Buy from a dealer', '/local-dealer/', 'Aviation shops in the Americas, Europe and Africa.',
+              [('Find a dealer', '/local-dealer/'), ('Dealers in the Americas', '/local-dealer/?region=americas'), ('Dealers in Europe', '/local-dealer/?region=europe'), ('Dealers in Africa', '/local-dealer/?region=africa')])],
+            ('Larger or printed order?', 'Ask for a quote with your quantity and logo.', 'Ask for a quote', '/contact-us/', None)),
+    'resources': ([('Articles', '/articles/', 'FOD prevention articles by Torben Biehl Jensen.',
+                    [('Latest articles', '/articles/'), ('FOD management', '/articles/?topic=fod-management'), ('Oil servicing tools', '/articles/?topic=oil-servicing'), ('TheCanKey', '/articles/?topic=thecankey')]),
+                   ('Learn', '/knowledge-hub/', 'Guides, answers and videos.',
+                    [('FAQ', '/faq/'), ('Knowledge hub', '/knowledge-hub/'), ('2026 catalogue (PDF)', CAT_PDF), ('YouTube channel', 'https://www.youtube.com/@TheCanKeyFOD')])],
+                  ('FOD Prevention Guide', 'A free 37-page guide to preventing FOD in turbine oil servicing.', 'Get the FOD Guide', '/fod-guide/', None)),
+    'about': ([('TheCanKey', '/about-us/', 'Aircraft engineers making FOD prevention products since 2006.',
+                [('About us', '/about-us/'), ('Why choose TheCanKey', '/why-choose-thecankey/'), ('Global footprint', '/global-footprint/'), ('Meet Torben', '/author/torben-biehl-jensen/')]),
+               ('Quality', '/material-quality/', 'Tested by Saybolt Laboratories.',
+                [('Material quality', '/material-quality/'), ('Quality manual QM-001', '/material-quality/#s-qm'), ('Contact us', '/contact-us/')])],
+              ('Saybolt certified FOD-free', 'Weight deposited in the oil by a new TheCanKey.', 'See the test results', '/material-quality/', '0.00023%')),
+}
+
+def mega_small(key):
+    cols, (title, text, cta, url, big) = MEGA[key]
+    ext = lambda u: ' rel="noopener" target="_blank"' if u.startswith('http') else ''
+    c = ''.join(f'''<div class="mega-col"><p class="mega-title"><a href="{link(u)}">{esc(t)}</a></p><p>{esc(note)}</p><ul>{''.join(f'<li><a href="{link(lu)}"{ext(lu)}>{esc(lt)}</a></li>' for lt, lu in items)}</ul></div>''' for t, u, note, items in cols)
+    big = f'<strong class="mf-big">{big}</strong>' if big else ''
+    return c + f'<div class="mega-feature">{big}<b>{esc(title)}</b><span>{esc(text)}</span><a class="btn btn-primary" href="{link(url)}">{esc(cta)}</a></div>'
+
 def header(current=None):
     cols = ''.join(f'''<div class="mega-col"><p class="mega-title"><a href="{link(c['url'])}">{esc(c['title'])}</a></p><p>{esc(c['note'])}</p><ul>{''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in c['items'])}</ul></div>''' for c in NAV['products'])
     feature = f'''<div class="mega-feature"><b>2026 catalogue</b><span>Every product, size and print option in one PDF.</span><a class="btn btn-primary" href="{link('/wp-content/uploads/2026/07/TheCanKey_Catalogue_2026.pdf')}">{ICON['download']}Download</a><a href="{link('/products/')}">See all products</a></div>'''
@@ -270,9 +296,9 @@ def header(current=None):
 <nav class="nav" id="site-nav" aria-label="Main">
 <ul>
 <li><details class="mega"><summary>Products {ICON['chev']}</summary><div class="panel">{cols}{feature}</div></details></li>
-<li><details><summary>Where to buy {ICON['chev']}</summary>{simple(NAV['buy'])}</details></li>
-<li><details><summary>Resources {ICON['chev']}</summary>{simple(NAV['resources'])}</details></li>
-<li><details><summary>About {ICON['chev']}</summary>{simple(NAV['about'])}</details></li>
+<li><details class="mega mega-s"><summary>Where to buy {ICON['chev']}</summary><div class="panel">{mega_small('buy')}</div></details></li>
+<li><details class="mega mega-s"><summary>Resources {ICON['chev']}</summary><div class="panel">{mega_small('resources')}</div></details></li>
+<li><details class="mega mega-s"><summary>About {ICON['chev']}</summary><div class="panel">{mega_small('about')}</div></details></li>
 </ul>
 <div class="mobile-cta"><a class="btn btn-primary" href="{link('/contact-us/')}">Contact us</a></div>
 </nav>
@@ -296,7 +322,7 @@ def crumbs_ld(items):
 def footer():
     col = lambda title, items: f'<div class="f-col"><h2>{title}</h2><ul>' + ''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in items) + '</ul></div>'
     products = [(c['title'], c['url']) for c in NAV['products']] + [('All products', '/products/'), ('Shop', '/products/shop/')]
-    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a dealer', '/local-dealer/'), ('Become a retailer', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
+    company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a dealer', '/local-dealer/'), ('Become a dealer', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
     social = ''.join(f'<a href="{u}" aria-label="TheCanKey on {n}" rel="noopener" target="_blank">{ICON[n]}</a>' for n, u in NAV['social'])
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="f-top">
@@ -820,14 +846,14 @@ def logo_sizes(html_text):
     return re.sub(r'<img src="[^"]*clients/([a-z-]+)\.webp"[^>]*style="height:(\d+)px"[^>]*>', fix, html_text)
 
 PAGES.setdefault('/search/', {'path': '/search/', 'type': 'system', 'h1': 'Search', 'meta_title': 'Search | TheCanKey', 'meta_description': '', 'html': ''})
-V4_PAGES = {'/articles/': articles_page, '/delivery-and-returns/': delivery_page, '/about-us/': about_v4, '/material-quality/': material_quality_page, '/author/torben-biehl-jensen/': author_page, '/search/': search_page, '/contact-us/': page_v4, '/products/': products_page, '/faq/': faq_page,
-            '/fod-guide/': guide_page, '/global-footprint/': footprint_page, '/retailer/': retailer_v5, '/local-dealer/': local_dealer_v5,
+V4_PAGES = {'/articles/': articles_page, '/delivery-and-returns/': delivery_page, '/about-us/': about_v4, '/material-quality/': material_quality_page, '/author/torben-biehl-jensen/': author_v6, '/search/': search_page, '/contact-us/': page_v4, '/products/': products_page, '/faq/': faq_page,
+            '/fod-guide/': guide_page, '/global-footprint/': footprint_page, '/retailer/': retailer_v6, '/local-dealer/': dealer_page, '/why-choose-thecankey/': why_page,
             '/knowledge-hub/': knowledge_page, '/privacy-policy/': legal_page, '/terms-and-conditions/': legal_page, '/cookie-policy/': cookie_page,
             '/404.html': notfound_page}
 HOME_OPTIONS = {'/?a': home_a, '/?b': home_b, '/?c': home_c, '/?d': home_d, '/?e': home_e}
 # pages this phase builds (articles, the articles list and the author page come later)
 SCOPE = ['/?a', '/?b', '/?c', '/?d', '/?e', '/about-us/', '/products/'] + [c for c in CAT_ORDER if c != '/product-category/fod-bag/'] + sorted(PRODUCT_PATHS, key=lambda p: PROD_ORDER.index(p.strip('/').split('/')[-1])) + [
-         '/material-quality/', '/faq/', '/fod-guide/', '/global-footprint/', '/retailer/', '/local-dealer/', '/knowledge-hub/', '/contact-us/',
+         '/material-quality/', '/faq/', '/fod-guide/', '/global-footprint/', '/retailer/', '/local-dealer/', '/why-choose-thecankey/', '/knowledge-hub/', '/contact-us/',
          '/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/404.html'] + ['/articles/', '/delivery-and-returns/'] + ARTICLES + ['/author/torben-biehl-jensen/', '/search/']
 
 def render(path):

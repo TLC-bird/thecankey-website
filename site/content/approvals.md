@@ -52,3 +52,10 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 ## Homepage option E (2 Dec)
 - New short copy: "TheCanKey, since 2006"; "Best sellers" (top three by sales value, last 12 months, from the hub); "Buy direct or from a dealer"; "Order online with prices shown, or ask for a quote for larger and printed orders. Worldwide delivery with DHL and FedEx."; "From an aircraft engineer, since 2006"; photo caption "More than 1,000 particles from one screwdriver punch, under the microscope".
 - Photo of Torben on the EC120 (his hub upload, "Photo I can share").
+
+## Navigation, dealers and Why choose (2 Dec)
+- Menus: every menu item now opens a panel with short descriptions and one call to action. New short texts: "Prices shown online. Worldwide delivery with DHL and FedEx."; "Aviation shops in the Americas, Europe and Africa."; "Larger or printed order? Ask for a quote with your quantity and logo."; "A free 37-page guide to preventing FOD in turbine oil servicing."; "Aircraft engineers making FOD prevention products since 2006."; "Tested by Saybolt Laboratories."
+- One word for partners: "dealer". Page names changed from "Local Dealer" to "Find a dealer" and from "Retail" to "Become a dealer" (addresses unchanged).
+- Find a dealer: eight dealers from Torben's Why choose page, each with country (from the hub client file), shop link and article where Torben had one. To confirm: is Stahlwille still a dealer (archived in the hub, last order 2023)? Boeing Distribution shows Netherlands, the country of the Aviall account in the hub. Any other distributors from the hub that should be listed (for example Silmid, Magema, Henchman Products, Adams Aviation Supply)?
+- Why choose TheCanKey: moved from the blog to a page under About. Torben's text unchanged; his "read more" links now sit at the end of each benefit as the link to the proof. New headings: "Engineers who know FOD first hand", "The benefits, and the proof".
+- Torben's page: EC120 photo added; shows his latest six articles with a link to all.
