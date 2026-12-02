@@ -282,7 +282,7 @@ def article_card(q, eager=False):
     im = re.sub(r', [^ ,"]+ 960w', '', im)   # cards are never wider than 360px, so 768w covers 2x screens
     tops = art_topics(q)
     label = TOPIC_NAME.get(tops[0], 'Articles') if tops else 'Articles'
-    return (f'<li class="rcard acard" data-topics="{" ".join(tops)}" data-text="{esc(q["h1"].lower())}">'
+    return (f'<li class="rcard acard" data-topics="{" ".join(tops)}">'
             f'<div class="rc-img">{im}</div><div class="rc-body"><p class="rc-label">{esc(label)}</p>'
             f'<h2 class="rc-h"><a href="{link(q["path"])}">{esc(q["h1"])}</a></h2>'
             f'<p class="rc-meta"><time datetime="{q["date"][:10]}">{fmt_date(q["date"])}</time> · {read_min(q.get("words"))} min read</p></div></li>')
@@ -538,7 +538,8 @@ def dealer_page(p):
     crumbs = [{'name': 'Home', 'url': '/'}, {'name': 'Find a distributor', 'url': '/local-dealer/'}]
     cards = ''
     for n, country, reg, logo, shop, art in DEALERS:
-        links = (f'<a href="{shop}" rel="noopener" target="_blank">Shop at {esc(n.split(" &")[0])}</a>' if shop else '') + (f'<a href="{link(art)}">Read more</a>' if art else '')
+        short = esc(n.split(" &")[0])
+        links = (f'<a href="{shop}" rel="noopener" target="_blank" aria-label="Visit shop: {short}">Visit shop</a>' if shop else '') + (f'<a href="{link(art)}" aria-label="Read more: {short}">Read more</a>' if art else '')
         cards += (f'<li class="dcard" data-region="{reg}" data-text="{esc((n + " " + country).lower())}"><span class="d-logo">{img_tag(logo, n + " logo", 500, 200, sizes="120px")}</span>'
                   f'<div><h3>{esc(n)}</h3><p class="d-c">{esc(country)}</p>{f"<p class={chr(34)}b2-links{chr(34)}>{links}</p>" if links else ""}</div></li>')
     chips = ''.join(f'<a class="chip" href="?region={k}" data-region="{k}" aria-current="{str(not k).lower()}">{v}</a>' for k, v in REGIONS)

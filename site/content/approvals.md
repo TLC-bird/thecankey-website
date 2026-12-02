@@ -90,3 +90,7 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Why choose TheCanKey: the "Brand recognition" benefit had no icon in the draft. It now uses the LOGO badge icon from the same icon set on the live site. All benefit icons were evened out to one size, weight and colour.
 - One published article headline says "French Army Squadron". The squadron is Escadron Hélicoptère 01.065 Alpilles. Headline left as published; its search description now names the squadron. Torben to decide whether to change the headline.
 - Distributor page search title: "Find a Distributor of TheCanKey FOD Prevention Products".
+- FAQ page: new first group "FOD and oil servicing" with two answers (how to prevent FOD contamination when servicing aircraft engine oil; can metal particles from opening oil cans damage a turbine engine). Built only from Torben's approved homepage FAQ, the FOD Prevention Guide checklist, the One Punch article and the Saybolt proof point. Torben to read and approve.
+- "New Product Launch" article: the dead "Notify Me at Launch" sign-up form and its "Sign up below now" sentence were removed (the nozzles are on sale now).
+- Four articles now show a better-fitting photo from the same article on their card and at the top: TheCanKey story, 75,000 engine hours, FOD prevention vs HUMS, Sensitive chip detector sensors.
+- Distributor cards: links read "Visit shop" and "Read more". Puerto Rico Aircraft Suppliers, Stahlwille and Aero Parts Africa have no shop link or article yet.

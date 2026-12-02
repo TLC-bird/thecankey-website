@@ -191,10 +191,14 @@ def cat_cards(h='h3', exclude=None):
                f'<div class="pc-body"><{h}><a href="{link(url)}">{esc(name)}</a></{h}><p>{esc(price)}</p></div></li>')
     return f'<ul class="pcards">{li}</ul>'
 
+CARD_SQUARE = {'/product/dustcap-with-fod-logo/': '/wp-content/uploads/2026/12/cat-dustcap.webp'}
+
 def prod_cards(items, h='h3'):
     li = ''
     for p in items:
         im = first_image(p); pr = PRICES[p['path']]
+        # the card frame is square: a wide product photo uses its square version, so the whole product shows and fills the card
+        if p['path'] in CARD_SQUARE: im = {**im, 'src': CARD_SQUARE[p['path']], 'size': list(_raw_size(CARD_SQUARE[p['path']]))}
         lo = from_price(p['path'])
         price = (f'From {money0(lo)}' if pr['tiers'] else money0(pr['price']))
         mn = f'Minimum {pr["min"]:,}' if pr['min'] > 1 else (pr.get('note', '').replace('Minimum order quantity: ', 'Minimum ') if pr.get('note', '').startswith('Minimum order quantity') else '')
@@ -414,6 +418,10 @@ def og_for(im):
 def category_page(p):
     soup = BeautifulSoup(p['html'], 'html.parser')
     paras = [str(x) for x in soup.find_all('p')]
+    if not paras:   # DustCap and FunnelCap: the live text sits loose under the heading, not in <p> tags
+        for h in soup.find_all(re.compile('^h[1-6]$')): h.decompose()
+        loose = re.sub(r'\s+', ' ', soup.get_text(' ')).strip()
+        paras = [f'<p>{esc(loose)}</p>'] if loose else []
     items = prods_in(p['path'])
     hero = top4(crumbs_for(p), p['h1'], '', '')
     intro = sec4(f'<div class="main body"><div class="statement-sm">{"".join(tidy(x) for x in paras)}</div></div>', label=None)
@@ -499,10 +507,35 @@ def accordion(items, prefix, more=True):
                 f'<div class="acc-a">{tidy(a)}{extra}</div></details>')
     return f'<div class="accs">{out}</div>'
 
+# Questions AI assistants answer without naming TheCanKey (Client Hub, AI checks, November 2026).
+# Every sentence is Torben's own wording from the approved homepage FAQ, the FOD Prevention Guide, his articles, or a style-guide proof point.
+def faq_fod():
+    return [
+        ('How do I prevent FOD contamination when servicing aircraft engine oil?',
+         '<p>Control the moment the can is opened, then keep the oil clean until it is in the engine. '
+         'The most overlooked source of FOD contamination in turbine engines is the oil can opening process itself. '
+         'When a screwdriver, multi-tool, or improvised sharp tool is used to open a turbine oil can, small metal fragments are generated and fall directly into the oil.</p>'
+         '<ul><li>Before you open the can: can exterior and lid wiped clean and dry; funnel or filler clean, dry and dedicated to this fluid; clean gloves on.</li>'
+         '<li>Open with a tool designed and tested for the purpose. No screwdrivers, pliers or knives.</li>'
+         '<li>Pour without spilling, inside or outside the cowling.</li>'
+         "<li>Seal any part used can immediately, and mark it with today's date.</li></ul>"
+         f'<p>TheCanKey makes a product for each step: <a href="{link("/product-category/thecankey/")}">TheCanKey</a>, a FOD-free turbine oil can opener (Saybolt certified FOD-free: 0.00023% new, 0.00032% used); '
+         f'the <a href="{link("/product-category/dust-cap/")}">DustCap</a>, a resealable lid for opened cans; and the <a href="{link("/product-category/funnel-cap/")}">FunnelCap</a>, closed dispensing straight from the original can.</p>'
+         f'<p class="acc-more"><a href="{link("/fod-guide/")}#s23">The full hangar checklist, in the FOD Prevention Guide</a></p>'),
+        ('Can metal particles from opening oil cans damage a turbine engine?',
+         '<p>Yes. When a screwdriver, multi-tool, or improvised sharp tool is used to open a turbine oil can, small metal fragments are generated and fall directly into the oil. '
+         'These particles are often invisible to the naked eye, pass through standard oil filters undetected, and reach the bearing surfaces, where even microscopic contamination can cause significant long-term damage.</p>'
+         '<p>In a test commissioned by TheCanKey, a turbine oil can was punctured once with a 5 mm screwdriver. Spectro | Jet-Care reported more than 1,000 particles measuring up to 30 microns from that single punch. '
+         'A standard turbine oil filter reliably captures particles from about 15 microns and above, and the bearing oil film is between 0.05 and 0.5 microns thick. '
+         'Damage to bearings and gear teeth can occur from hard particles as small as 5 microns. Metal cast off when a can is opened can also end up on the chip detector and trigger a false chip light warning.</p>'
+         f'<p>TheCanKey was tested by Saybolt Laboratories and found to introduce no metal particles into the oil, new and used.</p>'
+         f'<p class="acc-more"><a href="{link("/one-punch-1000-particles/")}">Read the lab result: one punch, more than 1,000 particles</a></p>'),
+    ]
+
 def faq_page(p):
     soup = BeautifulSoup(p['html'], 'html.parser')
     tag = text_of(soup.find('h3'))
-    groups = [(sc(g), items) for g, items in faq_groups(p['html']) if items]
+    groups = [('FOD and oil servicing', faq_fod())] + [(sc(g), items) for g, items in faq_groups(p['html']) if items]
     hero = top4(crumbs_for(p), p['h1'], esc(tag), f'<div class="actions">{btn4("Contact us", "/contact-us/")}</div>',
                 extra='<ul class="jump">' + ''.join(f'<li><a href="#g{k}">{esc(g)}</a></li>' for k, (g, _) in enumerate(groups)) + '</ul>')
     body = ''

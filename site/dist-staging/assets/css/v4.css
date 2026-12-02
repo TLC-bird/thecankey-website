@@ -198,7 +198,7 @@ html.js .site-header{position:fixed}
 .shots{display:grid;gap:var(--space-3);margin-top:var(--space-7)}
 @media(min-width:700px){.shots{grid-template-columns:5fr 7fr}}
 .shot{position:relative;margin:0;border-radius:var(--radius-m);overflow:hidden;background:#d9dcdc}
-.shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.shot img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
 @media(min-width:700px){.shot img{aspect-ratio:auto;height:380px}}
 .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:var(--space-7) var(--space-5) var(--space-4);font-size:.875rem;line-height:1.4;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0))}
 
@@ -620,7 +620,7 @@ html:not(.js) .js-only{display:none}
 .dhero .lead{margin-top:var(--space-5);font-size:clamp(1.0625rem,1.4vw,1.25rem);color:var(--text-soft);max-width:44ch}
 .dhero .actions{margin-top:var(--space-6)}
 .dh-img{background:var(--surface-soft);border-radius:var(--radius-l);overflow:hidden}
-.dh-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dh-img img{width:100%;aspect-ratio:1;object-fit:cover}
 .dh-img figcaption{display:flex;justify-content:space-between;gap:var(--space-3);align-items:baseline;padding:var(--space-4) var(--space-5);background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius-l) var(--radius-l);font-size:.9375rem}
 .dh-img figcaption a{font-weight:500;text-decoration:none}
 .dh-img figcaption a:hover{text-decoration:underline}
@@ -1046,7 +1046,7 @@ html:not(.js) .share .js-only{display:none}
 /* cards always stand out from their section: grey cards on white sections, white cards on grey sections
    (sections alternate automatically, so a card can land on either) */
 .sec:not(.soft) :is(.buy2>li,.form-box,.contact4,.feats li){background:var(--surface-soft)}
-.sec.soft :is(.tiles>li,.card,.feats li,.buy2>li,.form-box,.contact4){background:#fff}
+.sec.soft :is(.tiles>li:not(.t-dark):not(.t-red),.card,.feats li,.buy2>li,.form-box,.contact4){background:#fff}
 .sec:not(.soft) .docs4 a{background:var(--surface-soft)}
 .sec:not(.soft) .docs4 a:hover{background:#ecece9}
 .docs4 small{white-space:nowrap}
@@ -1055,3 +1055,38 @@ html:not(.js) .share .js-only{display:none}
 .bb-faq{display:inline-flex;align-items:center;min-height:44px}
 .linklike{min-height:44px;padding-block:8px}
 :is(.sec,.end) .wrap>.g12:first-child>.label:first-child{margin-top:0}
+/* ------------------------------------------------ photos in fixed frames (build.py subject_fit)
+   every frame keeps its shape, so cards and rows stay even; nothing that matters is ever cut off:
+   - only plain background is cropped (inline object-position from the build);
+   - otherwise the whole photo shows, with bands in the photo's own background colour (--frame-bg),
+     or over a soft blurred copy of itself when the background is busy (.blurbg) */
+.natural{position:relative;overflow:hidden;background:var(--frame-bg,var(--surface-soft))}
+.natural>img,.a-hero.natural img,.phero.natural img,.tor-img.natural img,.mf-img.natural img,.rc-img.natural img{position:relative;z-index:1;display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;background:transparent}
+.a-hero.natural,.phero.natural,.tor-img.natural{display:block}
+.a-hero.natural img,.phero.natural img,.tor-img.natural img,.mf-img.natural img,.rc-img.natural img{aspect-ratio:16/9}
+.pc-img.natural img{aspect-ratio:1;height:100%}
+.blurbg::before{content:"";position:absolute;inset:-24px;background:var(--frame-img) center/cover no-repeat;filter:blur(22px) saturate(.9);opacity:.6;transform:scale(1.05)}
+/* menu pictures: the frame has the photo's own shape, so the photo fills it edge to edge */
+@media(min-width:1024px){.mc-img img{aspect-ratio:1;object-fit:cover;padding:0}.mf-img img,.mf-img.natural img{aspect-ratio:16/9;object-fit:cover}}
+/* cards side by side: their links always sit on one line at the bottom, whatever the text above them */
+.buy2>li{display:flex;flex-direction:column}
+.buy2>li>.b2-links{margin-top:auto;padding-top:var(--space-5)}
+/* product grids never leave one product alone on a row: five products sit five in a line (three then two on tablets) */
+@media(min-width:640px){.pcards:has(>li:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pcards:has(>li:nth-child(5):last-child)>li{grid-column:span 2}
+  .pcards:has(>li:nth-child(5):last-child)>li:nth-child(4){grid-column:2/span 2}}
+@media(min-width:1024px){.pcards:has(>li:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+  .pcards:has(>li:nth-child(5):last-child)>li,.pcards:has(>li:nth-child(5):last-child)>li:nth-child(4){grid-column:auto}}
+/* phones: an odd last product spans the row as a wide card, picture beside the text */
+@media(max-width:639px){.pcards>li:last-child:nth-child(odd):not(:only-child){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}}
+/* distributor cards: logo, name, country, then the links on one line at the bottom of every card */
+.dcard{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+.dcard>div{display:flex;flex-direction:column;flex:1;width:100%}
+.dcard h3{text-wrap:balance}
+.dcard .b2-links{margin-top:auto;padding-top:var(--space-4);display:flex;flex-wrap:nowrap;gap:var(--space-5);white-space:nowrap}
+/* product card beside an article: the photo fills the top of the card edge to edge */
+.a-prod{overflow:hidden}
+.a-prod img{display:block;width:calc(100% + 2 * var(--space-5));max-width:none;margin:calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4);height:auto;max-height:none;aspect-ratio:1;object-fit:cover}
+.dcard h3{margin:0}
+.pcard :is(h2,h3),.buy2>li>h3{margin-top:0}
+img.cv{object-fit:cover!important}

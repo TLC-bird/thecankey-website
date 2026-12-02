@@ -276,7 +276,10 @@ MEGA = {
 
 def _thumb(src, alt=''):
     """Small menu photo: one size, no srcset (keeps every page light); loads only when its menu opens."""
-    t = img_tag(src, alt, 640, 480, sizes='240px')
+    f = RAW_MEDIA / src.replace('/wp-content/uploads/', '')
+    if not f.exists(): f = f.with_suffix('.webp')
+    w, h = Image.open(f).size if f.exists() else (640, 480)          # the photo's real shape, so the frame can match it
+    t = img_tag(src, alt, w, h, sizes='240px')
     t = re.sub(r' (srcset|sizes)="[^"]*"', '', t)
     return t if 'loading=' in t else t.replace('<img ', '<img loading="lazy" ', 1)
 
@@ -863,16 +866,95 @@ def shots_row(html_text):
         return m.group(1) + re.sub(r'<figure class="shot".*?</figure>', fig, inner, flags=re.S) + m.group(3)
     return re.sub(r'(<div class="shots[^"]*">)(.*?)(</div>)', row, html_text, flags=re.S)
 
+FRAME_RATIO['pc-img'] = 1.0
+FRAME_RATIO['mf-img'] = 16 / 9
+FRAME_RATIO['mc-img'] = 1.0
+_FIT = {}
+def subject_fit(src, fr):
+    """How to show a photo in a frame of ratio fr without losing anything that matters.
+    Finds the subject (what differs from the plain background at the photo's edges).
+    ('cover', 'x% y%'): the frame can be filled and the whole subject still shows, so crop only background.
+    ('fill', '#rrggbb'): the subject needs the whole photo and the background is plain: show it all, bands in the photo's own background colour.
+    ('blur', None): the subject needs the whole photo on a busy background: show it all over a soft blurred copy of itself."""
+    key = (src, round(fr, 3))
+    if key in _FIT: return _FIT[key]
+    name = re.sub(r'-\d+\.webp$', '', src.split('assets/media/', 1)[-1])
+    base = RAW_MEDIA / name
+    cands = list(base.parent.glob(base.name + '.*')) + [c for c in base.parent.glob(base.name + '-*x*.*') if re.fullmatch(re.escape(base.name) + r'-\d+x\d+\.\w+', c.name)]
+    f = max(cands, key=lambda c: Image.open(c).width) if cands else None
+    res = ('blur', None)
+    if f:
+        im = Image.open(f).convert('RGB'); w, h = im.size; nat = w / h
+        sm = im.resize((200, max(1, round(200 / nat)))); W, H = sm.size; px = sm.load()
+        border = [px[x, y] for x in range(W) for y in (0, 1, H - 2, H - 1)] + [px[x, y] for y in range(H) for x in (0, 1, W - 2, W - 1)]
+        bg = tuple(sorted(c[i] for c in border)[len(border) // 2] for i in range(3))
+        spread = sum(1 for c in border if max(abs(c[i] - bg[i]) for i in range(3)) > 24) / len(border)
+        far = lambda c: max(abs(c[i] - bg[i]) for i in range(3)) > 30
+        cols = [sum(far(px[x, y]) for y in range(H)) for x in range(W)]
+        rows = [sum(far(px[x, y]) for x in range(W)) for y in range(H)]
+        xs = [x for x, n in enumerate(cols) if n > H * .02]; ys = [y for y, n in enumerate(rows) if n > W * .02]
+        if xs and ys and spread < .35:
+            x0, x1, y0, y1 = xs[0] / W, (xs[-1] + 1) / W, ys[0] / H, (ys[-1] + 1) / H
+            m = .03
+            if nat > fr:                      # frame is narrower: crop the sides
+                cw = fr / nat
+                if x1 - x0 + 2 * m <= cw:
+                    pos = min(max((x0 + x1) / 2 - cw / 2, 0), 1 - cw)
+                    res = ('cover', f'{(pos / (1 - cw) * 100) if cw < .999 else 50:.0f}% 50%')
+            else:                             # frame is wider: crop top and bottom
+                ch = nat / fr
+                if y1 - y0 + 2 * m <= ch:
+                    pos = min(max((y0 + y1) / 2 - ch / 2, 0), 1 - ch)
+                    res = ('cover', f'50% {(pos / (1 - ch) * 100) if ch < .999 else 50:.0f}%')
+            if res[0] != 'cover':
+                # the subject needs the whole photo. A truly plain background continues seamlessly as the frame colour; anything else sits on a blurred copy
+                res = ('fill', '#%02x%02x%02x' % bg) if spread < .06 else ('blur', None)
+        else:
+            # a busy photo with no single subject (hangar, engine, people): a centred crop is fine while it keeps at least three quarters of the picture
+            if min(fr / nat, nat / fr) >= .74: res = ('cover', '50% 50%')
+    _FIT[key] = res
+    return res
+
+def better_featured():
+    """Articles whose featured photo would need bands in the 16:9 card and hero frames: use another photo from the same article that fits."""
+    swapped = []
+    for a in LIVE_ARTICLES:
+        q = PAGES[a]; fm, fs = q.get('featured_media'), q.get('featured_size') or [None, None]
+        if not fm or not fs[0]: continue
+        if abs(fs[0] / fs[1] / (16 / 9) - 1) <= .04 or subject_fit(fm, 16 / 9)[0] == 'cover': continue
+        for im in BeautifulSoup(q.get('html') or '', 'html.parser').find_all('img'):
+            src = re.sub(r'-\d+x\d+(\.\w+)$', r'\1', im.get('src', ''))
+            if not src.startswith('/wp-content/uploads/') or src == fm: continue
+            f = RAW_MEDIA / src.replace('/wp-content/uploads/', '')
+            cands = [f] + list(f.parent.glob(f.stem + '.*')) + list(f.parent.glob(f.stem + '-*x*.*'))
+            cands = [c for c in cands if c.exists()]
+            if not cands: continue
+            w, h = max((Image.open(c).size for c in cands), key=lambda z: z[0])
+            if w < 900: continue
+            if abs(w / h / (16 / 9) - 1) <= .04 or subject_fit(src, 16 / 9)[0] == 'cover':
+                q['featured_media'], q['featured_size'] = src, [w, h]
+                if im.get('alt'): q['featured_alt'] = im['alt']
+                swapped.append((a, fm, src)); break
+    return swapped
+
 def no_crop(html_text):
     html_text = shots_row(html_text)
     def fix(m):
-        cls, img = m.group(2), m.group(3)
+        tag, cls, img = m.group(1), m.group(2), m.group(3)
         key = next((k for k in FRAME_RATIO if k in cls.split()), None)
         wh = re.search(r'width="(\d+)" height="(\d+)"', img)
         if not key or not wh: return m.group(0)
         nat = int(wh.group(1)) / int(wh.group(2)); fr = FRAME_RATIO[key]
-        if abs(nat / fr - 1) <= 0.12: return m.group(0)
-        return m.group(0).replace(f'class="{cls}"', f'class="{cls} natural"', 1)
+        if abs(nat / fr - 1) <= 0.04: return m.group(0)
+        src = re.search(r'src="([^"]+)"', img).group(1)
+        how, val = subject_fit(src, fr)
+        if how == 'cover':
+            new_img = img.replace('<img ', '<img class="cv" ' if val == '50% 50%' else f'<img class="cv" style="object-position:{val}" ', 1)
+            return m.group(0).replace(img, new_img)
+        if how == 'fill':
+            return m.group(0).replace(f'class="{cls}"', f'class="{cls} natural" style="--frame-bg:{val}"', 1)
+        u = src if src.startswith(('/', 'http')) else '/' + src
+        return m.group(0).replace(f'class="{cls}"', f'class="{cls} natural blurbg" style="--frame-img:url(\'{u}\')"', 1)
     return re.sub(r'<(div|figure|span|a) class="([^"]*)"[^>]*>\s*(<img [^>]*>)', fix, html_text)
 
 def write(path, html_text):
@@ -883,6 +965,12 @@ def write(path, html_text):
     html_text = re.sub('[\u26a0\u2757\U0001F300-\U0001FAFF]\ufe0f?[ \u00a0]*', '', html_text)  # style guide: no emojis, anywhere
     html_text = re.sub(r"(?:\s*<br\s*/?>)+\s*</p>", "</p>", html_text)  # a line break at the end of a paragraph only adds an empty line
     # every page: the page photo under a text-only title, and grey and white sections alternating (pages4.py)
+    # leftovers from the old site's editor: empty headings and their empty contents-list entries, and a dead newsletter form
+    html_text = re.sub(r'<h([2-6])[^>]*>(?:\s|&nbsp;|<br\s*/?>|</?(?:strong|em|b|span)[^>]*>)*</h\1>', '', html_text)
+    html_text = re.sub(r'<li><a href="#[^"]*"></a></li>', '', html_text)
+    html_text = html_text.replace('<li><a href="#notify-me-at-launch">Notify Me at Launch</a></li>', '')
+    html_text = re.sub(r'(?:<link/>\s*)?<form>\s*<h2[^>]*>Notify Me at Launch</h2>.*?</form>', '', html_text, flags=re.S)
+    html_text = re.sub(r'<p><strong>Sign up below now, and we will contact you as soon as the <strong>Cut-To-Size filler nozzles</strong> are available\.</strong></p>', '', html_text)
     # a section with no words and no pictures (an empty category description, say) is dropped, so no blank grey panel shows
     def _empty(sm):
         inner = sm.group(0)
@@ -934,6 +1022,7 @@ def render(path):
 
 def main():
     global OUT, TMP
+    for a, old, new in better_featured(): print('featured photo swapped:', a, old, '->', new)
     final = OUT
     TMP = OUT.with_name(OUT.name + '.tmp')
     if TMP.exists(): shutil.rmtree(TMP)
@@ -973,6 +1062,44 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google
        "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; "
        "font-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
+def llms_txt():
+    """llms.txt, built from the same data as the pages, so it never lists a merged, draft or renamed page.
+    Facts are the style guide's proof points and Torben's approved wording only."""
+    u = lambda path: SITE + path
+    t = lambda path: PAGES[path]['h1'].strip() if path in PAGES else path
+    out = ['# TheCanKey', '',
+           '> TheCanKey ApS (Hvide Sande, Denmark, founded 2006) makes FOD prevention products for turbine engine oil servicing: '
+           'the TheCanKey turbine oil can opener, DustCap, FunnelCap and FOD Bag. Saybolt certified FOD-free: 0.00023% new, 0.00032% used. '
+           'NATO Stock Number 7240-22-619-5935. 520+ clients in 60+ countries, 275,000+ sold. '
+           'Founder: Torben Biehl Jensen, aircraft maintenance engineer with 33 years in aviation maintenance, EASA Part-66 B1/B2/C and FAA A&P-I licensed.', '',
+           '## Key answers',
+           '- The most overlooked source of FOD contamination in turbine engines is the oil can opening process itself. When a screwdriver, multi-tool, or improvised sharp tool is used to open a turbine oil can, small metal fragments are generated and fall directly into the oil.',
+           '- In a test commissioned by TheCanKey, one 5 mm screwdriver punch through a turbine oil can produced more than 1,000 particles measuring up to 30 microns (Spectro | Jet-Care SEM/EDX analysis): ' + u('/one-punch-1000-particles/'),
+           '- A standard turbine oil filter reliably captures particles from about 15 microns and above; the bearing oil film is between 0.05 and 0.5 microns thick: ' + u('/fod-guide/'),
+           '- TheCanKey was tested by Saybolt Laboratories and found to introduce no metal particles into the oil, new and used: ' + u('/material-quality/'),
+           '- How to prevent FOD contamination when servicing aircraft engine oil, and whether metal particles from opening oil cans can damage a turbine engine: ' + u('/faq/'), '',
+           '## Products',
+           f'- [TheCanKey turbine oil can opener]({u("/product-category/thecankey/")}): a FOD-free turbine oil can opener for one-quart cans; plain, FOD logo, or printed with your logo in up to 3 colors',
+           f'- [DustCap]({u("/product-category/dust-cap/")}): a resealable lid for opened cans, so what is left in the can stays usable',
+           f'- [FunnelCap]({u("/product-category/funnel-cap/")}): closed dispensing straight from the original can, for quart cans, gallon cans and bottles',
+           f'- [FOD Bag]({u("/product/fod-bag/")}): two compartments on a clip-on belt, so collected debris has somewhere to go',
+           f'- [All products and prices]({u("/products/")})',
+           f'- [Material quality and Saybolt test results]({u("/material-quality/")})', '',
+           '## Guides and company',
+           f'- [The FOD Prevention Guide]({u("/fod-guide/")}): free, 37 pages, edition two 2026',
+           f'- [FAQ]({u("/faq/")})',
+           f'- [Knowledge hub]({u("/knowledge-hub/")})',
+           f'- [Why choose TheCanKey]({u("/why-choose-thecankey/")})',
+           f'- [About TheCanKey]({u("/about-us/")})',
+           f'- [Global footprint: 520+ clients in 60+ countries]({u("/global-footprint/")})',
+           f'- [Torben Biehl Jensen, founder]({u("/author/torben-biehl-jensen/")})',
+           f'- [Find a distributor]({u("/local-dealer/")})',
+           f'- [Become a distributor]({u("/retailer/")})',
+           f'- [Contact]({u("/contact-us/")})', '',
+           '## Articles']
+    out += [f'- [{t(a)}]({u(a)})' for a in LIVE_ARTICLES]
+    return '\n'.join(out) + '\n'
+
 def write_site_files(todo):
     """sitemap.xml (live pages only), robots.txt, _headers (security, caching, staging noindex), _redirects (one hop), llms.txt."""
     today = datetime.now().strftime('%Y-%m-%d')
@@ -1001,8 +1128,7 @@ def write_site_files(todo):
         while b in targets: b = targets[b]
         lines.append(f'{a} {b} 301')
     (TMP / '_redirects').write_text('\n'.join(lines) + '\n')
-    llms = ROOT.parent / 'out' / 'llms.txt'
-    if llms.exists(): shutil.copy(llms, TMP / 'llms.txt')
+    (TMP / 'llms.txt').write_text(llms_txt(), encoding='utf-8')
     # og fallback image, 1200 x 630 JPG under 300 KB
     og = TMP / 'assets' / 'img' / 'og-default.jpg'
     if not og.exists():

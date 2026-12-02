@@ -151,7 +151,7 @@
     const words = (q.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
     let n = 0;
     cards.forEach(c => {
-      const ok = (!topic || c.dataset.topics.split(' ').includes(topic)) && words.every(w => c.dataset.text.includes(w));
+      const ok = (!topic || c.dataset.topics.split(' ').includes(topic)) && words.every(w => (c.dataset.text || (c.dataset.text = c.querySelector('.rc-h').textContent.toLowerCase())).includes(w));
       c.hidden = !ok; if (ok) n++;
     });
     chips.forEach(ch => ch.setAttribute('aria-current', String(ch.dataset.topic === topic)));

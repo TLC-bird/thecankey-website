@@ -1,20 +1,32 @@
 # TheCanKey
 
-> TheCanKey ApS (Hvide Sande, Denmark, founded 2006) makes Saybolt Laboratories certified FOD-free oil servicing tools for aircraft engineers: the TheCanKey turbine oil can opener (NATO Stock Number 7240-22-619-5935), FunnelCap, DustCap and FOD Bag. Founder: Torben Biehl Jensen, EASA Part-66 B1/B2/C and FAA A&P-I licensed, 33 years in aviation maintenance. 520+ clients in 60+ countries, 275,000+ products sold.
+> TheCanKey ApS (Hvide Sande, Denmark, founded 2006) makes FOD prevention products for turbine engine oil servicing: the TheCanKey turbine oil can opener, DustCap, FunnelCap and FOD Bag. Saybolt certified FOD-free: 0.00023% new, 0.00032% used. NATO Stock Number 7240-22-619-5935. 520+ clients in 60+ countries, 275,000+ sold. Founder: Torben Biehl Jensen, aircraft maintenance engineer with 33 years in aviation maintenance, EASA Part-66 B1/B2/C and FAA A&P-I licensed.
+
+## Key answers
+- The most overlooked source of FOD contamination in turbine engines is the oil can opening process itself. When a screwdriver, multi-tool, or improvised sharp tool is used to open a turbine oil can, small metal fragments are generated and fall directly into the oil.
+- In a test commissioned by TheCanKey, one 5 mm screwdriver punch through a turbine oil can produced more than 1,000 particles measuring up to 30 microns (Spectro | Jet-Care SEM/EDX analysis): https://www.thecankey.com/one-punch-1000-particles/
+- A standard turbine oil filter reliably captures particles from about 15 microns and above; the bearing oil film is between 0.05 and 0.5 microns thick: https://www.thecankey.com/fod-guide/
+- TheCanKey was tested by Saybolt Laboratories and found to introduce no metal particles into the oil, new and used: https://www.thecankey.com/material-quality/
+- How to prevent FOD contamination when servicing aircraft engine oil, and whether metal particles from opening oil cans can damage a turbine engine: https://www.thecankey.com/faq/
 
 ## Products
-- [TheCanKey turbine oil can opener](https://www.thecankey.com/product-category/thecankey/): opens quart turbine oil cans without debris; plain, FOD logo or custom print
-- [FunnelCap](https://www.thecankey.com/product-category/funnel-cap/): spill-free filling from quart cans, gallon cans and bottles
-- [DustCap](https://www.thecankey.com/product-category/dust-cap/): keeps opened oil cans closed and clean between top-ups
-- [FOD Bag](https://www.thecankey.com/product/fod-bag/): belt pouch for collecting maintenance waste before it becomes FOD
+- [TheCanKey turbine oil can opener](https://www.thecankey.com/product-category/thecankey/): a FOD-free turbine oil can opener for one-quart cans; plain, FOD logo, or printed with your logo in up to 3 colors
+- [DustCap](https://www.thecankey.com/product-category/dust-cap/): a resealable lid for opened cans, so what is left in the can stays usable
+- [FunnelCap](https://www.thecankey.com/product-category/funnel-cap/): closed dispensing straight from the original can, for quart cans, gallon cans and bottles
+- [FOD Bag](https://www.thecankey.com/product/fod-bag/): two compartments on a clip-on belt, so collected debris has somewhere to go
+- [All products and prices](https://www.thecankey.com/products/)
 - [Material quality and Saybolt test results](https://www.thecankey.com/material-quality/)
 
 ## Guides and company
-- [FOD Prevention Guide](https://www.thecankey.com/fod-guide/)
+- [The FOD Prevention Guide](https://www.thecankey.com/fod-guide/): free, 37 pages, edition two 2026
 - [FAQ](https://www.thecankey.com/faq/)
+- [Knowledge hub](https://www.thecankey.com/knowledge-hub/)
+- [Why choose TheCanKey](https://www.thecankey.com/why-choose-thecankey/)
 - [About TheCanKey](https://www.thecankey.com/about-us/)
-- [Torben Biehl Jensen](https://www.thecankey.com/author/torben-biehl-jensen/)
-- [Where to buy and retailers](https://www.thecankey.com/retailer/)
+- [Global footprint: 520+ clients in 60+ countries](https://www.thecankey.com/global-footprint/)
+- [Torben Biehl Jensen, founder](https://www.thecankey.com/author/torben-biehl-jensen/)
+- [Find a distributor](https://www.thecankey.com/local-dealer/)
+- [Become a distributor](https://www.thecankey.com/retailer/)
 - [Contact](https://www.thecankey.com/contact-us/)
 
 ## Articles
@@ -58,3 +70,38 @@
 - [You ask: we answer. TheCanKey frequently asked questions, part 1](https://www.thecankey.com/you-ask-we-answer-thecankey-frequently-asked-questions-part-1/)
 - [We are on holiday, but products are still available!](https://www.thecankey.com/we-are-on-holiday-but-products-are-still-available/)
 - [Holiday gift: FOD training presentation](https://www.thecankey.com/holiday-gift-fod-training-presentation/)
+- [We are at EAA AirVenture Oshkosh 2024](https://www.thecankey.com/we-are-at-eaa-airventure-oshkosh-2024/)
+- [Work smarter not harder](https://www.thecankey.com/work-smarter-not-harder/)
+- [See you at EAA AirVenture Oshkosh 2024](https://www.thecankey.com/see-you-at-eaa-airventures-oshkosh-2024/)
+- [What if you only get one chance to spot an imminent engine or gearbox failure?](https://www.thecankey.com/what-if-you-only-get-one-chance-to-spot-an-eminent-engine-or-gearbox-failure/)
+- [The toolbox: aircraft engineers’ pride and joy](https://www.thecankey.com/the-toolbox-aircraft-engineers-pride-and-joy/)
+- [Old habits die hard. What is wrong with using a screwdriver for opening turbine oil cans?](https://www.thecankey.com/old-habits-die-hard-what-is-wrong-with-the-screwdriver/)
+- [Pooley’s Flight Equipment is a new dealer of TheCanKey FOD free products](https://www.thecankey.com/pooleys-flight-equipment-is-a-new-dealer-of-thecankey-fod-free-products/)
+- [Use piston engine oil analysis for preventive maintenance](https://www.thecankey.com/use-piston-engine-oil-analysis-for-preventive-maintenance/)
+- [NATO Stock Number: FOD free Turbine Oil Can Opener](https://www.thecankey.com/nato-stock-number-fod-free-turbine-oil-can-opener/)
+- [Tricresyl Phosphate (TCP) in Turbine Oil: Neurotoxicity Risk for Aviation Maintenance Personnel](https://www.thecankey.com/turbine-oil-neuro-toxicity-tcp-safety-of-maintenance-personnel/)
+- [75,000 engine hours of proven FOD prevention with TheCanKey](https://www.thecankey.com/75-000-engine-hours-of-proven-fod-prevention-with-thecankey/)
+- [Seaplane operators: Avoid oil spilling and environmental fines](https://www.thecankey.com/seaplane-operators-avoid-oil-spilling-and-environmental-fines/)
+- [FOD prevention vs HUMS](https://www.thecankey.com/fod-prevention-vs-hums/)
+- [Pilot introduced FOD](https://www.thecankey.com/pilot-introduced-fod/)
+- [New FOD Bag available from TheCanKey](https://www.thecankey.com/new-fod-bag-available-from-thecankey/)
+- [Get your own customized turbine oil can openers](https://www.thecankey.com/get-your-own-customized-turbine-oil-can-openers-2/)
+- [Helicopter Work Aids: FOD-Free Tools for Rotary Wing Aircraft](https://www.thecankey.com/stay-fod-free-with-helicopter-work-aids/)
+- [Sensitive Chip detector sensors or contaminated oil system?](https://www.thecankey.com/sensitive-chip-detector-sensors-or-contaminated-oil-system/)
+- [There is never a FOD can available when you need one](https://www.thecankey.com/there-is-never-a-fod-can-available-when-you-need-one/)
+- [I am FOD aware. What does it mean?](https://www.thecankey.com/i-am-fod-aware-what-does-it-mean/)
+- [TheCanKey FunnelCap: better for the environment](https://www.thecankey.com/thecankey-funnelcap-better-for-the-environment/)
+- [Shepherd Aero Global Ferry Service and Jet Training goes FOD free](https://www.thecankey.com/shepherd-aero-global-ferry-service-and-jet-training-goes-fod-free/)
+- [Why is it, that chip light warnings are ignored?](https://www.thecankey.com/why-is-it-that-chip-light-warnings-are-ignored/)
+- [Why FOD shortens turbine engine bearing life](https://www.thecankey.com/why-fod-shortens-turbine-engine-bearing-life/)
+- [The shocking inside of a turbine oil can opening](https://www.thecankey.com/the-shocking-inside-of-a-turbine-oil-can-opening/)
+- [How do you store your aviation lubricant oil cans?](https://www.thecankey.com/how-do-you-store-your-aviation-lubricant-oil-cans/)
+- [Are you chasing engine oil leaks or someone just spilled the oil](https://www.thecankey.com/are-you-chasing-engine-oil-leaks-or-someone-just-spilled-the-oil/)
+- [Stay FOD free with Aircraft Spruce & Specialty Co.](https://www.thecankey.com/stay-fod-free-with-aircraft-spruce-specialty-co/)
+- [SkyGeek supports oil system FOD prevention](https://www.thecankey.com/skygeek-supports-oil-system-fod-prevention/)
+- [The most common factor that leads to contaminant ingression in turbine oils](https://www.thecankey.com/the-most-common-factor-that-leads-to-contaminant-ingression-in-turbine-oils/)
+- [Why are aircraft owners not more concerned about how their turbines are serviced with oil](https://www.thecankey.com/why-are-aircraft-owners-not-more-concerned-about-how-their-turbines-are-serviced-with-oil/)
+- [Management plays a critical role in FOD prevention](https://www.thecankey.com/management-plays-a-critical-role-in-fod-prevention/)
+- [Prevention is the best way to avoid FOD in turbine engine oil systems](https://www.thecankey.com/prevention-is-the-best-way-to-avoid-fod-in-turbine-engine-oil-systems/)
+- [Important FOD prevention considerations when performing an oil service](https://www.thecankey.com/important-fod-prevention-considerations-when-performing-an-oil-service/)
+- [Introducing the FunnelCap for bottles](https://www.thecankey.com/introducing-the-funnelcap-for-bottles/)
