@@ -530,12 +530,14 @@ def why_page(p):
 
 # ---------------------------------------------------------------- dealers: who sells TheCanKey, searchable by country
 # Names, shop links and articles from Torben's own pages; countries from the Client Hub client file.
+# 3 Dec 2026, Torben: Boeing's main facility is in the USA, the Dutch one stays mentioned; Pilot John International added (USA).
 DEALERS = [
     ('Aircraft Spruce & Specialty Co.', 'United States', 'americas', '/wp-content/uploads/2026/12/partner-95.webp', 'https://www.aircraftspruce.com/catalog/eppages/cankey08-13836.php', '/stay-fod-free-with-aircraft-spruce-specialty-co/'),
     ('SkyGeek', 'United States', 'americas', '/wp-content/uploads/2026/12/partner-96.webp', 'https://skygeek.com/shop/?search_query=THECANKEY', '/skygeek-supports-oil-system-fod-prevention/'),
     ('Helicopter Work Aids', 'United States', 'americas', '/wp-content/uploads/2026/12/partner-94.webp', 'https://helicopterworkaids.com/oil-can-opener/', '/stay-fod-free-with-helicopter-work-aids/'),
     ('Puerto Rico Aircraft Suppliers & SJU Pilot Store', 'Puerto Rico', 'americas', '/wp-content/uploads/2026/12/partner-sju.webp', None, None),
-    ('Boeing Distribution', 'Netherlands', 'europe', '/wp-content/uploads/2026/12/partner-66.webp', 'https://shop.boeing.com/aviation-supply/search?text=funnelcap01', '/are-you-chasing-engine-oil-leaks-or-someone-just-spilled-the-oil/'),
+    ('Pilot John International', 'United States', 'americas', '/wp-content/uploads/2026/12/partner-pji.webp', 'https://pilotjohn.com/part-search?q=thecankey', None),
+    ('Boeing Distribution', 'United States and Netherlands', 'americas europe', '/wp-content/uploads/2026/12/partner-66.webp', 'https://shop.boeing.com/aviation-supply/search?text=funnelcap01', '/are-you-chasing-engine-oil-leaks-or-someone-just-spilled-the-oil/'),
     ('Pooleys Flight Equipment', 'United Kingdom', 'europe', '/wp-content/uploads/2026/12/partner-93.webp', 'https://www.pooleys.com/shop/cankey/thecankey/?from=search', '/pooleys-flight-equipment-is-a-new-dealer-of-thecankey-fod-free-products/'),
     ('Stahlwille', 'United Kingdom', 'europe', '/wp-content/uploads/2026/12/partner-92.webp', None, None),
     ('Aero Parts Africa', 'South Africa', 'africa', '/wp-content/uploads/2026/12/partner-apa.webp', None, None),

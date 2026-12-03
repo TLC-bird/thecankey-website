@@ -180,7 +180,7 @@
   const apply = () => {
     const words = (q.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
     let n = 0;
-    cards.forEach(c => { const ok = (!region || c.dataset.region === region) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; if (ok) n++; });
+    cards.forEach(c => { const ok = (!region || c.dataset.region.split(' ').includes(region)) && words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; if (ok) n++; });
     chips.forEach(ch => ch.setAttribute('aria-current', String(ch.dataset.region === region)));
     count.textContent = (region || words.length) ? `${n} distributor${n === 1 ? '' : 's'}` : '';
     none.hidden = n > 0;

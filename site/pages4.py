@@ -593,7 +593,7 @@ def footprint_page(p):
 RETAIL = [('/wp-content/uploads/2026/12/partner-94.webp', 'Helicopter Work Aids'), ('/wp-content/uploads/2026/12/partner-95.webp', 'Aircraft Spruce & Specialty Co.'),
           ('/wp-content/uploads/2026/12/partner-66.webp', 'Boeing'), ('/wp-content/uploads/2026/12/partner-93.webp', 'Pooleys Flight Equipment'),
           ('/wp-content/uploads/2026/12/partner-96.webp', 'SkyGeek'), ('/wp-content/uploads/2026/12/partner-sju.webp', 'SJU Pilot Store'),
-          ('/wp-content/uploads/2026/12/partner-92.webp', 'Stahlwille'), ('/wp-content/uploads/2026/12/partner-apa.webp', 'Aero Parts Africa')]
+          ('/wp-content/uploads/2026/12/partner-pji.webp', 'Pilot John International'), ('/wp-content/uploads/2026/12/partner-92.webp', 'Stahlwille'), ('/wp-content/uploads/2026/12/partner-apa.webp', 'Aero Parts Africa')]
 
 def retail_logos():
     li = ''.join(f'<li>{img_tag(src, n + " logo", 500, 200, sizes="240px")}</li>' for src, n in RETAIL)
@@ -684,6 +684,13 @@ def legal_page(p):
     html_text = legal_html(p["html"])
     if p['path'] == '/terms-and-conditions/':   # TheCanKey ApS is Danish (confirmed by Ellie, 2 Dec 2026)
         html_text = html_text.replace('laws of Spain', 'laws of Denmark').replace('courts of Spain', 'courts of Denmark')
+        # 3 Dec 2026, asked for by Torben: training use allowed, and customer references in marketing (wording pending his approval and a legal check)
+        a = 'except for content specifically made available for redistribution.</li>\n</ul>'
+        assert a in html_text
+        html_text = html_text.replace(a, a + '\n<p><strong>Training use.</strong> You may use our articles, guides and other information for internal training and education, provided TheCanKey is credited as the source and the material is not changed or sold. Any other use needs our written agreement. Contact <a href="mailto:tj@thecankey.com">tj@thecankey.com</a>.</p>', 1)
+        b = 'include VAT where applicable.</p>'
+        assert b in html_text
+        html_text = html_text.replace(b, b + '\n<p><strong>Customer references.</strong> We may mention your company name, and logo-printed products we have made for you, as a reference in our marketing, for example on our website and social media. If you prefer not to be mentioned, tell us at <a href="mailto:tj@thecankey.com">tj@thecankey.com</a> and we will not do so, or will remove the mention.</p>', 1)
     body = sec4(f'<div class="main body legal">{html_text}</div>')
     return shell(p, hero + body, [webpage_ld(p)])
 

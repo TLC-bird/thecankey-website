@@ -97,3 +97,8 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Three article videos restored (Metal you don't want, New Product Launch, Aircraft maintenance doesn't happen in perfect conditions). They play from the files on www.thecankey.com, so those files must stay online after the move, or be copied across.
 - Become a distributor page: "retailers" and "retail network" in the old text now read "distributors" and "distributor network".
 - "Introducing the FunnelCap for bottles" has no photo of its own; its card shows the FunnelCap bottle product photo.
+
+## 3 December 2026: Torben's website updates
+- Boeing Distribution: card now reads "United States and Netherlands" and shows under both the Americas and Europe filters.
+- Pilot John International added as a distributor (United States), with logo and shop link https://pilotjohn.com/part-search?q=thecankey.
+- Terms and conditions: two new paragraphs, "Training use" (section 3) and "Customer references" (section 6). Wording drafted for Torben to approve; a legal check under Danish law is recommended, and the privacy policy needs a matching line.

@@ -1110,3 +1110,6 @@ img.cv{object-fit:cover!important}
 @media(min-width:768px) and (max-width:1099px){.quotes>li:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}}
 /* three article cards (latest articles) sit three in a line from tablet width up, never two and one */
 @media(min-width:700px){.acards:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* nine distributors: three rows of three, never a lone logo or card */
+.logo-dark:has(>li:nth-child(9):last-child),.buy2 .logo-dark:has(>li:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){.dcards:has(>li:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
