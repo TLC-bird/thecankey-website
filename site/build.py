@@ -760,12 +760,17 @@ def logos_v4(keys):
     logos = ''.join(f'<li><img src="{asset(f"assets/img/clients/{k}.webp")}" alt="{esc(CLIENT_NAMES[k])}" style="height:{round(LOGO_H[k]*1.05)}px" loading="lazy" decoding="async"></li>' for k in keys)
     return f'''<div class="g12 logos-in"><p class="label">Trusted by<b>520+ clients in 60+ countries</b></p><ul class="logo-grid main">{logos}</ul></div>'''
 
+LAB_H2 = 'No debris found in oil'
+LAB_TILE = 'Weight added from handling the oil can'
+LAB_NOTE = '<p class="table-note">The weight added is from general handling of the oil can during the test. For a 1.2 kg can of oil, 0.00023% is about 2.76 mg.</p>'
+
 def v4_results(s, label):
     cls = ['t-red', '']
-    tiles = ''.join(f'<li class="{cls[i % 2]}"><span>{esc(w)}<br>{esc(l[:1].upper() + l[1:])}</span><b>{esc(n)}<small>wt</small></b></li>' for i, (n, l, w) in enumerate(s['items']))
+    # 3 Dec 2026, Torben: the result to lead with is "No debris found in oil"; the weight is from handling the can (his wording and his 2.76 mg figure)
+    tiles = ''.join(f'<li class="{cls[i % 2]}"><span>{esc(w)}<br>{LAB_TILE}</span><b>{esc(n)}<small>wt</small></b></li>' for i, (n, l, w) in enumerate(s['items']))
     return f'''<div class="g12"><p class="label">{label}</p>
-<div class="main"><div class="statement">{fix_links(s["html"]).replace("<p>", "<p>", 1)}</div>
-<ul class="tiles two" aria-label="Lab results">{tiles}</ul></div></div>'''
+<div class="main"><h2>{LAB_H2}</h2><div class="statement">{fix_links(s["html"]).replace("<p>", "<p>", 1)}</div>
+<ul class="tiles two" aria-label="Lab results">{tiles}</ul>{LAB_NOTE}</div></div>'''
 
 def v4_table(s, label):
     head = ''.join(f'<th scope="col">{esc(h)}</th>' for h in s['head'])
