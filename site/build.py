@@ -988,6 +988,7 @@ def write(path, html_text):
     # videos in three articles: the capture kept the empty tag only; the files are on the live site (checked 2 December 2026)
     if path in ARTICLE_VIDEO:
         html_text = html_text.replace('<video></video>', f'<video controls preload="metadata" playsinline src="{ARTICLE_VIDEO[path]}"></video>')
+    if path == '/fod-guide/' and '<pre' not in html_text: html_text = re.sub(r'\n[ \t]+', '\n', html_text)   # the long guide stays under the 100 KB page limit
     # links to other sites always open in a new tab, so a visitor (or a site saved to the phone's home screen) never loses the page
     def _ext(m):
         t = m.group(0)
