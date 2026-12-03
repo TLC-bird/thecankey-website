@@ -323,7 +323,7 @@ def header(current=None):
 <ul>
 <li><details class="mega"><summary>Products {ICON['chev']}</summary>{mega_panel('products')}</details></li>
 <li><details class="mega"><summary>Where to buy {ICON['chev']}</summary>{mega_panel('buy')}</details></li>
-<li><details class="mega"><summary>Resources {ICON['chev']}</summary>{mega_panel('resources')}</details></li>
+<li><details class="mega"><summary>Articles and guides {ICON['chev']}</summary>{mega_panel('resources')}</details></li>
 <li><details class="mega"><summary>About {ICON['chev']}</summary>{mega_panel('about')}</details></li>
 </ul>
 <div class="mobile-cta"><a class="btn btn-primary" href="{link('/contact-us/')}">Contact us</a></div>
@@ -358,7 +358,7 @@ def footer():
 <div class="f-social">{social}</div></div>
 {col('Products', products)}
 {col('Company', company)}
-{col('Resources', [(t, u) for t, u in NAV['resources']] + [('YouTube channel', 'https://www.youtube.com/@TheCanKeyFOD')])}
+{col('Articles and guides', [(t, u) for t, u in NAV['resources']] + [('YouTube channel', 'https://www.youtube.com/@TheCanKeyFOD')])}
 </div>
 <div class="f-bottom"><span>&copy; {datetime.now().year} TheCanKey ApS</span>
 <div class="legal"><a href="{link('/privacy-policy/')}">Privacy policy</a><a href="{link('/terms-and-conditions/')}">Terms and conditions</a><a href="{link('/cookie-policy/')}">Cookie policy</a><button type="button" class="js-only" data-cc="show-preferencesModal">Cookie settings</button></div>

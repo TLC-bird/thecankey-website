@@ -102,3 +102,4 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Boeing Distribution: card now reads "United States and Netherlands" and shows under both the Americas and Europe filters.
 - Pilot John International added as a distributor (United States), with logo and shop link https://pilotjohn.com/part-search?q=thecankey.
 - Terms and conditions: two new paragraphs, "Training use" (section 3) and "Customer references" (section 6). Wording drafted for Torben to approve; a legal check under Danish law is recommended, and the privacy policy needs a matching line.
+- Articles visibility (Torben asked for an Articles button in the menu): "Resources" renamed to "Articles and guides" in the menu and footer, and a "Latest articles" row added to the homepage. No fifth menu item.

@@ -459,7 +459,11 @@ def home_e(p):
     faqs = sec4(f'<div class="main">{accordion(fq, "hf")}<a class="more" href="{link("/faq/")}"><span>See all questions</span>{ICON["arrow"]}</a></div>', label='Common questions', h2='Before you order', sid='s-faq')
     band = (f'<section class="band"><div class="wrap"><div class="band-in"><h2>Ready to make every oil service FOD free?</h2>'
             f'<div class="actions">{btn4("Shop all products", "/products/")}{btn4("Ask Torben for a quote", "/contact-us/", "light", False)}</div></div></div></section>')
-    return home_shell(p, hero + logo_strip() + prods + ben + compare + case + band + logo + buy + tor + say + faqs + catalogue_end(), {**n, 'faq': fq}, dark=False).replace('<section class="hero"', '<section class="hero hero-in"', 1)
+    # 3 Dec 2026: Torben wants the articles easier to find; the three latest sit on the homepage (same block as the knowledge hub)
+    arts = sec4(f'<div class="full"><ul class="rcards acards">{"".join(article_card(PAGES[a]) for a in LIVE_ARTICLES[:3])}</ul></div>'
+                f'<div class="main"><div class="actions">{btn4(f"All {len(LIVE_ARTICLES)} articles", "/articles/")}</div></div>',
+                label='Articles', h2='Latest articles', sid='s-arts')
+    return home_shell(p, hero + logo_strip() + prods + ben + compare + case + band + logo + buy + tor + say + arts + faqs + catalogue_end(), {**n, 'faq': fq}, dark=False).replace('<section class="hero"', '<section class="hero hero-in"', 1)
 
 # ---------------------------------------------------------------- Why choose TheCanKey: Torben's benefits page, now a page under About (was a blog post)
 WHY_PATH = '/why-choose-thecankey/'

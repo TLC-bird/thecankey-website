@@ -1113,3 +1113,6 @@ img.cv{object-fit:cover!important}
 /* nine distributors: three rows of three, never a lone logo or card */
 .logo-dark:has(>li:nth-child(9):last-child),.buy2 .logo-dark:has(>li:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:700px){.dcards:has(>li:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* menu labels never wrap; between 1024 and 1240 the gaps tighten instead */
+@media(min-width:1024px){.site-header nav summary,.site-header nav>ul>li>a{white-space:nowrap}}
+@media(min-width:1024px) and (max-width:1239px){.site-header nav summary,.site-header nav>ul>li>a{padding-inline:8px;font-size:.9375rem}.site-header nav>ul{gap:0}.site-header .header-actions{gap:4px}.site-header .logo img{height:44px}}
