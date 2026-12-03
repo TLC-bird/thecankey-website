@@ -30,9 +30,14 @@
   groups.forEach(d => {
     d.addEventListener('toggle', () => { if (d.open) closeAll(d); });
     let timer;
+    let hoverAt = 0;
     d.addEventListener('mouseenter', () => {
       if (!desktop.matches || !canHover.matches) return;
-      clearTimeout(timer); d.open = true;
+      clearTimeout(timer); if (!d.open) { d.open = true; hoverAt = Date.now(); }
+    });
+    /* a click straight after hovering would close the menu the hover just opened: keep it open */
+    d.querySelector('summary').addEventListener('click', e => {
+      if (d.open && hoverAt && Date.now() - hoverAt < 1000) { e.preventDefault(); hoverAt = 0; }
     });
     d.addEventListener('mouseleave', () => {
       if (!desktop.matches || !canHover.matches) return;

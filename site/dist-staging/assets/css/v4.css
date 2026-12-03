@@ -1116,3 +1116,22 @@ img.cv{object-fit:cover!important}
 /* menu labels never wrap; between 1024 and 1240 the gaps tighten instead */
 @media(min-width:1024px){.site-header nav summary,.site-header nav>ul>li>a{white-space:nowrap}}
 @media(min-width:1024px) and (max-width:1239px){.site-header nav summary,.site-header nav>ul>li>a{padding-inline:8px;font-size:.9375rem}.site-header nav>ul{gap:0}.site-header .header-actions{gap:4px}.site-header .logo img{height:44px}}
+/* ------------------------------------------------ ui-craft-standard check, 3 December
+   menu rows are full tap height */
+.mega-col li a{min-height:44px}
+.mega-col .mega-title a{display:inline-flex;align-items:center;min-height:44px}
+.mega-col .mega-title{margin-block:-10px}
+/* image boxes are never empty while a photo loads */
+.a-hero img,.phero img,.hero-img img,.tor-img img,.a-prod img,.gal-main img,.prose4 img{background-color:var(--surface-soft)}
+/* prices line up */
+.bb-price,.price,[class*="price"]{font-variant-numeric:tabular-nums}
+/* questions open smoothly where the browser can do it (Chrome and Edge today); everywhere else they simply open */
+@supports (interpolate-size:allow-keywords){
+  @media(prefers-reduced-motion:no-preference){
+    :root{interpolate-size:allow-keywords}
+    main details::details-content{block-size:0;overflow:hidden;transition:block-size var(--dur-panel,320ms) var(--ease-out),content-visibility var(--dur-panel,320ms) allow-discrete}
+    main details[open]::details-content{block-size:auto}
+  }
+}
+/* page-to-page fade where supported */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

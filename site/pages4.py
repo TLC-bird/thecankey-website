@@ -574,7 +574,7 @@ def footprint_page(p):
     sec_text = txt[txt.find('Trusted Across Every Sector'):txt.find('Your Brand. One Standard.')]
     lines = [l.strip() for l in sec_text.split('\n') if l.strip()]
     head, lead_s, pairs = lines[0], lines[1], lines[2:]
-    cells = ''.join(f'<li><h3>{esc(pairs[i])}</h3><p>{esc(pairs[i + 1])}</p></li>' for i in range(0, len(pairs) - 1, 2))
+    cells = ''.join(f'<li><h3>{esc(sc(pairs[i]))}</h3><p>{esc(pairs[i + 1])}</p></li>' for i in range(0, len(pairs) - 1, 2))
     sect = sec4(f'<div class="main"><p class="statement-sm">{esc(lead_s)}</p></div><div class="full"><ul class="feats three">{cells}</ul></div>', h2=esc(sc(head)), sid='s-sect')
     # brand block and photo gallery
     b0 = txt.find('Your Brand. One Standard.')
