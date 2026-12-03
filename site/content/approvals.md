@@ -103,3 +103,4 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Pilot John International added as a distributor (United States), with logo and shop link https://pilotjohn.com/part-search?q=thecankey.
 - Terms and conditions: two new paragraphs, "Training use" (section 3) and "Customer references" (section 6). Wording drafted for Torben to approve; a legal check under Danish law is recommended, and the privacy policy needs a matching line.
 - Articles visibility (Torben asked for an Articles button in the menu): "Resources" renamed to "Articles and guides" in the menu and footer, and a "Latest articles" row added to the homepage. No fifth menu item.
+- Oil can photo (Torben, 3 Dec): the home-labeled can photo is replaced by his Eastman Turbo Oil 2380 photo in the menu, the product cards, the article side card and the gallery of the five TheCanKey product pages. The shop (WooCommerce) still has the old photo until it is changed there.
