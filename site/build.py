@@ -995,6 +995,8 @@ def write(path, html_text):
         if 'target=' in t or re.search(r'href="https?://(www\.)?thecankey\.com/(?!wp-content/)', t): return t
         return t[:-1] + (' rel="noopener" target="_blank">' if 'rel=' not in t else ' target="_blank">')
     html_text = re.sub(r'<a\b[^>]*href="https?://[^"]+"[^>]*>', _ext, html_text)
+    # an internal page link without its closing slash would be redirected: give it the slash
+    html_text = re.sub(r'href="(/[^"#?.]*[^"#?./])(["#?])', lambda m: f'href="{m.group(1)}/{m.group(2)}' if m.group(1) + '/' in PAGES else m.group(0), html_text)
     # leftovers from the old site's editor: empty headings and their empty contents-list entries, and a dead newsletter form
     html_text = re.sub(r'<h([2-6])[^>]*>(?:\s|&nbsp;|<br\s*/?>|</?(?:strong|em|b|span)[^>]*>)*</h\1>', '', html_text)
     html_text = re.sub(r'<li><a href="#[^"]*"></a></li>', '', html_text)
@@ -1134,15 +1136,28 @@ def write_site_files(todo):
     """sitemap.xml (live pages only), robots.txt, _headers (security, caching, staging noindex), _redirects (one hop), llms.txt."""
     today = datetime.now().strftime('%Y-%m-%d')
     urls = ['/' if p in HOME_OPTIONS else p for p in todo if p not in ('/404.html', '/search/') and p not in DRAFTS and (p not in HOME_OPTIONS or p == HOME)]
-    lm = lambda u: max((PAGES[u].get('modified') or ''), PAGES[u]['date'])[:10] if (PAGES.get(u) or {}).get('type') == 'post' else today
+    import hashlib
+    lm_file = ROOT / 'content' / 'lastmod.json'
+    seen = json.load(open(lm_file)) if lm_file.exists() else {}
+    def lm(u):
+        f = (TMP / u.strip('/') / 'index.html') if u != '/' else TMP / 'index.html'
+        m = re.search(r'<main\b.*?</main>', f.read_text(encoding='utf-8'), flags=re.S)
+        h = hashlib.sha1((m.group(0) if m else '').encode()).hexdigest()[:16]
+        post = max((PAGES[u].get('modified') or ''), PAGES[u]['date'])[:10] if (PAGES.get(u) or {}).get('type') == 'post' else ''
+        old = seen.get(u)
+        if old and old[0] == h: return old[1]
+        d = post if (old is None and post) else today   # first run: an article keeps its own date
+        seen[u] = [h, d]
+        return d
     sm = ''.join(f'<url><loc>{canonical(u)}</loc><lastmod>{lm(u)}</lastmod></url>' for u in urls)
     (TMP / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sm + '</urlset>\n')
-    (TMP / 'robots.txt').write_text('User-agent: *\nDisallow: /cart/\nDisallow: /checkout/\nDisallow: /my-account/\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n'
+    if not STAGING and not PREVIEW: lm_file.write_text(json.dumps(seen, indent=1, sort_keys=True) + '\n')
+    (TMP / 'robots.txt').write_text('User-agent: *\nDisallow: /cart/\nDisallow: /checkout/\nDisallow: /my-account/\nDisallow: /*?add-to-cart=\nDisallow: /*?*add-to-cart=\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n'
                                    f'Sitemap: {SITE}/sitemap.xml\n')
     (TMP / '_headers').write_text(
         '/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n'
         '  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self)\n'
-        f'  Content-Security-Policy: {CSP}\n  Cache-Control: public, max-age=300\n\n'
+        f'  Content-Security-Policy: {CSP}\n\n'
         '/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n\n'
         '/assets/vendor/*\n  Cache-Control: public, max-age=31536000, immutable\n\n'
         '/assets/media/*\n  Cache-Control: public, max-age=2592000\n\n'
@@ -1157,6 +1172,8 @@ def write_site_files(todo):
     for a, b, why in red:
         while b in targets: b = targets[b]
         lines.append(f'{a} {b} 301')
+    lines += ['# Old paging, feeds and any other old category or tag address', '/feed/ /articles/ 301', '/comments/feed/ /articles/ 301',
+              '/articles/page/* /articles/ 301', '/category/* /articles/ 301', '/tag/* /articles/ 301']
     (TMP / '_redirects').write_text('\n'.join(lines) + '\n')
     (TMP / 'llms.txt').write_text(llms_txt(), encoding='utf-8')
     # og fallback image, 1200 x 630 JPG under 300 KB

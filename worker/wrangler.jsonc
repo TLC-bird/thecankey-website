@@ -1,0 +1,20 @@
+{
+  // Production front door for www.thecankey.com: static site plus pass-through to WordPress for the shop.
+  // Staging (thecankey.designbyellie.me) stays on the Pages project and does not use this file.
+  // Kept in this folder, not the repo root, so the Pages project never reads it.
+  "name": "thecankey-front",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../site/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "vars": { "MODE": "preview" },
+  "workers_dev": false,
+  "preview_urls": false
+  // The route is added by hand at cutover (see CUTOVER.md):
+  // "routes": [{ "pattern": "www.thecankey.com/*", "zone_name": "thecankey.com" }]
+}
