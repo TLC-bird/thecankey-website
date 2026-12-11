@@ -109,3 +109,8 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 ## 3 December 2026: check against the updated ui-craft-standard
 - Menu rows 44px; menu no longer closes when clicked right after hovering; external links open in a new tab everywhere (the footer YouTube link did not); image boxes have a placeholder colour while loading; prices use even-width figures; FAQ answers slide open where the browser supports it; page-to-page fade where supported; home-screen name set to "TheCanKey".
 - Left as agreed: existing article headlines and their subheadings keep Torben's capitalisation.
+
+## 11 December 2026: before going live
+- "Shop" removed from the menu; the old shop page address now leads to All products, which shows every product with prices and add to cart.
+- Contact form: sends through Resend (Torben's own account) from website@thecankey.com to tj@thecankey.com.
+- Privacy policy: new draft in drafts/privacy-policy-draft.md for Torben to approve. The page still shows the old WordPress text until he does.

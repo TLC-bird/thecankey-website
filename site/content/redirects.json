@@ -321,7 +321,7 @@
  ],
  [
   "/shop/",
-  "/products/shop/",
+  "/products/",
   "keep 301"
  ],
  [
@@ -368,5 +368,10 @@
   "/why-fod-shortens-turbine-engine-bearing-life-2/",
   "/why-fod-shortens-turbine-engine-bearing-life/",
   "merge (301): kept the address with 7 clicks and 42 visits (0 and 13 for the copy); Torben's fuller 2025 text now sits at that address"
+ ],
+ [
+  "/products/shop/",
+  "/products/",
+  "keep 301"
  ]
 ]

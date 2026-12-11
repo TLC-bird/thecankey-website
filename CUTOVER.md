@@ -8,7 +8,7 @@ One small Worker (`worker/index.js`) sits in front of www.thecankey.com.
 
 - Every page of the new site is served from `site/dist`.
 - The shop is passed to WordPress untouched, on the same addresses as today:
-  `/cart/`, `/checkout/`, `/my-account/`, `/products/shop/`, `/wp-admin/`, `/wp-login.php`, `/wp-content/`,
+  `/cart/`, `/checkout/`, `/my-account/`, `/wp-admin/`, `/wp-login.php`, `/wp-content/`,
   `/wp-includes/`, `/wp-json/`, `/xmlrpc.php`, `/wp-cron.php`, every form post, and the shop's background calls
   (`/?wc-ajax=...`, `/?wc-api=...`, `/?rest_route=...`).
 - Nothing changes inside WordPress or WooCommerce. No address of the ordering path changes.
@@ -29,6 +29,27 @@ One small Worker (`worker/index.js`) sits in front of www.thecankey.com.
 
 DNS records cannot be listed from outside. Export the full zone at Domeneshop and compare it line by line
 with what Cloudflare imports (look for DKIM and any record not in the table above).
+
+## Timetable for a Monday 14 December launch
+
+| When | What |
+|---|---|
+| Friday 11 | Steps 1 to 3: backup, add the domain to Cloudflare (DNS only), switch off DNSSEC at Domeneshop |
+| Saturday 12, 24 hours later | Step 4: change the nameservers. Test email |
+| Sunday 13 | Steps 5 to 7: settings, proxy on, test order, deploy the Worker in preview mode, test the new site |
+| Monday 14 | Step 8: `MODE` to `live`. Launch day list |
+
+DNSSEC is the item that cannot be hurried. If it is switched off later than Friday, everything moves a day.
+
+## Contact form (Resend, Torben's own account)
+
+1. Resend: create the account, add the domain thecankey.com, add the DNS records it shows in Cloudflare,
+   wait until the domain shows as verified. Create an API key.
+2. Cloudflare, Turnstile: add a widget for www.thecankey.com. Put the site key in `site/content/keys.json`
+   (it is public) and rebuild. Without a site key the form works with the hidden robot field only.
+3. In the `worker` folder: `npx wrangler secret put RESEND_API_KEY` and `npx wrangler secret put TURNSTILE_SECRET`.
+4. The message goes from `website@thecankey.com` to `tj@thecankey.com` (change in `worker/wrangler.jsonc`).
+   A reply goes to the visitor. A ticked newsletter box shows as a line in the email until Mailchimp is connected.
 
 ## Steps
 

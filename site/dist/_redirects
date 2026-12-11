@@ -63,7 +63,7 @@
 /files/gallery/52/600/600 /products/ 301
 /files/manager/documents/4658funnelcap_brochure_2017.pdf /product-category/funnel-cap/ 301
 /nato /nato-stock-number-fod-free-turbine-oil-can-opener/ 301
-/shop/ /products/shop/ 301
+/shop/ /products/ 301
 /product-category/fod-bag/ /product/fod-bag/ 301
 /home/material-quality/ /material-quality/ 301
 /fod-blog/ /articles/ 301
@@ -73,9 +73,11 @@
 /nato-stock-number-fod-free-turbine-oil-can-opener-2/ /nato-stock-number-fod-free-turbine-oil-can-opener/ 301
 /get-your-own-customized-turbine-oil-can-openers/ /get-your-own-customized-turbine-oil-can-openers-2/ 301
 /why-fod-shortens-turbine-engine-bearing-life-2/ /why-fod-shortens-turbine-engine-bearing-life/ 301
+/products/shop/ /products/ 301
 # Old paging, feeds and any other old category or tag address
 /feed/ /articles/ 301
 /comments/feed/ /articles/ 301
+/products/shop/* /products/ 301
 /articles/page/* /articles/ 301
 /category/* /articles/ 301
 /tag/* /articles/ 301

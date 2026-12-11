@@ -1135,3 +1135,6 @@ img.cv{object-fit:cover!important}
 }
 /* page-to-page fade where supported */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* contact form result, written into the page by the server */
+.form-note[data-state]{color:var(--text);font-weight:600;scroll-margin-top:120px}

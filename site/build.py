@@ -348,7 +348,7 @@ def crumbs_ld(items):
 
 def footer():
     col = lambda title, items: f'<div class="f-col"><h2>{title}</h2><ul>' + ''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in items) + '</ul></div>'
-    products = [(c['title'], c['url']) for c in NAV['products']] + [('All products', '/products/'), ('Shop', '/products/shop/')]
+    products = [(c['title'], c['url']) for c in NAV['products']] + [('All products', '/products/')]
     company = [('About us', '/about-us/'), ('Material quality', '/material-quality/'), ('Global footprint', '/global-footprint/'), ('Find a distributor', '/local-dealer/'), ('Become a distributor', '/retailer/'), ('Delivery and returns', '/delivery-and-returns/'), ('Contact us', '/contact-us/')]
     social = ''.join(f'<a href="{u}" aria-label="TheCanKey on {n}" rel="noopener" target="_blank">{ICON[n]}</a>' for n, u in NAV['social'])
     return f'''<footer class="site-footer"><div class="wrap">
@@ -570,7 +570,7 @@ def sec_docs(s):
 
 def sec_contact(s):
     note = '<p class="form-note" role="status" aria-live="polite"></p>'
-    form = f'''<form class="form" method="post" action="/api/contact" data-preview="{'1' if PREVIEW else '0'}">
+    form = f'''<form class="form" id="contact-form" method="post" action="/api/contact" data-preview="{'1' if (PREVIEW or STAGING) else '0'}">
 <div class="two"><label>First name<input name="first_name" autocomplete="given-name" required></label>
 <label>Last name<input name="last_name" autocomplete="family-name" required></label></div>
 <div class="two"><label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -581,7 +581,7 @@ def sec_contact(s):
 <label><span class="lbl">If other, where? <span class="opt">optional</span></span><input name="source_other" autocomplete="off"></label>
 <label class="check"><input type="checkbox" name="newsletter" value="yes"> Sign me up for the newsletter</label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<button class="btn btn-primary" type="submit">Send message</button>{note}
+{TURNSTILE_WIDGET}<button class="btn btn-primary" type="submit">Send message</button>{note}
 </form>'''
     details = f'''<aside class="contact-card">
 <h2>Talk to Torben</h2>
@@ -1089,10 +1089,16 @@ def main():
 
 HOME = '/?e'   # Ellie chose option E (2 Dec); A to D are no longer built
 
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; "
+# Turnstile (spam check on the contact form): the public site key goes in content/keys.json; empty means no widget
+KEYS = json.load(open(ROOT / 'content' / 'keys.json'))
+TS = KEYS.get('turnstile_sitekey', '')
+_TS = ' https://challenges.cloudflare.com' if TS else ''
+TURNSTILE_WIDGET = (f'<div class="cf-turnstile" data-sitekey="{TS}"></div>'
+                    '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>') if TS else ''
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com" + _TS + "; "
        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
        "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; "
-       "font-src 'self'; media-src 'self' https://www.thecankey.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+       "font-src 'self'; media-src 'self' https://www.thecankey.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com" + _TS + "; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 def llms_txt():
     """llms.txt, built from the same data as the pages, so it never lists a merged, draft or renamed page.
@@ -1173,7 +1179,7 @@ def write_site_files(todo):
         while b in targets: b = targets[b]
         lines.append(f'{a} {b} 301')
     lines += ['# Old paging, feeds and any other old category or tag address', '/feed/ /articles/ 301', '/comments/feed/ /articles/ 301',
-              '/articles/page/* /articles/ 301', '/category/* /articles/ 301', '/tag/* /articles/ 301']
+              '/products/shop/* /products/ 301', '/articles/page/* /articles/ 301', '/category/* /articles/ 301', '/tag/* /articles/ 301']
     (TMP / '_redirects').write_text('\n'.join(lines) + '\n')
     (TMP / 'llms.txt').write_text(llms_txt(), encoding='utf-8')
     # og fallback image, 1200 x 630 JPG under 300 KB

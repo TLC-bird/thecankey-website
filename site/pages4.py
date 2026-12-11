@@ -5,7 +5,7 @@
 # ---------------------------------------------------------------- shared
 LINK_MAP = {
     '/product/new-fod-bag-available-from-thecankey/': '/product/fod-bag/',   # broken link in the guide (an article slug under /product/)
-    '/new-home/': '/', '/comparison-table/': '/products/', '/shop/': '/products/shop/',
+    '/new-home/': '/', '/comparison-table/': '/products/', '/shop/': '/products/', '/products/shop/': '/products/',
     # old addresses inside article text, sent straight to the live page (one hop)
     '/home/material-quality/': '/material-quality/', '/blog/': '/articles/', '/news/': '/articles/', '/fod-blog/': '/articles/',
     '/product/funnelcap/': '/product-category/funnel-cap/', '/product/thecankey-printed-1-color-x-50-special-offer/': '/product/thecankey-printed-1-color/',
@@ -15,7 +15,7 @@ LINK_MAP = {
 def tidy(html_text):
     """Signed-off markup to clean v4 markup: own-domain links made relative (one hop, final URL), buttons inside links turned into buttons."""
     s = re.sub(r'https?://(?:www\.)?thecankey\.com(/[^"\s]*)', r'\1', html_text)
-    s = re.sub(r'href="mailto:thecankey(?:%20| )shop"', 'href="/products/shop/"', s)
+    s = re.sub(r'href="mailto:thecankey(?:%20| )shop"', 'href="/products/"', s)
     s = re.sub('[\u26a0\u2757\U0001F300-\U0001FAFF]\ufe0f?\\s*', '', s)  # style guide: no emojis
     s = re.sub(r'href="(/[^"#?]*)', lambda m: 'href="' + LINK_MAP.get(m.group(1), m.group(1)), s)
     s = re.sub(r'<a ([^>]*)>\s*<button>(?:<i></i>)?\s*([^<]*?)\s*</button>\s*</a>',
@@ -443,7 +443,7 @@ def category_page(p):
 def products_page(p):
     soup = BeautifulSoup(p['html'], 'html.parser')
     lead = text_of(soup.find('h3'))
-    hero = top4(crumbs_for(p), p['h1'], esc(lead), f'<div class="actions">{btn4("Shop all products", "/products/shop/")}</div>')
+    hero = top4(crumbs_for(p), p['h1'], esc(lead), f'<div class="actions">{btn4("Shop all products", "/products/")}</div>')
     cats = sec4(f'<div class="full">{cat_cards()}</div>', soft=True, h2='Product categories', sid='s-cats')
     # sector counts, as on the live page (the counters animate from 0, so the numbers come from the page source)
     sectors = [('94', 'Maintenance Firms', '2024/10/6.png'), ('49', 'Airlines', '2024/10/3.png'), ('38', 'Helicopter Operators', '2024/10/4.png'),

@@ -9,7 +9,7 @@
 
 // Addresses that belong to WordPress and WooCommerce.
 export const WP_PREFIXES = [
-  '/cart', '/checkout', '/my-account', '/products/shop',
+  '/cart', '/checkout', '/my-account',
   '/wp-admin', '/wp-content', '/wp-includes', '/wp-json',
   '/.well-known/acme-challenge', '/.well-known/apple-developer-merchantid-domain-association',
 ];
@@ -64,15 +64,23 @@ export default {
       return Response.redirect(`${url.origin}/search/?q=${encodeURIComponent(url.searchParams.get('s'))}`, 301);
     }
 
-    if (url.pathname === '/api/contact') {
-      // The contact form handler is not built yet (waiting for the choice of mail service).
-      return new Response('The contact form is not connected yet. Please email tj@thecankey.com.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-    }
+    if (url.pathname === '/api/contact') return contact(request, env, url);
 
     let res = await env.ASSETS.fetch(request);
     // an address typed without its closing slash moves for good (301), so old links pass their value on
     if (res.status === 307 && res.headers.get('Location')) {
       res = new Response(null, { status: 301, headers: { 'Location': res.headers.get('Location') } });
+    }
+    // back from the contact form: the result is written into the page, so it shows without JavaScript too
+    if (url.pathname === '/contact-us/' && url.searchParams.has('sent')) {
+      const ok = url.searchParams.get('sent') === '1';
+      const text = ok ? 'Thank you. Your message has been sent and we will reply by email.'
+                      : 'Sorry, your message could not be sent. Please email tj@thecankey.com.';
+      const out = new HTMLRewriter().on('p.form-note', { element(e) { e.setInnerContent(text); e.setAttribute('data-state', ok ? 'ok' : 'error'); } }).transform(res);
+      const r = new Response(out.body, out);
+      r.headers.set('Cache-Control', 'private, no-store');
+      r.headers.set('X-Robots-Tag', 'noindex');
+      return r;
     }
     if (mode === 'preview') {                                       // a preview is never stored by a shared cache
       const r = new Response(res.body, res);
@@ -82,3 +90,41 @@ export default {
     return res;
   },
 };
+
+// ---------------------------------------------------------------- contact form
+// Secrets (set in Cloudflare, never in the repo): RESEND_API_KEY, TURNSTILE_SECRET (optional).
+// Vars: CONTACT_TO, CONTACT_FROM.
+const clean = (v, max) => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+
+async function contact(request, env, url) {
+  const back = (ok) => new Response(null, { status: 303, headers: { 'Location': `/contact-us/?sent=${ok ? 1 : 0}#contact-form`, 'Cache-Control': 'no-store' } });
+  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { 'Allow': 'POST' } });
+  let f;
+  try { f = await request.formData(); } catch { return back(false); }
+  if (clean(f.get('website'), 10)) return back(true);              // the hidden field was filled in: a robot, tell it nothing
+
+  const first = clean(f.get('first_name'), 80), last = clean(f.get('last_name'), 80), email = clean(f.get('email'), 200);
+  const message = String(f.get('message') || '').trim().slice(0, 5000);
+  if (!first || !last || !message || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) return back(false);
+
+  if (env.TURNSTILE_SECRET) {
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(f.get('cf-turnstile-response') || ''), remoteip: request.headers.get('CF-Connecting-IP') || '' });
+    const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    if (!(await check.json()).success) return back(false);
+  }
+  if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) return back(false);
+
+  const source = [clean(f.get('source'), 60), clean(f.get('source_other'), 120)].filter(Boolean).join(': ');
+  const lines = [
+    `Name: ${first} ${last}`, `Email: ${email}`,
+    `Phone: ${clean(f.get('phone'), 40) || '-'}`, `Company: ${clean(f.get('company'), 120) || '-'}`,
+    `Heard about us: ${source || '-'}`, `Newsletter: ${f.get('newsletter') === 'yes' ? 'yes, please add' : 'no'}`,
+    '', message,
+  ];
+  const send = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: env.CONTACT_FROM, to: [env.CONTACT_TO], reply_to: email, subject: `Website message from ${first} ${last}`, text: lines.join('\n') }),
+  });
+  return back(send.ok);
+}
