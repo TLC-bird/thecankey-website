@@ -19,3 +19,8 @@ ftp.thecankey.com.                3600  IN CNAME thecankey.com.
 mail.thecankey.com.               3600  IN CNAME thecankey.com.
 webmail.thecankey.com.            3600  IN A     35.214.219.254
 www.thecankey.com.                3600  IN CNAME thecankey.com.
+
+; 14 Dec 2026, 19:50 CET: thecankey.com added to Cloudflare (Hello@designbyellie.me account, Free plan).
+; All 14 records imported and checked against the list above. All set to DNS only.
+; Cloudflare nameservers for this domain: chin.ns.cloudflare.com and hal.ns.cloudflare.com
+; Not changed yet at Domeneshop. DNSSEC must be off there for 24 hours first.
