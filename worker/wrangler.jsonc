@@ -8,7 +8,7 @@
   "assets": {
     "directory": "../site/dist",
     "binding": "ASSETS",
-    "run_worker_first": true,
+    "run_worker_first": ["/*", "!/assets/*"],   // images, CSS, fonts and scripts skip the Worker, so they do not count as requests
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
