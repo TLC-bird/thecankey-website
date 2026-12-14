@@ -1,0 +1,21 @@
+; Zone file for thecankey.com, read from the Domeneshop account on 14 Dec 2026, 18:16 CET.
+; Registrar and DNS: Domeneshop AS. Domain moved there 22-04-2019, paid until 09-02-2028. Transfer lock on. DNSSEC on.
+; Active service at Domeneshop: DNS only (no web hosting, no email there).
+; The signature records (RRSIG, NSEC, DNSKEY) are Domeneshop's own and are not copied.
+thecankey.com.                    3600  IN TXT   "v=spf1 include:_spf.google.com ~all"
+thecankey.com.                    3600  IN TXT   "linkedin-site-verification=79a91c12-7be2-4dc3-a850-1be6a856ab16"
+thecankey.com.                    3600  IN TXT   "google-site-verification=daJvYKuPghqUPaxKRsvfOHuuHgwztsTz1J6YpMzGyaM"
+thecankey.com.                    300   IN MX    1 smtp.google.com.
+thecankey.com.                    3600  IN A     85.92.70.192
+thecankey.com.                    86400 IN NS    ns1.hyp.net.
+thecankey.com.                    86400 IN NS    ns2.hyp.net.
+thecankey.com.                    86400 IN NS    ns3.hyp.net.
+_dmarc.thecankey.com.             3600  IN TXT   "v=DMARC1; p=none"
+k2._domainkey.thecankey.com.      3600  IN CNAME dkim2.mcsv.net.
+k3._domainkey.thecankey.com.      3600  IN CNAME dkim3.mcsv.net.
+_autodiscover._tcp.thecankey.com. 3600  IN SRV   0 0 443 cpanelemaildiscovery.cpanel.net.
+cpanel.thecankey.com.             3600  IN A     35.214.219.254
+ftp.thecankey.com.                3600  IN CNAME thecankey.com.
+mail.thecankey.com.               3600  IN CNAME thecankey.com.
+webmail.thecankey.com.            3600  IN A     35.214.219.254
+www.thecankey.com.                3600  IN CNAME thecankey.com.
