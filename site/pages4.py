@@ -679,18 +679,56 @@ def legal_html(html_text):
     s = re.sub(r'<p>\s*<strong>([^<]{2,90})</strong>\s*<br/?>', r'<h3>\1</h3><p>', s)
     return tidy(s)
 
+PRIVACY_HTML = '''
+<h2>Who we are</h2>
+<p>TheCanKey ApS, Pallasvej 99, 6960 Hvide Sande, Denmark. CVR 29509867, VAT No. DK29509867.<br>Email: <a href="mailto:tj@thecankey.com">tj@thecankey.com</a>. Phone: <a href="tel:+4550910101">+45 50 91 01 01</a>.</p>
+<p>TheCanKey ApS is the data controller for the personal data described here.</p>
+<h2>What we collect and why</h2>
+<h3>When you contact us</h3>
+<p>The contact form asks for your name and email address, and optionally your phone number, company and how you heard about us. We use this to answer your message.</p>
+<h3>When you order</h3>
+<p>To deliver your order and send your invoice we collect your name, company, delivery and billing address, email address, phone number and order details. Card payments are handled by our payment provider. We do not see or store your card number.</p>
+<h3>When you sign up for the newsletter</h3>
+<p>We store your email address to send you our articles and news. Every email has an unsubscribe link.</p>
+<h3>When you visit the website</h3>
+<p>If you accept analytics cookies, Google Analytics records which pages are visited, in what order and from which country. If you decline, no analytics cookies are set. You can change your choice at any time with the "Cookie settings" link in the footer.</p>
+<h3>Customer references</h3>
+<p>As described in our <a href="/terms-and-conditions/">terms and conditions</a>, we may name business customers as references. We do not publish the names of private persons without their consent.</p>
+<h2>Who receives your data</h2>
+<p>We share data only with the companies that help us run the website and deliver orders:</p>
+<ul>
+<li>Cloudflare (website hosting and security)</li>
+<li>WooCommerce and WooPayments, with Stripe (shop and payments)</li>
+<li>Google (website statistics, email)</li>
+<li>Mailchimp (newsletter)</li>
+<li>Resend (delivery of contact form messages)</li>
+<li>DHL and FedEx (delivery)</li>
+</ul>
+<p>Some of these companies are based in the United States. Where data leaves the EU, we rely on the safeguards these companies provide, such as the EU-US Data Privacy Framework or the EU standard contractual clauses.</p>
+<p>We do not sell personal data.</p>
+<h2>How long we keep it</h2>
+<p>We keep personal data only as long as we need it for the purpose it was collected for. Order and invoice data is kept for as long as Danish bookkeeping rules require. Newsletter addresses are kept until you unsubscribe.</p>
+<h2>Your rights</h2>
+<p>You can ask us for a copy of the personal data we hold about you, ask us to correct or delete it, object to how we use it, or withdraw a consent you have given. Write to <a href="mailto:tj@thecankey.com">tj@thecankey.com</a>.</p>
+<p>You can also complain to the Danish Data Protection Agency (Datatilsynet), <a href="https://www.datatilsynet.dk/">www.datatilsynet.dk</a>.</p>
+<h2>Changes</h2>
+<p>We update this page when something changes. Last updated: 15 December 2026.</p>
+'''
+
 def legal_page(p):
     hero = top4(crumbs_for(p), p['h1'], '', '')
     html_text = legal_html(p["html"])
     if p['path'] == '/terms-and-conditions/':   # TheCanKey ApS is Danish (confirmed by Ellie, 2 Dec 2026)
         html_text = html_text.replace('laws of Spain', 'laws of Denmark').replace('courts of Spain', 'courts of Denmark')
-        # 3 Dec 2026, asked for by Torben: training use allowed, and customer references in marketing (wording pending his approval and a legal check)
+        # 3 Dec 2026, asked for by Torben: training use allowed, and customer references in marketing (wording signed off by Ellie, 15 Dec 2026; a Danish legal check is still recommended)
         a = 'except for content specifically made available for redistribution.</li>\n</ul>'
         assert a in html_text
         html_text = html_text.replace(a, a + '\n<p><strong>Training use.</strong> You may use our articles, guides and other information for internal training and education, provided TheCanKey is credited as the source and the material is not changed or sold. Any other use needs our written agreement. Contact <a href="mailto:tj@thecankey.com">tj@thecankey.com</a>.</p>', 1)
         b = 'include VAT where applicable.</p>'
         assert b in html_text
         html_text = html_text.replace(b, b + '\n<p><strong>Customer references.</strong> We may mention your company name, and logo-printed products we have made for you, as a reference in our marketing, for example on our website and social media. If you prefer not to be mentioned, tell us at <a href="mailto:tj@thecankey.com">tj@thecankey.com</a> and we will not do so, or will remove the mention.</p>', 1)
+    if p['path'] == '/privacy-policy/':   # new text for the new site, signed off by Ellie on 15 Dec 2026 (replaces the WordPress boilerplate)
+        html_text = PRIVACY_HTML
     body = sec4(f'<div class="main body legal">{html_text}</div>')
     return shell(p, hero + body, [webpage_ld(p)])
 

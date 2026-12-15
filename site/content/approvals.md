@@ -114,3 +114,9 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - "Shop" removed from the menu; the old shop page address now leads to All products, which shows every product with prices and add to cart.
 - Contact form: sends through Resend (Torben's own account) from website@thecankey.com to tj@thecankey.com.
 - Privacy policy: new draft in drafts/privacy-policy-draft.md for Torben to approve. The page still shows the old WordPress text until he does.
+
+## 15 December 2026: signed off by Ellie
+- Terms: "Training use" and "Customer references" paragraphs. A Danish legal check is still recommended.
+- FAQ: the two answers under "FOD and oil servicing".
+- Privacy policy: new text is on the page. Two changes from the draft, because the storage periods were not known: the "How long we keep it" section says data is kept as long as needed and as long as Danish bookkeeping rules require, with no number of years; the sentence on data leaving the EU names the safeguards without claiming one per company. Torben can add exact periods later.
+- CVR 29509867 / VAT No. DK29509867: in the footer and the privacy policy.
