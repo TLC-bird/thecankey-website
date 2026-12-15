@@ -27,3 +27,7 @@ www.thecankey.com.                3600  IN CNAME thecankey.com.
 ; 14 Dec 2026, 19:46 CET: DNSSEC switched off at Domeneshop (nameservers unchanged, still ns1-3.hyp.net).
 ; The .com registry confirms: delegationSigned false, last changed 2026-12-14T18:46:55Z.
 ; Earliest nameserver change to Cloudflare: 15 Dec 2026, 19:46 CET, after checking that no DS record is returned any more.
+; 15 Dec 2026, 20:08 CET: nameservers changed at Domeneshop to chin.ns.cloudflare.com and hal.ns.cloudflare.com (DNSSEC stays off).
+; Registry confirms the two Cloudflare nameservers (last changed 2026-12-15T19:08:33Z).
+; Checked through Cloudflare's DNS: all 14 records answer with the same values as the saved zone above.
+; To go back: put ns1.hyp.net, ns2.hyp.net, ns3.hyp.net back on the Nameservers tab at Domeneshop.
