@@ -31,3 +31,10 @@ www.thecankey.com.                3600  IN CNAME thecankey.com.
 ; Registry confirms the two Cloudflare nameservers (last changed 2026-12-15T19:08:33Z).
 ; Checked through Cloudflare's DNS: all 14 records answer with the same values as the saved zone above.
 ; To go back: put ns1.hyp.net, ns2.hyp.net, ns3.hyp.net back on the Nameservers tab at Domeneshop.
+
+; 16 Dec 2026, about 11:06 CET: three records added in Cloudflare for Resend (contact form email), all DNS only.
+; Resend account: team "thecankey", owner ellie@thecankey.com, region Ireland (eu-west-1), click and open tracking off.
+;   resend._domainkey  TXT    p=MIGfMA0G... (DKIM public key as shown in Resend, 218 characters)
+;   rsend              CNAME  rsend-euw1.forge.rmta.net
+;   send               CNAME  send.forge.rmta.net
+; NOT added on purpose: Resend's "Enable receiving" MX on the root. It would take Torben's incoming mail away from Google.
