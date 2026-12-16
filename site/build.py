@@ -46,6 +46,10 @@ TEXT_FIXES = {
          'Saybolt oil labs in Denmark. Both are certified FOD-free.</p>'),
         (' The minimal weight deposited is simply from handling.', '')],
 }
+# a typo repeated in Torben's article texts ("on the marked"), fixed everywhere it occurs
+_typo = [_p for _p in PAGES.values() if ' on the marked.' in (_p.get('html') or '')]
+assert len(_typo) >= 10, len(_typo)   # 12 in the export: 10 live pages plus 2 merged ones
+for _p in _typo: _p['html'] = _p['html'].replace(' on the marked.', ' on the market.')
 for _path, _pairs in TEXT_FIXES.items():
     for _a, _b in _pairs:
         assert PAGES[_path]['html'].count(_a) == 1, (_path, _a[:60])
@@ -515,6 +519,9 @@ def article(p):
               'author': {'@id': PERSON['@id']}, 'publisher': {'@id': ORG['@id']},
               'mainEntityOfPage': url, 'inLanguage': 'en-US', 'wordCount': p.get('words')}
     if fm: art_ld['image'] = SITE + fm
+    else:                                                    # no featured photo: the first photo in the article
+        _im = re.search(r'<img[^>]+src="(?:https://www\.thecankey\.com)?(/wp-content/[^"]+)"', p['html'])
+        if _im: art_ld['image'] = SITE + _im.group(1)
     body = layout_rows(insert_panel(body_html(p['html']), m))
     rel = related_for(p)
     rel_html = ''
@@ -684,8 +691,8 @@ def header_v4():
     # no utility bar in this version: phone and email sit in the footer and on the contact page
     h = re.sub(r'<div class="utility">.*?</div></div>\n', '', h, flags=re.S)
     h = h.replace(f'<img src="{asset("assets/img/thecankey-logo.webp")}" width="400" height="122" alt="TheCanKey, FOD Prevention Products, 20 years">',
-                  f'<img class="on-dark" src="{asset("assets/img/thecankey-logo-white.webp")}" width="400" height="122" alt="TheCanKey, FOD Prevention Products, 20 years">'
-                  f'<img class="on-light" src="{asset("assets/img/thecankey-logo.webp")}" width="400" height="122" alt="TheCanKey, FOD Prevention Products, 20 years">')
+                  f'<img class="on-dark" src="{asset("assets/img/thecankey-logo-white.webp")}" width="400" height="122" alt="TheCanKey, FOD Prevention Products, 20 years" loading="lazy" decoding="async">'
+                  f'<img class="on-light" src="{asset("assets/img/thecankey-logo.webp")}" width="400" height="122" alt="TheCanKey, FOD Prevention Products, 20 years" loading="lazy" decoding="async">')
     h = h.replace(f'<div class="header-actions">\n<a class="icon-link" href="{link("/cart/")}" aria-label="Cart">{ICON["cart"]}</a>\n<a class="btn btn-primary" href="{link("/contact-us/")}">Contact us</a>',
                   f'<div class="header-actions">\n<a class="icon-link search-open" href="{link("/search/")}" aria-label="Search" data-index="{asset("search-index.json")}">{SEARCH_ICON}</a>\n'
                   f'<a class="icon-link" href="{link("/my-account/")}" aria-label="Your account" title="Your account">{ICON["user"]}</a>\n'
@@ -1058,6 +1065,13 @@ def write(path, html_text):
     if STAGING:
         html_text = re.sub(r'<meta name="robots"[^>]*>\n?', '', html_text)
         html_text = html_text.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+    # the page's main photo starts downloading with the style sheet, not after it (largest content shows sooner)
+    _hero = re.search(r'<img\b[^>]*fetchpriority="high"[^>]*>', html_text)
+    if _hero and 'rel="preload" as="image"' not in html_text:
+        _a = lambda k: (re.search(k + r'="([^"]*)"', _hero.group(0)) or [None, None])[1]
+        if _a('src'):
+            _pre = f'<link rel="preload" as="image" href="{_a("src")}"' + (f' imagesrcset="{_a("srcset")}" imagesizes="{_a("sizes")}"' if _a('srcset') else '') + ' fetchpriority="high">'
+            html_text = re.sub(r'(<meta name="viewport"[^>]*>)', lambda m: m.group(1) + '\n' + _pre, html_text, count=1)
     target.write_text(logo_sizes(html_text), encoding='utf-8')
 
 _LOGO_DIM = {}
@@ -1149,8 +1163,7 @@ def build_shell():
     ftr = re.search(r'<footer class="site-footer">.*?</footer>', page_html, flags=re.S).group(0)
     hdr = re.sub(r' aria-current="[^"]*"', '', hdr)
     hdr = re.sub(r'<header class="site-header[^"]*">', '<header class="site-header solid">', hdr, count=1)
-    ftr, n = re.subn(r'<button\b[^>]*data-cc="show-preferencesModal"[^>]*>.*?</button>', '', ftr, flags=re.S)   # the cookie tool is not loaded on shop pages
-    assert n == 1
+    assert ftr.count('data-cc="show-preferencesModal"') == 1   # opened from shell.js, since the banner script cannot see inside the shadow root
     css = (ROOT / 'assets' / 'css' / 'v4.css').read_text(encoding='utf-8')
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     fonts = re.findall(r'@font-face\s*\{[^}]*\}', css)
@@ -1171,6 +1184,9 @@ def build_shell():
     shell = {
         'head': (f'<link rel="stylesheet" href="/assets/css/shell-fonts.css?v={v("assets/css/shell-fonts.css")}">'
                  f'<script src="/assets/js/shell.js?v={v("assets/js/shell.js")}" defer></script>'
+                 f'<link rel="stylesheet" href="/assets/vendor/cookieconsent.css">'
+                 f'<script src="/assets/vendor/cookieconsent.umd.js" defer></script>'
+                 f'<script src="/assets/js/consent.js?v={v("assets/js/consent.js")}" defer></script>'
                  # type, titles, buttons and spacing of the shop pages in line with the site; also makes the account form labels readable (white on white in the old theme)
                  f'<link rel="stylesheet" href="/assets/css/shop-skin.css?v={v("assets/css/shop-skin.css")}">'),
         'header': f'<div id="tck-shell-header">{open_}{hdr}<div class="tck-spacer"></div></div></template></div>',

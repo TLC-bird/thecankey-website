@@ -790,7 +790,7 @@ def guide_page(p):
     ld = webpage_ld(p, 'WebPage', 'FOD Prevention Guide'); ld['mainEntity'] = {'@type': 'FAQPage', 'mainEntity': qa}
     art = {'@type': 'Article', '@id': canonical(p['path']) + '#guide', 'headline': 'The FOD Prevention Guide: keeping debris out of turbine engine oil',
            'author': {'@id': PERSON['@id']} if PERSON.get('@id') else {'@type': 'Person', 'name': 'Torben Biehl Jensen'},
-           'publisher': {'@id': ORG['@id']}, 'inLanguage': 'en-US', 'mainEntityOfPage': {'@id': canonical(p['path']) + '#webpage'},
+           'publisher': {'@id': ORG['@id']}, 'inLanguage': 'en-US', 'datePublished': p['date'], 'dateModified': p.get('modified') or p['date'], 'mainEntityOfPage': {'@id': canonical(p['path']) + '#webpage'},
            }
     og = og_for({'src': '/wp-content/uploads/2026/07/engine-in-hangar.webp', 'alt': 'Turbine engine open for maintenance in a hangar'})
     art['image'] = og['url'] if og else None

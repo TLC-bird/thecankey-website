@@ -144,3 +144,25 @@
     update();
   }
 }
+
+/* GA4 events: enquiry sent, phone and email clicks, add to cart, newsletter sign-up.
+   Downloads and clicks to distributor sites are recorded by GA4's own enhanced measurement. */
+{
+  const send = (name, params) => { if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, params || {})); };
+  if (location.pathname === '/contact-us/' && new URLSearchParams(location.search).get('sent') === '1') send('generate_lead', { form_name: 'contact' });
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    send(a.getAttribute('href').startsWith('tel:') ? 'phone_click' : 'email_click', { link_text: (a.textContent || '').trim().slice(0, 60), page_path: location.pathname });
+  });
+  document.querySelectorAll('form.buy').forEach(f => f.addEventListener('submit', () => {
+    const qty = parseInt((f.querySelector('input[name=quantity]') || {}).value, 10) || 1;
+    const tiers = JSON.parse(f.dataset.tiers || '[]').sort((a, b) => a[0] - b[0]);
+    let each = tiers.length ? tiers[0][1] : 0;
+    tiers.forEach(([from, price]) => { if (qty >= from) each = price; });
+    const id = (f.querySelector('[name="add-to-cart"]') || {}).value || '';
+    const name = (document.querySelector('h1') || {}).textContent || '';
+    send('add_to_cart', { currency: 'USD', value: +(qty * each).toFixed(2), items: [{ item_id: id, item_name: name.trim(), price: each, quantity: qty }] });
+  }));
+  document.querySelectorAll('form.f-form').forEach(f => f.addEventListener('submit', () => send('sign_up', { method: 'newsletter' })));
+}

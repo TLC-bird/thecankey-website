@@ -10,6 +10,11 @@
   /* never leave the header hidden if the style sheet is slow or fails */
   setTimeout(() => hosts.forEach(h => { const r = h.shadowRoot && h.shadowRoot.querySelector('.tck-root'); if (r) r.style.visibility = 'visible'; }), 3000);
 
+  /* Cookie settings in the footer: the banner script only looks in the page, not inside the shadow root */
+  const foot = document.getElementById('tck-shell-footer');
+  const ccBtn = foot && foot.shadowRoot && foot.shadowRoot.querySelector('[data-cc="show-preferencesModal"]');
+  if (ccBtn) ccBtn.addEventListener('click', () => { if (window.CookieConsent) window.CookieConsent.showPreferences(); });
+
   const host = document.getElementById('tck-shell-header');
   const sr = host && host.shadowRoot;
   const root = sr && sr.querySelector('.tck-root');

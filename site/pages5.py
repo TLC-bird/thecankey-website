@@ -148,6 +148,9 @@ def article_v4(p):
             'author': {'@id': PERSON['@id']}, 'publisher': {'@id': ORG['@id']}, 'mainEntityOfPage': {'@id': url + '#webpage'}, 'inLanguage': 'en-US',
             'wordCount': p.get('words'), 'articleSection': cat}
     if fm: post['image'] = SITE + fm
+    else:                                                    # no featured photo: the first photo in the article
+        _im = re.search(r'<img[^>]+src="(?:https://www\.thecankey\.com)?(/wp-content/[^"]+)"', p['html'])
+        if _im: post['image'] = SITE + _im.group(1)
     ld = [webpage_ld(p, name=p['h1']), post, dict(PERSON)]
     ld[0]['description'] = art_desc(p)
     if faq:

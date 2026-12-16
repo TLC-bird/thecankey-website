@@ -38,3 +38,12 @@ body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(.woocommerce-message,.woocommerce-info,.woocommerce-error){background:#f4f4f2!important;color:var(--tck-text)!important;border:0!important;border-radius:16px!important;padding:14px 20px!important;margin:0 0 12px!important;list-style:none}
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(.woocommerce-message,.woocommerce-info,.woocommerce-error)::before{color:var(--tck-text)!important}
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .woocommerce-error{box-shadow:inset 3px 0 0 var(--tck-red)}
+
+/* cookie banner on the shop pages, in the site's colours */
+#cc-main{--cc-font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--cc-bg:#fff;--cc-primary-color:#141414;--cc-secondary-color:#666;
+  --cc-btn-primary-bg:#cc0000;--cc-btn-primary-color:#fff;--cc-btn-primary-border-color:#cc0000;--cc-btn-primary-hover-bg:#a80000;--cc-btn-primary-hover-border-color:#a80000;--cc-btn-primary-hover-color:#fff;
+  --cc-btn-secondary-bg:#cc0000;--cc-btn-secondary-color:#fff;--cc-btn-secondary-border-color:#cc0000;--cc-btn-secondary-hover-bg:#a80000;--cc-btn-secondary-hover-border-color:#a80000;--cc-btn-secondary-hover-color:#fff;
+  --cc-separator-border-color:#e4e4e1;--cc-toggle-on-bg:#cc0000;--cc-toggle-off-bg:#9a9894;--cc-toggle-readonly-bg:#cfccc6;
+  --cc-cookie-category-block-bg:#f4f4f2;--cc-cookie-category-block-border:#e4e4e1;--cc-cookie-category-block-hover-bg:#ececea;--cc-cookie-category-block-hover-border:#e4e4e1;
+  --cc-section-category-border:#e4e4e1;--cc-overlay-bg:rgba(10,10,10,.45);--cc-modal-border-radius:24px;--cc-btn-border-radius:999px;--cc-link-color:#141414;--cc-footer-bg:#f4f4f2;--cc-footer-color:#666;--cc-footer-border-color:#e4e4e1}
+#cc-main .cm__btn{min-height:44px;font-weight:500}
