@@ -346,6 +346,15 @@ def breadcrumbs(items):
 def crumbs_ld(items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': c['name'], 'item': canonical(c['url'])} for i, c in enumerate(items)]}
 
+# Newsletter signup: posts straight to the Mailchimp audience "TheCanKey ApS" (address read from the account on 16 Dec 2026)
+MC_ACTION = 'https://thecankey.us18.list-manage.com/subscribe/post?u=fe7efaa689725f34e2a5608c1&amp;id=fa1d39e724'
+NEWSLETTER = f'''<div class="f-news"><div class="f-news-text"><h2 id="f-news-h">Newsletter</h2><p>Get new articles by email. About one a month. Unsubscribe any time.</p></div>
+<form class="f-form" action="{MC_ACTION}" method="post" target="_blank" aria-labelledby="f-news-h">
+<label for="f-email">Email address</label>
+<div class="f-row"><input id="f-email" type="email" name="EMAIL" autocomplete="email" required><button class="btn btn-primary" type="submit">Subscribe</button></div>
+<div class="f-hp" aria-hidden="true"><input type="text" name="b_fe7efaa689725f34e2a5608c1_fa1d39e724" tabindex="-1" value="" autocomplete="off"></div>
+</form></div>'''
+
 def footer():
     col = lambda title, items: f'<div class="f-col"><h2>{title}</h2><ul>' + ''.join(f'<li><a href="{link(u)}">{esc(t)}</a></li>' for t, u in items) + '</ul></div>'
     products = [(c['title'], c['url']) for c in NAV['products']] + [('All products', '/products/')]
@@ -361,6 +370,7 @@ def footer():
 {col('Company', company)}
 {col('Articles and guides', [(t, u) for t, u in NAV['resources']] + [('YouTube channel', 'https://www.youtube.com/@TheCanKeyFOD')])}
 </div>
+{NEWSLETTER}
 <div class="f-bottom"><span>&copy; {datetime.now().year} TheCanKey ApS</span>
 <div class="legal"><a href="{link('/privacy-policy/')}">Privacy policy</a><a href="{link('/terms-and-conditions/')}">Terms and conditions</a><a href="{link('/cookie-policy/')}">Cookie policy</a><button type="button" class="js-only" data-cc="show-preferencesModal">Cookie settings</button></div>
 <span class="by">Website by <a href="https://designbyellie.me" rel="noopener" target="_blank">Design By Ellie</a></span></div>
@@ -1098,7 +1108,7 @@ TURNSTILE_WIDGET = (f'<div class="cf-turnstile" data-sitekey="{TS}"></div>'
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com" + _TS + "; "
        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
        "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; "
-       "font-src 'self'; media-src 'self' https://www.thecankey.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com" + _TS + "; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+       "font-src 'self'; media-src 'self' https://www.thecankey.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com" + _TS + "; frame-ancestors 'self'; form-action 'self' https://thecankey.us18.list-manage.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 def llms_txt():
     """llms.txt, built from the same data as the pages, so it never lists a merged, draft or renamed page.

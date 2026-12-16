@@ -120,3 +120,8 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - FAQ: the two answers under "FOD and oil servicing".
 - Privacy policy: new text is on the page. Two changes from the draft, because the storage periods were not known: the "How long we keep it" section says data is kept as long as needed and as long as Danish bookkeeping rules require, with no number of years; the sentence on data leaving the EU names the safeguards without claiming one per company. Torben can add exact periods later.
 - CVR 29509867 / VAT No. DK29509867: in the footer and the privacy policy.
+
+## 16 December 2026: newsletter signup
+- Footer of every page: "Newsletter. Get new articles by email. About one a month. Unsubscribe any time." with an email field and a Subscribe button. It posts to the Mailchimp audience "TheCanKey ApS" and opens Mailchimp's own confirmation page in a new tab.
+- The tick box in the contact form still arrives as a line in the email to Torben.
+- Nothing was changed in Mailchimp.

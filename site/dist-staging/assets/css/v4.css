@@ -1138,3 +1138,16 @@ img.cv{object-fit:cover!important}
 
 /* contact form result, written into the page by the server */
 .form-note[data-state]{color:var(--text);font-weight:600;scroll-margin-top:120px}
+
+/* footer newsletter signup (Mailchimp) */
+.f-news{display:grid;gap:var(--space-4) var(--space-7);padding:var(--space-6) 0;border-top:1px solid var(--line-inverse)}
+.f-news h2{font:400 .8125rem/1.2 var(--font-mono);color:#fff;margin-bottom:var(--space-3)}
+.f-news p{max-width:44ch}
+.f-form label{display:block;font-size:.875rem;color:#fff;margin-bottom:var(--space-2)}
+.f-row{display:flex;gap:var(--space-2)}
+.f-row input{flex:1 1 auto;min-width:0;font:400 1rem/1.4 var(--font-ui);color:var(--text);background:#fff;border:1px solid transparent;border-radius:var(--radius-s);padding:12px 14px;min-height:48px}
+.f-row input:focus{outline:2px solid #fff;outline-offset:2px}
+.f-row .btn{flex:0 0 auto;white-space:nowrap;min-height:48px}
+.f-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(min-width:860px){.f-news{grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:var(--space-4) var(--space-7);align-items:end}.f-form{grid-column:2/4}}
+@media(max-width:479px){.f-row{flex-direction:column}.f-row .btn{width:100%}}
