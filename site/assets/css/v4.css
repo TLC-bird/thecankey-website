@@ -1156,3 +1156,6 @@ img.cv{object-fit:cover!important}
 /* the Saybolt result: one box across the text column */
 .tiles.lab-ff{grid-template-columns:minmax(0,1fr);margin-top:var(--space-6)}
 .tiles.lab-ff span{max-width:none}
+
+.a-guide{margin-top:var(--space-4);font-size:.9375rem;color:var(--text-soft)}
+.a-guide a{display:block;font-weight:500;color:var(--text);margin-bottom:var(--space-1)}

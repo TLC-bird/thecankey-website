@@ -1,4 +1,7 @@
 D = {
+'/turbine-oil-neuro-toxicity-tcp-safety-of-maintenance-personnel/': "Turbine oils contain tricresyl phosphate (TCP), a neurotoxic additive. What the health risk means for engineers who handle turbine oil many times a day.",
+'/new-fod-bag-available-from-thecankey/': "Safety wire clippings, cable ties and discarded hardware pile up during maintenance. The story behind the FOD Bag, from its launch in November 2023.",
+'/nato-stock-number-fod-free-turbine-oil-can-opener/': "TheCanKey has NATO Stock Number 7240-22-619-5935, part number TSCANKEY U/TRYK and NCAGE Code R6387, for easy ordering by military units and air forces.",
 '/turbine-oil-contamination-prevention-helicopter-servicing/': 'How feedback from Escadron Hélicoptère 01.065 Alpilles is shaping the next FunnelCap, and what it shows about oil contamination in helicopter servicing.',
 '/oil-debris-analysis-three-witnesses/': 'Chip detector, oil filter and oil sample each tell part of the engine wear story. Keep the debris from all three and oil debris analysis sees the whole picture.',
 '/one-punch-1000-particles/': 'One basic question is rarely asked: what happens at the exact moment someone punches a hole in a turbine oil can with a screwdriver? The lab found the answer.',
@@ -14,7 +17,7 @@ D = {
 '/small-particles-big-problems/': 'In aviation maintenance every detail counts, especially in turbine engines. How small particles in the oil cause big problems, and how to keep them out.',
 '/fod-free-oil-storage-are-you-doing-it-right/': 'How do you store your aviation lubricant oil cans? Proper storage of turbine oil cans is often overlooked. How to keep stored and opened cans FOD free.',
 '/safe-and-spill-free-aircraft-oil-servicing/': 'Safe and spill-free aircraft oil servicing: how FunnelCap solutions fit turbine oil cans and bottles so oil goes into the engine, not over the cowling.',
-'/fod-prevention-strategies-in-aviation/': 'FOD prevention strategies in aviation, from engineers with over 30 years of experience who created a suite of FOD prevention products for oil servicing.',
+'/fod-prevention-strategies-in-aviation/': "Foreign Object Debris (FOD) is a serious risk to turbine engines and aircraft safety. What FOD is, why it matters, and prevention strategies from engineers.",
 '/tackling-the-overlooked-fod-risk-lurking-in-oil-handling/': 'Proactive solutions that tackle the overlooked FOD risk in oil handling, reduce maintenance costs and improve flight safety for turbine engine operators.',
 '/the-importance-of-fod-prevention-a-new-guide-from-thecankey/': 'Insights and expertise that help maintenance professionals stay informed and proactive about FOD prevention. Download the free FOD Prevention Guide here.',
 '/certified-fod-free-products-what-makes-them-different-and-why-it-matters/': 'Certified FOD-free products: what makes them different and why it matters. FOD prevention is not just about reducing costs, it protects people and engines.',

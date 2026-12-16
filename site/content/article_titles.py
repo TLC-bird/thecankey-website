@@ -1,4 +1,9 @@
 T = {
+'/sensitive-chip-detector-sensors-or-contaminated-oil-system/': "Oil Chip Detector Alerts: Sensor or Contaminated Oil?",
+'/fod-prevention-strategies-in-aviation/': "What Is FOD in Aviation? Aircraft FOD Risks and Strategies",
+'/new-fod-bag-available-from-thecankey/': "FOD Bag Launch: Why We Made a Belt Pouch | TheCanKey",
+'/get-your-own-customized-turbine-oil-can-openers-2/': "Custom Logo Openers and DustCaps for Your Brand | TheCanKey",
+'/nato-stock-number-fod-free-turbine-oil-can-opener/': "NATO Stock Number (NSN) 7240-22-619-5935 | TheCanKey",
 '/my-engine-is-insured-why-should-i-care/': 'My Engine Is Insured: What Engine Insurance Won’t Cover',
 '/i-am-fod-aware-what-does-it-mean/': 'FOD Awareness: What Does “I Am FOD Aware” Mean? | TheCanKey',
 '/a-cautionary-tale-from-greenland/': 'Greenland Helicopter Ditching: A Cautionary Tale | TheCanKey',
@@ -31,7 +36,7 @@ T = {
 '/old-habits-die-hard-what-is-wrong-with-the-screwdriver/': 'What Is Wrong With Opening Oil Cans by Screwdriver?',
 '/why-choose-thecankey/': 'Why Choose TheCanKey for Turbine Oil Servicing? | FOD Blog',
 '/pooleys-flight-equipment-is-a-new-dealer-of-thecankey-fod-free-products/': 'Pooleys Flight Equipment Now Stocks TheCanKey Products',
-'/turbine-oil-neuro-toxicity-tcp-safety-of-maintenance-personnel/': 'TCP in Turbine Oil: Neurotoxicity Risk for Maintenance Staff',
+'/turbine-oil-neuro-toxicity-tcp-safety-of-maintenance-personnel/': "TCP in Turbine Oil: Health Risk for Maintenance Staff",
 '/seaplane-operators-avoid-oil-spilling-and-environmental-fines/': 'Seaplane Operators: Avoid Oil Spills and Fines | TheCanKey',
 '/fod-prevention-vs-hums/': 'FOD Prevention vs HUMS in Aviation Safety | TheCanKey',
 '/pilot-introduced-fod/': 'Pilot-Introduced FOD: What Aircraft Owners Should Know',

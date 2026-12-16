@@ -56,7 +56,8 @@
   "d": "Answers to common questions about TheCanKey products: using the opener and FunnelCaps, custom logo print, delivery times, shipping, payment and how to order."
  },
  "/fod-guide/": {
-  "d": "A free guide to preventing FOD in turbine oil servicing: contamination sources, chip lights, oil sampling, oil filters and safe oil can opening. 37 pages, PDF."
+  "d": "A free guide to preventing FOD in turbine oil servicing: contamination sources, chip lights, oil sampling, oil filters and safe oil can opening. 37 pages, PDF.",
+  "t": "Free FOD Prevention Guide: Turbine Oil Servicing (PDF)"
  },
  "/retailer/": {
   "d": "Join TheCanKey's retail network and stock certified FOD-free oil servicing tools: the turbine oil can opener, FunnelCap, DustCap and FOD Bag. Contact us today."
@@ -84,5 +85,8 @@
  },
  "/author/torben-biehl-jensen/": {
   "d": "Torben Biehl Jensen, founder of TheCanKey ApS: aircraft maintenance engineer with 33 years in aviation maintenance, EASA Part-66 B1/B2/C and FAA A&P-I licensed."
+ },
+ "/product/fod-bag/": {
+  "d": "Bright red FOD Bag with two compartments and an adjustable belt for aircraft engineers. Collect safety wire and loose hardware on the spot, not on the floor."
  }
 }

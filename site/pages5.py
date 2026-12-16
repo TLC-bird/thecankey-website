@@ -135,7 +135,9 @@ def article_v4(p):
              f'<nav class="a-toc" aria-labelledby="toc-h"><p class="label" id="toc-h">On this page</p><ol>{toc_html}</ol></nav>'
              f'<div class="a-prod">{img_tag("/wp-content/uploads/2026/12/cat-thecankey.webp", "TheCanKey turbine oil can opener", sizes="240px")}'
              f'<p><b>TheCanKey</b> opens the can without adding metal.</p><p class="a-price">From {money0(lo)} each</p>'
-             f'{btn4("Shop TheCanKey", "/product-category/thecankey/", "line", False)}</div></div></aside>')
+             f'{btn4("Shop TheCanKey", "/product-category/thecankey/", "line", False)}</div>'
+             + (f'<p class="a-guide"><a href="{link("/fod-guide/")}">FOD Prevention Guide</a> A free 37-page guide to preventing FOD in turbine oil servicing.</p>' if _t and 'fod' in _t[0] else '')
+             + '</div></aside>')
     faq_html = (f'<section class="a-faq" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>{accordion(faq, "af", more=False)}</section>') if faq else ''
     main = (f'{top}{hero}<div class="wrap g12 a-grid"><article class="prose4" data-edit="body">{body}{faq_html}'
             f'<div class="a-end">{share(url, p["h1"])}{author_box()}</div></article>{aside}</div>'

@@ -521,6 +521,11 @@ def faq_fod():
          f'<p>TheCanKey makes a product for each step: <a href="{link("/product-category/thecankey/")}">TheCanKey</a>, a FOD-free turbine oil can opener (Saybolt certified FOD-free); '
          f'the <a href="{link("/product-category/dust-cap/")}">DustCap</a>, a resealable lid for opened cans; and the <a href="{link("/product-category/funnel-cap/")}">FunnelCap</a>, closed dispensing straight from the original can.</p>'
          f'<p class="acc-more"><a href="{link("/fod-guide/")}#s23">The full hangar checklist, in the FOD Prevention Guide</a></p>'),
+        ('Is it safe to open a turbine oil can with a screwdriver?',
+         '<p>No. The risk of metal debris in the oil, and so in the engine, increases significantly when the wrong tools, like flat-nosed pliers, screwdrivers or Leatherman tools, are used to open the can. '
+         'In a test commissioned by TheCanKey, a turbine oil can was punctured once with a 5 mm screwdriver, and Spectro | Jet-Care reported more than 1,000 particles measuring up to 30 microns from that single punch.</p>'
+         '<p>Unlike screwdrivers or multi-tools, TheCanKey is made from a reinforced composite polymer that does not shed metal particles or debris during the opening process.</p>'
+         f'<p class="acc-more"><a href="{link("/product-category/thecankey/")}">See TheCanKey oil can opener</a></p>'),
         ('Can metal particles from opening oil cans damage a turbine engine?',
          '<p>Yes. When a screwdriver, multi-tool, or improvised sharp tool is used to open a turbine oil can, small metal fragments are generated and fall directly into the oil. '
          'These particles are often invisible to the naked eye, pass through standard oil filters undetected, and reach the bearing surfaces, where even microscopic contamination can cause significant long-term damage.</p>'

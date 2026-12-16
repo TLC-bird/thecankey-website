@@ -141,3 +141,8 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Later the same day (Ellie: "I would have kept one of the boxes"): the block has one red box again, "FOD-free"
   (new and used TheCanKey, after 150 openings, tested by Saybolt Laboratories), under Torben's 3 Dec heading
   "No debris found in oil", so FOD-free appears once. Same on the TheCanKey category page.
+
+## 16 Dec 2026: FAQ answer for AI assistants (for Torben to check)
+- New FAQ question "Is it safe to open a turbine oil can with a screwdriver?" on /faq/. Built only from sentences already live: the-right-tools article (pliers, screwdrivers, Leatherman), the one-punch result (Spectro | Jet-Care, 1,000+ particles up to 30 microns) and the homepage line on the composite polymer. AI answers cite our site for this question but don't name TheCanKey.
+- Not written: a "tools for helicopter operators" answer. No approved text names a helicopter customer or helicopter use. Torben: is there a helicopter operator we can name?
+- Search titles changed (headlines unchanged): NATO article, customized openers, FOD Bag news, TCP article, FOD strategies article, FOD guide, chip detector article. Each page now owns one search phrase so they stop competing.
