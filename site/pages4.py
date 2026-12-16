@@ -39,7 +39,7 @@ PAGE_HERO = {
     '/contact-us/': ('/wp-content/uploads/2023/03/tck01.webp', 'Torben Biehl Jensen pouring turbine oil through a FunnelCap'),
     '/delivery-and-returns/': ('/wp-content/uploads/2024/09/cankeys-1024x691.webp', 'Rows of logo printed TheCanKey openers ready to ship'),
     '/faq/': ('/wp-content/uploads/2026/07/oil-can-glove-cover.webp', 'Gloved hand holding a turbine oil can with a DustCap'),
-    '/global-footprint/': ('/wp-content/uploads/2024/09/airplan.webp', 'Airliner at the gate'),
+    '/global-footprint/': ('/wp-content/uploads/2026/12/airliner-boarding-jet-bridge.jpg', 'Passengers boarding an airliner through a jet bridge on a wet apron'),
     '/author/torben-biehl-jensen/': ('/wp-content/uploads/2026/12/torben-ec120-helicopter.jpg', 'Torben Biehl Jensen working on an Airbus EC120 helicopter'),
 }
 

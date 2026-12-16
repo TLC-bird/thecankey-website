@@ -391,6 +391,7 @@ html:not(.js) .f-bottom .js-only{display:none}
 .statement-sm p+p{margin-top:.6em}
 .sec .full>h2,.sec .main>.actions{margin-top:var(--space-5)}
 .body ul,.body ol{padding-left:1.2em}
+.body :is(.feats,.steps4){padding-left:0}  /* card lists share the section title's left edge */
 .body li+li{margin-top:.35em}
 .body ul[class]>li+li,.body ol[class]>li+li,.prose4 ul[class]>li+li{margin-top:0}  /* card grids inside text keep their own spacing */
 .btn-line.plain{padding:0 22px}
