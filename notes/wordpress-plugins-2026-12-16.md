@@ -11,8 +11,12 @@ Plugins > Inactive > Activate brings any of them back.
 | Ultra Addons for Contact Form 7 | Add-on for Contact Form 7 |
 | WP Google Map Plugin | The map was on the old Global footprint page; the new page has its own map |
 | WPForms Lite | No WPForms form on any page WordPress still serves |
+| Ultimate Addons for WPBakery (second round, about 12:40) | Nothing of it on cart, checkout or account; Ellie OK |
+| Google for WooCommerce (second round) | Merchant Center not set up; Ellie OK |
+| Site Kit (second round) | Loaded a second Google tag (GT-WRHXW2C4) and its own order events on the shop pages, next to Google Analytics for WooCommerce, so orders could be counted twice. The new pages carry their own Analytics tag. Ellie OK |
 
-Effect on /my-account/ (logged out): script files 51 to 37, style sheets 18 to 11; Google Maps and reCAPTCHA no longer load.
+Effect on /my-account/ (logged out): script files 51 to 33, style sheets 18 to 10; Google Maps, reCAPTCHA and the second Google tag no longer load.
+Analytics on the shop pages after the change: one tag, G-35WHPB2X20, from Google Analytics for WooCommerce (with consent defaults), which also sends the order events.
 Checked after: account login form, cart (add, remove), checkout (fields, EU VAT field, card fields, bank transfer, Place Order).
 
 Kept on purpose (needed by the shop, or not proven unneeded):
@@ -24,5 +28,4 @@ LiteSpeed Cache, Limit Login Attempts, UpdraftPlus, WooCommerce.com Update Manag
 breadcrumbs and noindex), WPBakery (button on the cart page), Neve Pro (theme), Sparks (Wish List tab in
 customer accounts).
 
-To check before switching off: Site Kit (may place the Analytics tag), Google for WooCommerce (Merchant
-Center not set up), Ultimate Addons for WPBakery, Sparks (do any customers use the wish list?).
+Still to decide: Sparks (do any customers use the wish list?).
