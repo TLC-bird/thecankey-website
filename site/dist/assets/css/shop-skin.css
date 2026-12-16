@@ -1,0 +1,29 @@
+/* Cart, checkout and account still come from WordPress. This sheet only brings their type, titles,
+   buttons and spacing in line with the rest of the site. It changes no layout WooCommerce relies on. */
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account){--tck-text:#141414;--tck-soft:#424242;--tck-muted:#666;--tck-line:#e4e4e1;--tck-red:#cc0000;--tck-red-h:#a80000;--tck-font:"Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content,
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(h1,h2,h3,h4,p,li,label,input,select,textarea,button,a,td,th,legend){font-family:var(--tck-font)!important;letter-spacing:0}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content{color:var(--tck-text);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .single-page-container{max-width:1240px!important;padding:40px 20px 72px!important}
+@media(min-width:768px){body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .single-page-container{padding:56px 40px 112px!important}}
+
+/* page title and the line above it */
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .nv-page-title h1{font-size:clamp(2rem,4vw,3rem)!important;line-height:1.08!important;font-weight:500!important;letter-spacing:-.025em!important;margin:0 0 32px!important;color:var(--tck-text)!important;text-transform:none!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .neve-breadcrumbs-wrapper{display:block;font-size:.8125rem!important;line-height:1.4!important;color:var(--tck-muted)!important;margin:0 0 16px!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .neve-breadcrumbs-wrapper a{color:var(--tck-muted)!important;text-decoration:none}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .neve-breadcrumbs-wrapper a:hover{color:var(--tck-text)!important;text-decoration:underline}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(h2,h3){font-weight:500!important;letter-spacing:-.015em!important;color:var(--tck-text)!important;text-transform:none!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content h2{font-size:1.5rem!important;line-height:1.2!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content h3{font-size:1.125rem!important;line-height:1.3!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a:not([class*="button"]):not(.button){color:var(--tck-text);text-decoration-color:var(--tck-red);text-underline-offset:3px}
+
+/* buttons: one red, rounded like the rest of the site */
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(.wc-block-components-button.contained,.wc-block-cart__submit-button,.wc-block-components-checkout-place-order-button,.wp-block-button__link,a.button,button.button,input.button,.woocommerce-button,.woocommerce-Button){background:var(--tck-red)!important;border-color:var(--tck-red)!important;color:#fff!important;border-radius:999px!important;font-weight:500!important;font-size:1rem!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;transition:background-color .2s cubic-bezier(.2,.8,.2,1)}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(.wc-block-components-button.contained,.wc-block-cart__submit-button,.wc-block-components-checkout-place-order-button,.wp-block-button__link,a.button,button.button,input.button,.woocommerce-button,.woocommerce-Button):hover{background:var(--tck-red-h)!important;border-color:var(--tck-red-h)!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(.wc-block-components-button.contained,.wc-block-cart__submit-button,.wc-block-components-checkout-place-order-button) .wc-block-components-button__text{text-transform:none!important;font-weight:500!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(a,button):focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
+
+/* fields */
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],select,textarea,.wc-blocks-components-select__container){border-radius:10px!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .woocommerce form :is(.form-row,.form-row label){color:var(--tck-text)!important}
+body.woocommerce-account #content .woocommerce form.login,body.woocommerce-account #content .woocommerce form.register{border:1px solid var(--tck-line)!important;border-radius:16px!important;padding:24px!important;max-width:560px}
