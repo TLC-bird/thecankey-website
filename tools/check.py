@@ -45,7 +45,7 @@ for f in sorted(D.rglob('*.html')):
         if (D / u.lstrip('/')).exists(): continue
         P(f'link to unknown page {u}')
     for sc in s.find_all('script', src=True):
-        if not sc['src'].startswith('/') and 'googletagmanager' not in sc['src']: P(f'third-party script {sc["src"]}')
+        if not sc['src'].startswith('/') and not any(h in sc['src'] for h in ('googletagmanager', 'challenges.cloudflare.com/turnstile')): P(f'third-party script {sc["src"]}')
     for l in s.find_all('link', rel='stylesheet'):
         if not l['href'].startswith('/'): P(f'third-party style {l["href"]}')
     for j in s.find_all('script', type='application/ld+json'):
