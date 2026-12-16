@@ -131,3 +131,10 @@ Running list, added to as we build. Turn into the final sign-off list when the b
   Done on Material quality, the TheCanKey category page and the homepage: the two percentage tiles and the 2.76 mg note
   replaced by "FOD-free" (new, and after 150 openings, tested by Saybolt Laboratories), with a link to the lab report table.
   Material quality intro: "demonstrating minimal impact on oil purity" removed. The report table itself is unchanged.
+- Follow-up the same day (Ellie: "we cannot have the FOD free twice ... and then anywhere else other than the report as Torben said"):
+  the lab block now says it once (heading "Certified FOD-free", the Saybolt sentence, a link to the lab report table), no tiles.
+  The percentages are removed everywhere except the lab report table on Material quality: footer, About menu feature,
+  homepage line and comparison row, About page hero card and side box, TheCanKey category intro, Material quality meta
+  description, llms.txt, the NetJets, "three witnesses" and "the moment oil quality ends" articles, and the FOD Logo product page.
+  Left as it is: FOD Prevention Guide section 24 ("Tested, and what the report said"), which matches the PDF. It also says
+  "after 130 openings" where the Saybolt report and the rest of the site say 150: for Torben to confirm.

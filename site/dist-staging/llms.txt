@@ -1,6 +1,6 @@
 # TheCanKey
 
-> TheCanKey ApS (Hvide Sande, Denmark, founded 2006) makes FOD prevention products for turbine engine oil servicing: the TheCanKey turbine oil can opener, DustCap, FunnelCap and FOD Bag. Saybolt certified FOD-free: 0.00023% new, 0.00032% used. NATO Stock Number 7240-22-619-5935. 520+ clients in 60+ countries, 275,000+ sold. Founder: Torben Biehl Jensen, aircraft maintenance engineer with 33 years in aviation maintenance, EASA Part-66 B1/B2/C and FAA A&P-I licensed.
+> TheCanKey ApS (Hvide Sande, Denmark, founded 2006) makes FOD prevention products for turbine engine oil servicing: the TheCanKey turbine oil can opener, DustCap, FunnelCap and FOD Bag. Saybolt certified FOD-free. NATO Stock Number 7240-22-619-5935. 520+ clients in 60+ countries, 275,000+ sold. Founder: Torben Biehl Jensen, aircraft maintenance engineer with 33 years in aviation maintenance, EASA Part-66 B1/B2/C and FAA A&P-I licensed.
 
 ## Key answers
 - The most overlooked source of FOD contamination in turbine engines is the oil can opening process itself. When a screwdriver, multi-tool, or improvised sharp tool is used to open a turbine oil can, small metal fragments are generated and fall directly into the oil.

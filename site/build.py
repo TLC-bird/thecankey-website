@@ -30,6 +30,26 @@ MEDIA = json.load(open(ROOT.parent / 'raw' / 'media_sizes.json'))
 NAV = json.load(open(ROOT / 'content' / 'nav.json'))
 RELATED = json.load(open(ROOT / 'content' / 'related.json'))
 PAGES = {p['path']: p for p in DATA['pages']}
+# 16 Dec 2026, Torben: the lab percentages "open questions"; outside the lab report table on Material quality the site just says FOD-free
+TEXT_FIXES = {
+    '/oil-debris-analysis-three-witnesses/': [
+        ('Laboratories certified FOD-free: 0.00023% new, 0.00032% used, no metal particles by microscopy.',
+         'Laboratories certified FOD-free, no metal particles by microscopy.')],
+    '/netjets-fod-prevention/': [
+        ('Laboratories. The certification showed particle levels of 0.00023 percent on new openers and 0.00032 percent after use, with no metal particles detectable by microscopy.',
+         'Laboratories, with no metal particles detectable by microscopy.')],
+    '/the-moment-oil-quality-ends/': [
+        ('<li>New TheCanKey: 0.00023% weight deposited in the oil.</li>\n<li>Used TheCanKey: 0.00032% weight deposited in the oil.</li>',
+         '<li>New and used TheCanKey: Saybolt certified FOD-free.</li>')],
+    '/product/thecankey-fod-logo/': [
+        ('Saybolt oil labs in Denmark:</p>\n<table>\n<tr>\n<td>\n<p>0.00023%</p>\n<p>weight deposited by a new TheCanKey</p>\n</td>\n<td>\n<p>0.00032%</p>\n<p>weight deposited by a used TheCanKey</p>\n</td>\n</tr>\n</table>',
+         'Saybolt oil labs in Denmark. Both are certified FOD-free.</p>'),
+        (' The minimal weight deposited is simply from handling.', '')],
+}
+for _path, _pairs in TEXT_FIXES.items():
+    for _a, _b in _pairs:
+        assert PAGES[_path]['html'].count(_a) == 1, (_path, _a[:60])
+        PAGES[_path]['html'] = PAGES[_path]['html'].replace(_a, _b)
 for _path, _m in json.load(open(ROOT / 'content' / 'meta.json')).items():   # title and description fixes for the health check (50-60 / 150-160)
     if 't' in _m: PAGES[_path]['meta_title'] = _m['t']
     if 'd' in _m: PAGES[_path]['meta_description'] = _m['d']
@@ -281,7 +301,7 @@ MEGA = {
                 [('About us', '/about-us/'), ('Why choose TheCanKey', '/why-choose-thecankey/'), ('Global footprint', '/global-footprint/'), ('Meet Torben', '/author/torben-biehl-jensen/')]),
                ('Quality', '/material-quality/', 'Tested by Saybolt Laboratories.',
                 [('Material quality', '/material-quality/'), ('Quality manual QM-001', '/material-quality/#s-qm'), ('Contact us', '/contact-us/')])],
-              ('Saybolt certified FOD-free', 'Weight deposited in the oil by a new TheCanKey.', 'See the test results', '/material-quality/', '0.00023%')),
+              ('Saybolt certified FOD-free', 'Tested new and after 150 openings by Saybolt Laboratories.', 'See the test results', '/material-quality/', None)),
 }
 
 def _thumb(src, alt=''):
@@ -372,7 +392,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="f-top">
 <div class="f-brand"><img src="{asset('assets/img/thecankey-logo-white.webp')}" width="400" height="122" alt="" loading="lazy" decoding="async">
-<p>Certified FOD-free oil servicing tools for aircraft engineers, from TheCanKey ApS since 2006.</p><p class="f-proof">Saybolt certified FOD-free: 0.00023% new, 0.00032% used. NATO Stock Number 7240-22-619-5935.</p>
+<p>Certified FOD-free oil servicing tools for aircraft engineers, from TheCanKey ApS since 2006.</p><p class="f-proof">Saybolt certified FOD-free. NATO Stock Number 7240-22-619-5935.</p>
 <address>TheCanKey ApS<br>Pallasvej 99, 6960 Hvide Sande, Denmark<br>VAT No.: DK29509867<br><a href="mailto:tj@thecankey.com">tj@thecankey.com</a><br><a href="tel:+4550910101">+45 50 91 01 01</a></address>
 <div class="f-social">{social}</div></div>
 {col('Products', products)}
@@ -697,7 +717,7 @@ def about_v4(p):
 <h1 id="h1" data-edit="lead">{esc(c["hero"]["lead"])}</h1>
 <div class="actions">{btn4("Shop now", "/products/")}{btn4("Contact us", "/contact-us/", "light", False)}</div></div>
 <ul class="hero-cards" aria-label="Certification">
-<li><b>0.00023%</b><span>Saybolt certified FOD‑free</span></li>
+<li><b>FOD‑free</b><span>Saybolt certified</span></li>
 <li><b>NATO</b><span>Stock Number 7240‑22‑619‑5935</span></li>
 </ul>
 </div></section>'''
@@ -782,15 +802,13 @@ def logos_v4(keys):
 
 LAB_H2 = 'Certified FOD-free'
 # 16 Dec 2026, Torben: the percentages "open questions"; the result block just says FOD-free and people can read the reports
-LAB_TILES = ('<ul class="tiles two lab-ff" aria-label="Lab results">'
-             '<li class="t-red"><span>New TheCanKey<br>Tested by Saybolt Laboratories</span><b>FOD-free</b></li>'
-             '<li><span>Used TheCanKey, after 150 openings<br>Tested by Saybolt Laboratories</span><b>FOD-free</b></li></ul>')
+LAB_LINE = 'Both new and used TheCanKey products were evaluated at Saybolt oil labs in Denmark.'
 
 def v4_results(s, label):
     # the reports themselves are summarised in the table further down this page ("What the lab measured")
     return f'''<div class="g12"><p class="label">{label}</p>
 <div class="main"><h2>{LAB_H2}</h2><div class="statement">{fix_links(s["html"])}</div>
-{LAB_TILES}<a class="more" href="#s-lab-table"><span>Read the lab reports</span>{ICON["arrow"]}</a></div></div>'''
+<a class="more" href="#s-lab-table"><span>Read the lab reports</span>{ICON["arrow"]}</a></div></div>'''
 
 def v4_table(s, label):
     head = ''.join(f'<th scope="col">{esc(h)}</th>' for h in s['head'])
@@ -1167,7 +1185,7 @@ def llms_txt():
     t = lambda path: PAGES[path]['h1'].strip() if path in PAGES else path
     out = ['# TheCanKey', '',
            '> TheCanKey ApS (Hvide Sande, Denmark, founded 2006) makes FOD prevention products for turbine engine oil servicing: '
-           'the TheCanKey turbine oil can opener, DustCap, FunnelCap and FOD Bag. Saybolt certified FOD-free: 0.00023% new, 0.00032% used. '
+           'the TheCanKey turbine oil can opener, DustCap, FunnelCap and FOD Bag. Saybolt certified FOD-free. '
            'NATO Stock Number 7240-22-619-5935. 520+ clients in 60+ countries, 275,000+ sold. '
            'Founder: Torben Biehl Jensen, aircraft maintenance engineer with 33 years in aviation maintenance, EASA Part-66 B1/B2/C and FAA A&P-I licensed.', '',
            '## Key answers',

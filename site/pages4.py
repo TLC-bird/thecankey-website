@@ -431,7 +431,7 @@ def category_page(p):
     extra = ''
     if p['path'] == '/product-category/thecankey/':
         # proof that is specific to the opener: the lab result, wording from the Material Quality page
-        extra = sec4('<div class="main">' + LAB_TILES + f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
+        extra = sec4('<div class="main"><p class="statement-sm">' + LAB_LINE + f'</p><a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
                      label='Lab results', h2='Saybolt certified FOD-free', sid='s-lab')
     ld = webpage_ld(p, 'CollectionPage', p['h1'])
     ld['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': canonical(x['path']), 'name': pname(x)} for i, x in enumerate(items)]}
@@ -518,7 +518,7 @@ def faq_fod():
          '<li>Open with a tool designed and tested for the purpose. No screwdrivers, pliers or knives.</li>'
          '<li>Pour without spilling, inside or outside the cowling.</li>'
          "<li>Seal any part used can immediately, and mark it with today's date.</li></ul>"
-         f'<p>TheCanKey makes a product for each step: <a href="{link("/product-category/thecankey/")}">TheCanKey</a>, a FOD-free turbine oil can opener (Saybolt certified FOD-free: 0.00023% new, 0.00032% used); '
+         f'<p>TheCanKey makes a product for each step: <a href="{link("/product-category/thecankey/")}">TheCanKey</a>, a FOD-free turbine oil can opener (Saybolt certified FOD-free); '
          f'the <a href="{link("/product-category/dust-cap/")}">DustCap</a>, a resealable lid for opened cans; and the <a href="{link("/product-category/funnel-cap/")}">FunnelCap</a>, closed dispensing straight from the original can.</p>'
          f'<p class="acc-more"><a href="{link("/fod-guide/")}#s23">The full hangar checklist, in the FOD Prevention Guide</a></p>'),
         ('Can metal particles from opening oil cans damage a turbine engine?',
@@ -879,7 +879,7 @@ def home_b(p):
            f'<h1 data-edit="title">FOD prevention products for turbine engines</h1><p class="lead">Foreign Object Damage Prevention Products. Certified. Trusted by 520+ clients in 60+ countries.</p></div>'
            f'<div class="full">{cat_cards("h2")}</div></div></header>')
     proof = sec4('<div class="full"><ul class="tiles" aria-label="Proof">'
-                 '<li class="t-red"><span>Saybolt certified FOD-free, new TheCanKey</span><b>0.00023%</b></li>'
+                 '<li class="t-red"><span>Saybolt certified</span><b>FOD-free</b></li>'
                  '<li><span>NATO Stock Number</span><b class="sm">7240-22-619-5935</b></li>'
                  '<li class="t-dark"><span>Clients in 60+ countries</span><b>520+</b></li>'
                  '<li><span>Products sold</span><b>275,000+</b></li></ul>'
@@ -897,7 +897,7 @@ def home_c(p):
     n = newhome_parts()
     hero = home_hero('/wp-content/uploads/2026/07/screwdriver-tip-debris.webp', 'Magnet tip lifting metal debris from an opened turbine oil can', 'Stay FOD Free.',
                      'Foreign Object Damage Prevention Products. Certified. Trusted by 520+ clients in 60+ countries.',
-                     [('0.00023%', 'Saybolt certified FOD-free'), ('15 µm', 'The size from which a standard turbine oil filter reliably captures particles')],
+                     [('FOD-free', 'Saybolt certified'), ('15 µm', 'The size from which a standard turbine oil filter reliably captures particles')],
                      'FOD Prevention Products for Turbine Engines', second=('Read the FOD guide', '/fod-guide/'))
     risk = sec4(f'<div class="main"><p class="statement-sm wide">{esc(n["i1"])}</p></div>'
                 f'<div class="shots full"><figure class="shot">{img_tag("/wp-content/uploads/2026/07/screwdriver-test-result-768x737.webp", "Torben Biehl Jensen punching a hole in a turbine oil can lid with a screwdriver.", 768, 737, sizes="(min-width: 700px) 40vw, 100vw")}<figcaption>Punching a hole in a can lid with a screwdriver</figcaption></figure>'
@@ -908,7 +908,7 @@ def home_c(p):
                 '<li><span>Engine hours</span><b>105,000</b></li><li class="t-red"><span>TBO hours extended</span><b class="sm">3,600→5,600</b></li><li><span>Invested in openers, estimated saving</span><b class="sm">$1,800 → $7M</b></li></ul>'
                 f'<a class="more" href="{link("/fod-guide/")}#s21"><span>Read the case in the FOD Prevention Guide</span>{ICON["arrow"]}</a></div>',
                 label='Evidence', h2='$1,800 in openers, $7 million saved', sid='s-case')
-    lab = sec4(f'<div class="main"><p class="statement-sm">{esc(n["i2"])}</p>' + LAB_TILES + f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
+    lab = sec4(f'<div class="main"><p class="statement-sm">{esc(n["i2"])}</p>' + f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
                soft=True, label='Lab results', h2='Tested by Saybolt Laboratories', sid='s-lab')
     prods = sec4(f'<div class="full">{cat_cards()}</div>', label='Products', h2='Our FOD prevention products', sid='s-prod')
     say = sec4(f'<div class="full">{quote_list(n["quotes"][:3])}</div>', soft=True, label='What our clients say', h2='Trusted by aviation professionals around the world', sid='s-say')
@@ -926,7 +926,7 @@ def home_d(p):
     hero = (f'<header class="dhero" aria-labelledby="h1"><div class="wrap g12">'
             f'<div class="dh-text"><p class="label">FOD prevention products for turbine engines</p>'
             f'<h1 id="h1" data-edit="title">Make every oil service FOD free</h1>'
-            f'<p class="lead" data-edit="lead">Saybolt certified FOD-free: 0.00023% new, 0.00032% used. Trusted by 520+ clients in 60+ countries.</p>'
+            f'<p class="lead" data-edit="lead">Saybolt certified FOD-free. Trusted by 520+ clients in 60+ countries.</p>'
             f'<div class="actions">{btn4("Shop all products", "/products/")}'
             f'<a class="btn btn-line" href="{link(CATALOGUE)}">Download the 2026 catalog</a></div></div>'
             f'<figure class="dh-img">{img_tag(im["src"], im["alt"], im["size"][0], im["size"][1], sizes="(min-width: 1024px) 560px, 100vw", eager=True)}'
@@ -941,7 +941,7 @@ def home_d(p):
     q_how = 'How does FOD enter a turbine engine during oil servicing?'
     cmp_rows = [('Material', 'Metal', 'Reinforced composite polymer'),
                 ('What goes into the oil', 'Small metal fragments, often invisible, that pass through standard oil filters',
-                 '0.00023% by weight with a new opener, 0.00032% after 150 openings, tested by Saybolt Laboratories')]
+                 'Saybolt certified FOD-free, new and after 150 openings')]
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in cmp_rows)
     first = BeautifulSoup(faq[q_how], 'html.parser').get_text().split('. ')[0].rstrip('.') + '.'
     compare = sec4(f'<div class="main"><p class="statement-sm">{esc(first)}</p>'

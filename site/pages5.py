@@ -401,7 +401,7 @@ def home_e(p):
     # the approved brand line from the live site, shown big; the Saybolt figures as the proof right under it
     hero = home_hero('/wp-content/uploads/2026/07/oil-service-ramp.webp', 'Engineer carrying out turbine oil servicing on an aircraft',
                      '<span class="h1-k">FOD prevention products for turbine engines</span>Stay <span class="fod-box">FOD</span> Free.',
-                     '<span class="hb"><span>Foreign Object Damage Prevention Products.</span> <span>Certified. Safe. Logo Branded.</span></span><span class="hs">Saybolt certified FOD-free: 0.00023% new, 0.00032% used.</span>',
+                     '<span class="hb"><span>Foreign Object Damage Prevention Products.</span> <span>Certified. Safe. Logo Branded.</span></span><span class="hs">Saybolt certified FOD-free.</span>',
                      [('33', 'Years of experience'), ('520+', 'Clients worldwide'), ('275K+', 'Products sold'), ('60+', 'Countries served')],
                      '', primary=('Shop all products', '/products/'), second=('Download the 2026 catalog', CATALOGUE))
     prods = sec4(f'<div class="full">{cat_cards()}</div>', soft=True, label='Products', h2='Shop FOD prevention products', sid='s-prod')
@@ -424,7 +424,7 @@ def home_e(p):
     rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in [
         ('Material', 'Metal', 'Reinforced composite polymer'),
         ('What goes into the oil', 'Small metal fragments, often invisible, that pass through standard oil filters',
-         '0.00023% by weight with a new opener, 0.00032% after 150 openings, tested by Saybolt Laboratories')])
+         'Saybolt certified FOD-free, new and after 150 openings')])
     first = BeautifulSoup(faq[q_how], 'html.parser').get_text().split('. ')[0].rstrip('.') + '.'
     compare = sec4(f'<div class="main"><p class="statement-sm">{esc(first)}</p>'
                    f'<div class="table-wrap"><table class="cmp"><caption class="sr">Screwdriver or multi-tool compared with TheCanKey</caption>'
