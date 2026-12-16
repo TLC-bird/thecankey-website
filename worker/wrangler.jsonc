@@ -14,7 +14,8 @@
   },
   "vars": { "MODE": "preview", "CONTACT_TO": "tj@thecankey.com", "CONTACT_FROM": "TheCanKey website <website@thecankey.com>" },
   "workers_dev": false,
-  "preview_urls": false
-  // The route is added by hand at cutover (see CUTOVER.md):
-  // "routes": [{ "pattern": "www.thecankey.com/*", "zone_name": "thecankey.com" }]
+  "preview_urls": false,
+  // www goes through this Worker. In Cloudflare, two more routes with "Worker: None" send /wp-content/* and
+  // /wp-includes/* straight to WordPress, so the shop's own files never count as Worker requests.
+  "routes": [{ "pattern": "www.thecankey.com/*", "zone_name": "thecankey.com" }]
 }
