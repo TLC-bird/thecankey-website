@@ -6,7 +6,7 @@
 
 Stops on the first error and never leaves a half-built output folder.
 """
-import json, re, sys, math, shutil, os, html as H
+import json, re, hashlib, sys, math, shutil, os, html as H
 from datetime import datetime
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -42,7 +42,16 @@ esc = lambda s: H.escape(str(s or ''), quote=True)
 # ---------------------------------------------------------------- urls
 def asset(p):
     """Asset url: root-relative in production, relative to the page in preview (preview pages sit at the root)."""
-    return ('' if PREVIEW else '/') + p.lstrip('/')
+    return ('' if PREVIEW else '/') + p.lstrip('/') + _ver(p)
+
+_vers = {}
+def _ver(p):
+    """Style sheets and scripts carry a short content hash, so a browser never keeps an old copy after a change."""
+    if not p.endswith(('.css', '.js')) or '/vendor/' in p: return ''
+    if p not in _vers:
+        f = ROOT / p.lstrip('/')
+        _vers[p] = ('?v=' + hashlib.sha1(f.read_bytes()).hexdigest()[:8]) if f.exists() else ''
+    return _vers[p]
 
 PREVIEW_FILES = {}
 
