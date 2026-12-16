@@ -1096,6 +1096,7 @@ def main():
         write(path, html_text)
     write_search_index()
     if not PREVIEW: write_site_files(todo)
+    if not PREVIEW: build_shell()
     if STAGING:
         (TMP / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
         hd = (TMP / '_headers').read_text().replace("form-action 'self'", "form-action 'self' https://www.thecankey.com")
@@ -1118,6 +1119,44 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google
        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
        "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; "
        "font-src 'self'; media-src 'self' https://www.thecankey.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com" + _TS + "; frame-ancestors 'self'; form-action 'self' https://thecankey.us18.list-manage.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+
+def build_shell():
+    """Header and footer for the shop pages that still come from WordPress (cart, checkout, account).
+    The Worker swaps them in. Each sits in its own shadow root with its own copy of the style sheet,
+    so the shop's styles and the site's styles cannot affect each other."""
+    page_html = (TMP / 'about-us' / 'index.html').read_text(encoding='utf-8')
+    hdr = re.search(r'<header class="site-header[^"]*">.*?</header>', page_html, flags=re.S).group(0)
+    ftr = re.search(r'<footer class="site-footer">.*?</footer>', page_html, flags=re.S).group(0)
+    hdr = re.sub(r' aria-current="[^"]*"', '', hdr)
+    hdr = re.sub(r'<header class="site-header[^"]*">', '<header class="site-header solid">', hdr, count=1)
+    ftr, n = re.subn(r'<button\b[^>]*data-cc="show-preferencesModal"[^>]*>.*?</button>', '', ftr, flags=re.S)   # the cookie tool is not loaded on shop pages
+    assert n == 1
+    css = (ROOT / 'assets' / 'css' / 'v4.css').read_text(encoding='utf-8')
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    fonts = re.findall(r'@font-face\s*\{[^}]*\}', css)
+    assert len(fonts) >= 4
+    css = re.sub(r'@font-face\s*\{[^}]*\}', '', css)
+    css, k = re.subn(r'(?<![\w.#-])(?:html|body)(?![\w-])|:root\b', '.tck-root', css)   # page-level selectors point at the wrapper inside the shadow root
+    assert k >= 28, k
+    css = '.tck-root{all:initial}\n' + css.strip() + '\n'   # nothing inherited from the shop page gets in
+    css += ('\n:host{all:initial;display:block;position:relative}\n:host(#tck-shell-header){z-index:9990}\n'
+            '.tck-root{display:block;min-height:0;overflow:visible;visibility:visible;text-align:left}\n'
+            '.site-header{top:var(--tck-top,0px)}\n.tck-spacer{height:calc(var(--header-h) + env(safe-area-inset-top,0px))}\n'
+            '@media print{:host{display:none}}\n')
+    (TMP / 'assets' / 'css' / 'shell.css').write_text(css, encoding='utf-8')
+    (TMP / 'assets' / 'css' / 'shell-fonts.css').write_text('\n'.join(f.replace('../fonts/', '/assets/fonts/') for f in fonts) + '\n', encoding='utf-8')
+    v = lambda f: hashlib.sha1((TMP / f).read_bytes()).hexdigest()[:8]
+    open_ = ('<template shadowrootmode="open"><style>.tck-root{visibility:hidden}</style>'
+             f'<link rel="stylesheet" href="/assets/css/shell.css?v={v("assets/css/shell.css")}"><div class="tck-root js">')
+    shell = {
+        'head': (f'<link rel="stylesheet" href="/assets/css/shell-fonts.css?v={v("assets/css/shell-fonts.css")}">'
+                 f'<script src="/assets/js/shell.js?v={v("assets/js/shell.js")}" defer></script>'),
+        'header': f'<div id="tck-shell-header">{open_}{hdr}<div class="tck-spacer"></div></div></template></div>',
+        'footer': f'<div id="tck-shell-footer">{open_}{ftr}</div></template></div>',
+    }
+    (TMP / 'assets' / 'shell').mkdir(exist_ok=True)
+    (TMP / 'assets' / 'shell' / 'shell.json').write_text(json.dumps(shell), encoding='utf-8')
+
 
 def llms_txt():
     """llms.txt, built from the same data as the pages, so it never lists a merged, draft or renamed page.

@@ -30,6 +30,51 @@ function previewCookie(request) {
   return /(?:^|;\s*)tck_preview=1(?:;|$)/.test(request.headers.get('Cookie') || '');
 }
 
+// ---------------------------------------------------------------- site header and footer on the shop pages
+// SHELL (wrangler.jsonc "vars"):
+//   "off"      cart, checkout and account pages come from WordPress untouched
+//   "preview"  only a browser that opened /cart/?tck_shell=on gets the new header and footer
+//   "live"     everyone gets them
+// Only the header and footer elements are swapped; everything WooCommerce renders stays as it is.
+const SHELL_PAGES = ['/cart', '/checkout', '/my-account'];
+
+function wantsShell(request, env, url) {
+  const m = env.SHELL || 'off';
+  if (m === 'off' || request.method !== 'GET') return false;
+  if (m === 'preview' && !/(?:^|;\s*)tck_shell=1(?:;|$)/.test(request.headers.get('Cookie') || '')) return false;
+  if (!SHELL_PAGES.some(x => url.pathname === x || url.pathname.startsWith(x + '/'))) return false;
+  if (WP_QUERY.some(k => url.searchParams.has(k))) return false;                       // the shop's background calls
+  if ((request.headers.get('X-Requested-With') || '') === 'XMLHttpRequest') return false;
+  const dest = request.headers.get('Sec-Fetch-Dest');
+  return !dest || dest === 'document';                                                 // full page loads only
+}
+
+let shellParts = null;
+async function withShell(request, env, url, origin) {
+  const res = await origin(request);
+  try {
+    if (!(res.headers.get('Content-Type') || '').includes('text/html')) return res;
+    if (!shellParts) {
+      const r = await env.ASSETS.fetch(new Request(url.origin + '/assets/shell/shell.json'));
+      if (!r.ok) return res;
+      shellParts = await r.json();
+    }
+    const parts = shellParts;
+    if (!parts.header || !parts.footer || !parts.head) return res;
+    let h = false, f = false;
+    const out = new HTMLRewriter()
+      .on('head', { element(e) { e.append(parts.head, { html: true }); } })
+      .on('header.header', { element(e) { if (!h) { h = true; e.replace(parts.header, { html: true }); } } })
+      .on('footer#site-footer', { element(e) { if (!f) { f = true; e.replace(parts.footer, { html: true }); } } })
+      .transform(res);
+    const r = new Response(out.body, out);
+    r.headers.set('X-TCK-Shell', '1');
+    return r;
+  } catch (err) {
+    return res;                                                                        // on any problem the shop page goes out as WordPress sent it
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -51,7 +96,21 @@ export default {
     }
     if (mode === 'preview' && !previewCookie(request)) return origin(request);
 
-    if (toWordPress(url, request.method)) return origin(request);
+    // switch the new header and footer on the shop pages on or off for this browser (SHELL "preview" only)
+    if (env.SHELL === 'preview' && url.searchParams.has('tck_shell')) {
+      const on = url.searchParams.get('tck_shell') === 'on';
+      url.searchParams.delete('tck_shell');
+      return new Response(null, { status: 302, headers: {
+        'Location': url.pathname + url.search,
+        'Set-Cookie': `tck_shell=${on ? 1 : 0}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${on ? 604800 : 0}`,
+        'Cache-Control': 'no-store',
+      } });
+    }
+
+    if (toWordPress(url, request.method)) {
+      if (wantsShell(request, env, url)) return withShell(request, env, url, origin);
+      return origin(request);
+    }
 
     // an old "add to cart" link on any page goes to the cart, which adds the item
     if (url.searchParams.has('add-to-cart')) {
