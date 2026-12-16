@@ -1150,7 +1150,10 @@ def build_shell():
              f'<link rel="stylesheet" href="/assets/css/shell.css?v={v("assets/css/shell.css")}"><div class="tck-root js">')
     shell = {
         'head': (f'<link rel="stylesheet" href="/assets/css/shell-fonts.css?v={v("assets/css/shell-fonts.css")}">'
-                 f'<script src="/assets/js/shell.js?v={v("assets/js/shell.js")}" defer></script>'),
+                 f'<script src="/assets/js/shell.js?v={v("assets/js/shell.js")}" defer></script>'
+                 # the old theme prints the account form labels in white on a white page (seen 16 Dec 2026); make them readable
+                 '<style>body.woocommerce-account #content .woocommerce form .form-row,'
+                 'body.woocommerce-account #content .woocommerce form .form-row label{color:#141414!important}</style>'),
         'header': f'<div id="tck-shell-header">{open_}{hdr}<div class="tck-spacer"></div></div></template></div>',
         'footer': f'<div id="tck-shell-footer">{open_}{ftr}</div></template></div>',
     }
