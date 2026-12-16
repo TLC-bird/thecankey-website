@@ -780,23 +780,23 @@ def logos_v4(keys):
     logos = ''.join(f'<li><img src="{asset(f"assets/img/clients/{k}.webp")}" alt="{esc(CLIENT_NAMES[k])}" style="height:{round(LOGO_H[k]*1.05)}px" loading="lazy" decoding="async"></li>' for k in keys)
     return f'''<div class="g12 logos-in"><p class="label">Trusted by<b>520+ clients in 60+ countries</b></p><ul class="logo-grid main">{logos}</ul></div>'''
 
-LAB_H2 = 'No debris found in oil'
-LAB_TILE = 'Weight added from handling the oil can'
-LAB_NOTE = '<p class="table-note">The weight added is from general handling of the oil can during the test. For a 1.2 kg can of oil, 0.00023% is about 2.76 mg.</p>'
+LAB_H2 = 'Certified FOD-free'
+# 16 Dec 2026, Torben: the percentages "open questions"; the result block just says FOD-free and people can read the reports
+LAB_TILES = ('<ul class="tiles two lab-ff" aria-label="Lab results">'
+             '<li class="t-red"><span>New TheCanKey<br>Tested by Saybolt Laboratories</span><b>FOD-free</b></li>'
+             '<li><span>Used TheCanKey, after 150 openings<br>Tested by Saybolt Laboratories</span><b>FOD-free</b></li></ul>')
 
 def v4_results(s, label):
-    cls = ['t-red', '']
-    # 3 Dec 2026, Torben: the result to lead with is "No debris found in oil"; the weight is from handling the can (his wording and his 2.76 mg figure)
-    tiles = ''.join(f'<li class="{cls[i % 2]}"><span>{esc(w)}<br>{LAB_TILE}</span><b>{esc(n)}<small>wt</small></b></li>' for i, (n, l, w) in enumerate(s['items']))
+    # the reports themselves are summarised in the table further down this page ("What the lab measured")
     return f'''<div class="g12"><p class="label">{label}</p>
-<div class="main"><h2>{LAB_H2}</h2><div class="statement">{fix_links(s["html"]).replace("<p>", "<p>", 1)}</div>
-<ul class="tiles two" aria-label="Lab results">{tiles}</ul>{LAB_NOTE}</div></div>'''
+<div class="main"><h2>{LAB_H2}</h2><div class="statement">{fix_links(s["html"])}</div>
+{LAB_TILES}<a class="more" href="#s-lab-table"><span>Read the lab reports</span>{ICON["arrow"]}</a></div></div>'''
 
 def v4_table(s, label):
     head = ''.join(f'<th scope="col">{esc(h)}</th>' for h in s['head'])
     body = ''.join('<tr>' + f'<th scope="row">{esc(r[0])}</th>' + ''.join(f'<td>{esc(c)}</td>' for c in r[1:]) + '</tr>' for r in s['rows'])
     return f'''<div class="g12"><p class="label">{label}</p>
-<div class="main"><h2>{esc(s["h2"])}</h2>
+<div class="main"><h2 id="s-lab-table">{esc(s["h2"])}</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="{esc(s["h2"])}"><table class="data"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div><p class="table-note">{esc(s["caption"])}</p></div></div>'''
 
 def v4_split(s, label):

@@ -431,10 +431,7 @@ def category_page(p):
     extra = ''
     if p['path'] == '/product-category/thecankey/':
         # proof that is specific to the opener: the lab result, wording from the Material Quality page
-        extra = sec4('<div class="main"><ul class="tiles two" aria-label="Lab results">'
-                     '<li class="t-red"><span>New TheCanKey<br>' + LAB_TILE + '</span><b>0.00023%<small>wt</small></b></li>'
-                     '<li><span>Used TheCanKey, after 150 openings<br>' + LAB_TILE + '</span><b>0.00032%<small>wt</small></b></li></ul>'
-                     + LAB_NOTE + f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
+        extra = sec4('<div class="main">' + LAB_TILES + f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
                      label='Lab results', h2='Saybolt certified FOD-free', sid='s-lab')
     ld = webpage_ld(p, 'CollectionPage', p['h1'])
     ld['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': canonical(x['path']), 'name': pname(x)} for i, x in enumerate(items)]}
@@ -911,10 +908,7 @@ def home_c(p):
                 '<li><span>Engine hours</span><b>105,000</b></li><li class="t-red"><span>TBO hours extended</span><b class="sm">3,600→5,600</b></li><li><span>Invested in openers, estimated saving</span><b class="sm">$1,800 → $7M</b></li></ul>'
                 f'<a class="more" href="{link("/fod-guide/")}#s21"><span>Read the case in the FOD Prevention Guide</span>{ICON["arrow"]}</a></div>',
                 label='Evidence', h2='$1,800 in openers, $7 million saved', sid='s-case')
-    lab = sec4(f'<div class="main"><p class="statement-sm">{esc(n["i2"])}</p><ul class="tiles two" aria-label="Lab results">'
-               '<li class="t-red"><span>New TheCanKey<br>' + LAB_TILE + '</span><b>0.00023%<small>wt</small></b></li>'
-               '<li><span>Used TheCanKey, after 150 openings<br>' + LAB_TILE + '</span><b>0.00032%<small>wt</small></b></li></ul>'
-               f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
+    lab = sec4(f'<div class="main"><p class="statement-sm">{esc(n["i2"])}</p>' + LAB_TILES + f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
                soft=True, label='Lab results', h2='Tested by Saybolt Laboratories', sid='s-lab')
     prods = sec4(f'<div class="full">{cat_cards()}</div>', label='Products', h2='Our FOD prevention products', sid='s-prod')
     say = sec4(f'<div class="full">{quote_list(n["quotes"][:3])}</div>', soft=True, label='What our clients say', h2='Trusted by aviation professionals around the world', sid='s-say')

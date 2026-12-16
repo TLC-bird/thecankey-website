@@ -125,3 +125,9 @@ Running list, added to as we build. Turn into the final sign-off list when the b
 - Footer of every page: "Newsletter. Get new articles by email. About one a month. Unsubscribe any time." with an email field and a Subscribe button. It posts to the Mailchimp audience "TheCanKey ApS" and opens Mailchimp's own confirmation page in a new tab.
 - The tick box in the contact form still arrives as a line in the email to Torben.
 - Nothing was changed in Mailchimp.
+
+## 16 Dec 2026 (Torben, via Ellie)
+- Lab result block: "I think we need to rethink this one. It opens questions. It think it should just say FOD free. And leave it up to people to read the reports."
+  Done on Material quality, the TheCanKey category page and the homepage: the two percentage tiles and the 2.76 mg note
+  replaced by "FOD-free" (new, and after 150 openings, tested by Saybolt Laboratories), with a link to the lab report table.
+  Material quality intro: "demonstrating minimal impact on oil purity" removed. The report table itself is unchanged.
