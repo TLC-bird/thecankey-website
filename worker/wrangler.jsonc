@@ -12,7 +12,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "vars": { "MODE": "preview", "CONTACT_TO": "tj@thecankey.com", "CONTACT_FROM": "TheCanKey website <website@thecankey.com>" },
+  "vars": { "MODE": "live", "CONTACT_TO": "tj@thecankey.com", "CONTACT_FROM": "TheCanKey website <website@thecankey.com>" },
   "workers_dev": false,
   "preview_urls": false,
   // www goes through this Worker. In Cloudflare, two more routes with "Worker: None" send /wp-content/* and

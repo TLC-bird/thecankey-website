@@ -38,3 +38,4 @@ www.thecankey.com.                3600  IN CNAME thecankey.com.
 ;   rsend              CNAME  rsend-euw1.forge.rmta.net
 ;   send               CNAME  send.forge.rmta.net
 ; NOT added on purpose: Resend's "Enable receiving" MX on the root. It would take Torben's incoming mail away from Google.
+; 16 Dec 2026, 11:20 CET: Worker thecankey-front switched from MODE preview to MODE live (new site for everyone). Roll back: set MODE back to "preview" in worker/wrangler.jsonc and push.
