@@ -96,3 +96,11 @@ first one on the new site.
 - 87 Founder licences and 33 years: on the homepage, "Who is behind it".
 - 88 Distributor list: /local-dealer/.
 - 28 Contact form part: done (source question); checkout part open.
+
+## Done on 16 Dec 2026 (afternoon)
+- Code: GA4 events, cookie banner on shop pages, typo, schema gaps, hero preload (05ea51b); search repositioning, FAQ screwdriver answer, guide link in FOD article sidebar (2f1c24c); CSP for Cloudflare Web Analytics (ce1bd3f); Turnstile widget (454f299).
+- Cloudflare: redirect rule, old guide PDF to /fod-guide/ (301); Web Analytics on for thecankey.com (automatic setup); Turnstile widget "TheCanKey contact form" (managed). Secret still to be pasted by Ellie as TURNSTILE_SECRET.
+- Search Console: indexing requested for home, TheCanKey category, Material Quality, FOD guide, One Punch, Three Witnesses.
+- GA4: Search Console linked. New events can be starred as key events once received.
+- Hub: 23, 30, 32, 86, 87, 88 done; 51 closed as duplicate of 32; notes on 22, 28, 35; new actions 92 to 101.
+- Checked live: shop pages show the cookie banner and pass consent to GA4; email_click and generate_lead fire; Turnstile and the Web Analytics beacon load with no console errors.
