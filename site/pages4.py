@@ -431,8 +431,8 @@ def category_page(p):
     extra = ''
     if p['path'] == '/product-category/thecankey/':
         # proof that is specific to the opener: the lab result, wording from the Material Quality page
-        extra = sec4('<div class="main"><p class="statement-sm">' + LAB_LINE + f'</p><a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
-                     label='Lab results', h2='Saybolt certified FOD-free', sid='s-lab')
+        extra = sec4('<div class="main"><p class="statement-sm">' + LAB_LINE + '</p>' + LAB_BOX + f'<a class="more" href="{link("/material-quality/")}"><span>See the test results</span>{ICON["arrow"]}</a></div>',
+                     label='Lab results', h2=LAB_H2, sid='s-lab')
     ld = webpage_ld(p, 'CollectionPage', p['h1'])
     ld['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': canonical(x['path']), 'name': pname(x)} for i, x in enumerate(items)]}
     return shell(p, hero + intro + grid + extra + catalogue_end(), [ld])

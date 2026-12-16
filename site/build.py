@@ -800,15 +800,17 @@ def logos_v4(keys):
     logos = ''.join(f'<li><img src="{asset(f"assets/img/clients/{k}.webp")}" alt="{esc(CLIENT_NAMES[k])}" style="height:{round(LOGO_H[k]*1.05)}px" loading="lazy" decoding="async"></li>' for k in keys)
     return f'''<div class="g12 logos-in"><p class="label">Trusted by<b>520+ clients in 60+ countries</b></p><ul class="logo-grid main">{logos}</ul></div>'''
 
-LAB_H2 = 'Certified FOD-free'
+LAB_H2 = 'No debris found in oil'
 # 16 Dec 2026, Torben: the percentages "open questions"; the result block just says FOD-free and people can read the reports
 LAB_LINE = 'Both new and used TheCanKey products were evaluated at Saybolt oil labs in Denmark.'
+LAB_BOX = ('<ul class="tiles lab-ff" aria-label="Lab result"><li class="t-red"><span>New and used TheCanKey, after 150 openings<br>'
+           'Tested by Saybolt Laboratories</span><b>FOD-free</b></li></ul>')
 
 def v4_results(s, label):
     # the reports themselves are summarised in the table further down this page ("What the lab measured")
     return f'''<div class="g12"><p class="label">{label}</p>
 <div class="main"><h2>{LAB_H2}</h2><div class="statement">{fix_links(s["html"])}</div>
-<a class="more" href="#s-lab-table"><span>Read the lab reports</span>{ICON["arrow"]}</a></div></div>'''
+{LAB_BOX}<a class="more" href="#s-lab-table"><span>Read the lab reports</span>{ICON["arrow"]}</a></div></div>'''
 
 def v4_table(s, label):
     head = ''.join(f'<th scope="col">{esc(h)}</th>' for h in s['head'])

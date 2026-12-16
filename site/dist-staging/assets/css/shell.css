@@ -1129,6 +1129,10 @@ img.cv{object-fit:cover!important}
 @media(min-width:860px){.f-news{grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:var(--space-4) var(--space-7);align-items:end}.f-form{grid-column:2/4}}
 @media(max-width:479px){.f-row{flex-direction:column}.f-row .btn{width:100%}}
 
+
+.tiles.lab-ff{grid-template-columns:minmax(0,1fr);margin-top:var(--space-6)}
+.tiles.lab-ff span{max-width:none}
+
 :host{all:initial;display:block;position:relative}
 :host(#tck-shell-header){z-index:9990}
 .tck-root{display:block;min-height:0;overflow:visible;visibility:visible;text-align:left}

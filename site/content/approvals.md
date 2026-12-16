@@ -138,3 +138,6 @@ Running list, added to as we build. Turn into the final sign-off list when the b
   description, llms.txt, the NetJets, "three witnesses" and "the moment oil quality ends" articles, and the FOD Logo product page.
   Left as it is: FOD Prevention Guide section 24 ("Tested, and what the report said"), which matches the PDF. It also says
   "after 130 openings" where the Saybolt report and the rest of the site say 150: for Torben to confirm.
+- Later the same day (Ellie: "I would have kept one of the boxes"): the block has one red box again, "FOD-free"
+  (new and used TheCanKey, after 150 openings, tested by Saybolt Laboratories), under Torben's 3 Dec heading
+  "No debris found in oil", so FOD-free appears once. Same on the TheCanKey category page.

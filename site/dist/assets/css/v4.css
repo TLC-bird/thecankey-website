@@ -1152,3 +1152,7 @@ img.cv{object-fit:cover!important}
 .f-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(min-width:860px){.f-news{grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:var(--space-4) var(--space-7);align-items:end}.f-form{grid-column:2/4}}
 @media(max-width:479px){.f-row{flex-direction:column}.f-row .btn{width:100%}}
+
+/* the Saybolt result: one box across the text column */
+.tiles.lab-ff{grid-template-columns:minmax(0,1fr);margin-top:var(--space-6)}
+.tiles.lab-ff span{max-width:none}
