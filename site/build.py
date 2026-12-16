@@ -1149,8 +1149,8 @@ TS = KEYS.get('turnstile_sitekey', '')
 _TS = ' https://challenges.cloudflare.com' if TS else ''
 TURNSTILE_WIDGET = (f'<div class="cf-turnstile" data-sitekey="{TS}"></div>'
                     '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>') if TS else ''
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com" + _TS + "; "
-       "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com" + _TS + "; "
+       "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; "
        "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; "
        "font-src 'self'; media-src 'self' https://www.thecankey.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com" + _TS + "; frame-ancestors 'self'; form-action 'self' https://thecankey.us18.list-manage.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
