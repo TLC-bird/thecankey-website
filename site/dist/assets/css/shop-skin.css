@@ -33,3 +33,8 @@ body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a.vc_btn3::first-letter{text-transform:uppercase}
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a.vc_btn3:hover{background:#f4f4f2!important}
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a.vc_btn3 .vc_btn3-icon{font-size:1rem!important;right:20px!important}
+
+/* WooCommerce notices: quiet light panels instead of the grey block */
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(.woocommerce-message,.woocommerce-info,.woocommerce-error){background:#f4f4f2!important;color:var(--tck-text)!important;border:0!important;border-radius:16px!important;padding:14px 20px!important;margin:0 0 12px!important;list-style:none}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(.woocommerce-message,.woocommerce-info,.woocommerce-error)::before{color:var(--tck-text)!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .woocommerce-error{box-shadow:inset 3px 0 0 var(--tck-red)}
