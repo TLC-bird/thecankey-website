@@ -4,8 +4,8 @@ body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account){--tck-text
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content,
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(h1,h2,h3,h4,p,li,label,input,select,textarea,button,a,td,th,legend){font-family:var(--tck-font)!important;letter-spacing:0}
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content{color:var(--tck-text);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
-body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .single-page-container{max-width:1240px!important;padding:40px 20px 72px!important}
-@media(min-width:768px){body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .single-page-container{padding:56px 40px 112px!important}}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .single-page-container{max-width:1240px!important;padding:24px 20px 72px!important}
+@media(min-width:768px){body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .single-page-container{padding:40px 40px 112px!important}}
 
 /* page title and the line above it */
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .nv-page-title h1{font-size:clamp(2rem,4vw,3rem)!important;line-height:1.08!important;font-weight:500!important;letter-spacing:-.025em!important;margin:0 0 32px!important;color:var(--tck-text)!important;text-transform:none!important}
@@ -27,3 +27,9 @@ body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content :is(input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],select,textarea,.wc-blocks-components-select__container){border-radius:10px!important}
 body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content .woocommerce form :is(.form-row,.form-row label){color:var(--tck-text)!important}
 body.woocommerce-account #content .woocommerce form.login,body.woocommerce-account #content .woocommerce form.register{border:1px solid var(--tck-line)!important;border-radius:16px!important;padding:24px!important;max-width:560px}
+
+/* the "Add to your order" link on the cart: an outline button, sentence case like every other label */
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a.vc_btn3{display:inline-block;background:transparent!important;border:1px solid var(--tck-text)!important;color:var(--tck-text)!important;border-radius:999px!important;font-size:1rem!important;font-weight:500!important;padding:12px 48px 12px 22px!important;text-transform:lowercase!important;letter-spacing:0!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a.vc_btn3::first-letter{text-transform:uppercase}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a.vc_btn3:hover{background:#f4f4f2!important}
+body:is(.woocommerce-cart,.woocommerce-checkout,.woocommerce-account) #content a.vc_btn3 .vc_btn3-icon{font-size:1rem!important;right:20px!important}
