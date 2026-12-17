@@ -17,6 +17,7 @@ for f in sorted(D.rglob('*.html')):
     if len(h.encode()) > 100_000: P(f'html {len(h.encode())//1024} KB')
     t = s.title.string if s.title else ''
     d = (s.find('meta', attrs={'name': 'description'}) or {}).get('content', '')
+    if rel.startswith('/email/'): continue                          # utility page for staff (noindex): only its own checks below
     if rel != '/404.html':
         if not 50 <= len(t) <= 60: P(f'title {len(t)}: {t}')
         if not 145 <= len(d) <= 160: P(f'description {len(d)}')

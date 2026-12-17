@@ -1114,6 +1114,7 @@ def main():
     OUT = TMP
     shutil.copytree(ROOT / 'assets', TMP / 'assets', ignore=shutil.ignore_patterns('*.md'))
     for f in ('favicon.ico', 'apple-touch-icon.png'): shutil.copy(ROOT / f, TMP / f)
+    shutil.copytree(ROOT / 'email', TMP / 'email')                    # email signatures page (noindex, not in the sitemap)
     todo = ONLY or SCOPE
     BUILT.update('/' if t in HOME_OPTIONS else t for t in todo)
     if PREVIEW:
